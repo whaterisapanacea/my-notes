@@ -63,7 +63,7 @@ git clone https://github.com/suling-fun/software-copyright-materials-skill.git \
 
 ## 工作流
 
-三方参与：脚本负责可机械执行的部分，模型负责研判与撰写，用户在七处强制确认处作出决定。
+三方参与：脚本负责可机械执行的部分，模型负责研判与撰写，用户在六处强制确认处作出决定；截图由执行者完成并记录，用户可要求跳过。
 
 ![工作流泳道图](assets/workflow.svg)
 
