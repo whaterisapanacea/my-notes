@@ -211,11 +211,12 @@ def collect_sources(
             if root_path == project and dirname.lower() == "data":
                 skipped["运行时数据"] += 1
                 continue
+            lower_dir = dirname.lower()
             if (
-                dirname in EXCLUDE_DIRS
-                or dirname in EXTRA_EXCLUDE_DIRS
-                or dirname.startswith(".git")
-                or child.name in {"node_modules", "dist", "build"}
+                lower_dir in EXCLUDE_DIRS
+                or lower_dir in EXTRA_EXCLUDE_DIRS
+                or lower_dir.startswith(".git")
+                or lower_dir in {"node_modules", "dist", "build"}
             ):
                 skipped["目录"] += 1
                 continue

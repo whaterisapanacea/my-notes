@@ -267,7 +267,8 @@ def repo_root_from_script() -> Path:
 
 
 def is_excluded(path: Path) -> bool:
-    parts = set(path.parts)
+    # Windows 路径大小写不敏感，目录排除也统一按小写比较，避免 Tests/ 一类目录漏排。
+    parts = {part.lower() for part in path.parts}
     if parts & EXCLUDE_DIRS:
         return True
     name = path.name
