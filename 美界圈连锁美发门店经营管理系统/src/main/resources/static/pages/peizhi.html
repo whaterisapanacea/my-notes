@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>连锁统一配置 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html" class="dang-qian">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">连锁统一配置</div>
+    <div class="biao-ti-shuo">总部的规则各店统一执行，改一次全连锁生效；内置项改值不删键</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>配置键 / 名称 / 值</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>分组</label>
+            <select id="fen-zu">
+                <option value="">全部分组</option>
+                <option value="基础">基础</option>
+                <option value="收银">收银</option>
+                <option value="会员">会员</option>
+                <option value="预约">预约</option>
+                <option value="耗材">耗材</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            参数配置
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">新增配置</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>配置键</th>
+                    <th>名称</th>
+                    <th>配置值</th>
+                    <th>分组</th>
+                    <th>说明</th>
+                    <th>更新时间</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="pei-zhi-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            门店参数
+            <button class="anniu zhu" id="men-dian-tian-jia" style="float:right">新增门店</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>门店名称</th>
+                    <th>地址</th>
+                    <th>电话</th>
+                    <th>店长</th>
+                    <th>营业时间</th>
+                    <th class="shu-zi">工位数</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="men-dian-biao"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">新增配置</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>配置键 <span class="xu">*</span></label>
+                    <input type="text" name="peiZhiJian" placeholder="只能用字母下划线">
+                </div>
+                <div class="xiang">
+                    <label>配置名称 <span class="xu">*</span></label>
+                    <input type="text" name="peiZhiMing">
+                </div>
+                <div class="xiang">
+                    <label>配置值 <span class="xu">*</span></label>
+                    <input type="text" name="peiZhiZhi">
+                </div>
+                <div class="xiang">
+                    <label>分组 <span class="xu">*</span></label>
+                    <select name="fenZu">
+                        <option value="基础">基础</option>
+                        <option value="收银">收银</option>
+                        <option value="会员">会员</option>
+                        <option value="预约">预约</option>
+                        <option value="耗材">耗材</option>
+                    </select>
+                </div>
+                <div class="xiang man">
+                    <label>说明</label>
+                    <textarea name="shuoMing"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="men-dian-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="md-mo-tai-biao-ti">新增门店</span>
+            <button class="guan-bi" onclick="guanBiMoTai('men-dian-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="men-dian-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>门店名称 <span class="xu">*</span></label>
+                    <input type="text" name="menDianMing">
+                </div>
+                <div class="xiang">
+                    <label>店长</label>
+                    <input type="text" name="dianZhang">
+                </div>
+                <div class="xiang man">
+                    <label>地址</label>
+                    <input type="text" name="diZhi">
+                </div>
+                <div class="xiang">
+                    <label>电话</label>
+                    <input type="text" name="dianHua">
+                </div>
+                <div class="xiang">
+                    <label>营业时间</label>
+                    <input type="text" name="yingYeShiJian" placeholder="比如 09:00-21:30">
+                </div>
+                <div class="xiang">
+                    <label>工位数</label>
+                    <input type="number" name="gongWeiShu" min="1" max="100" value="6">
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="营业中">营业中</option>
+                        <option value="停业">停业</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('men-dian-mo-tai')">取消</button>
+            <button class="anniu zhu" id="md-bao-cun">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/peizhi.js"></script>
+</body>
+</html>

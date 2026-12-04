@@ -1,0 +1,124 @@
+{
+  "software_name": "美界圈连锁美发门店经营管理系统",
+  "product_positioning": "",
+  "industry": "",
+  "target_users": [],
+  "core_value": "",
+  "business_features": [],
+  "business_feature_details": {},
+  "operation_flow": [],
+  "application_purpose": "",
+  "main_functions": "",
+  "technical_characteristics": "",
+  "software_technical_option": "应用软件",
+  "software_category": "应用软件",
+  "manual_overview": [
+    "操作手册「一、编写目的」章的第一段正文，由模型直接撰写成文并原样输出，不作拼接、改写与术语替换。内容为手册目的、软件定位、目标用户与业务场景。",
+    "第二段正文，说明用户自进入软件至完成核心任务的整体流程。不得写入「本操作手册用于……」「面向软著审核……」一类解释文档写作方式的元话语。"
+  ],
+  "manual_background": [
+    "操作手册「二、软件的开发背景」章的正文，由模型依据项目文档中的现状问题与建设目标撰写成文。"
+  ],
+  "manual_dev_environment": [
+    "操作手册「四、开发环境」章的正文，写明操作系统、开发工具、前端/后端/AI 服务所用语言与运行环境。"
+  ],
+  "manual_system_architecture": [
+    "操作手册「六、系统架构」章的正文，写明前后端分层、模块划分、数据流向与降级设计。"
+  ],
+  "manual_feature_highlights": [
+    {
+      "title": "该功能特点的名称，按当前项目真实功能命名",
+      "paragraph": "该项正文，为成文段落，说明本项功能解决何种业务问题、用户在页面上看到何种内容、完成操作后得到何种结果。本数组共填 4 至 8 项，各项句式须有差异，不得套用同一模板轮换。"
+    }
+  ],
+  "manual_modules": [
+    {
+      "title": "真实页面或核心流程名称",
+      "body": [
+        "该模块章节的正文第一段，由模型直接撰写成文并原样输出。以 2 段为常态，必要时可写 3 段，去除空白后合计 120 至 300 字。",
+        "第二段正文。全部正文须覆盖本模块 entry、operation_steps、validation_rules、feedback、visible_elements、rationale、boundary 所记录的要素。上述字段为核对清单，不作为造句素材，其作用在于校验正文有无遗漏，模型须将其内容自行写成通顺的段落。"
+      ],
+      "evidence": [
+        "页面、路由、组件、README 或需求文档路径"
+      ],
+      "purpose": "该页面或流程在当前软件中的用途。",
+      "usage": "用户在什么业务场景下会使用该页面，正在处理什么具体事务。",
+      "entry": "用户从哪里进入该页面或流程。",
+      "visible_elements": [
+        "用户实际能看到的输入框、按钮、列表、状态或结果区域"
+      ],
+      "operation_steps": [
+        "按真实页面顺序描述用户动作，不得写入代码实现。"
+      ],
+      "validation_rules": [
+        "输入限制、必填项、额度、权限、异常提示等规则。无相应内容时留空数组。"
+      ],
+      "feedback": [
+        "操作完成后用户能看到的结果、提示或状态变化。"
+      ],
+      "screenshot": "截图预留说明；可填字符串或数组。数组每项对应一幅图，优先写能看到操作过程与返回结果（如提交成功、检查通过、筛选结果）的界面说明，生成脚本按图 7-N 连续编号。",
+      "rationale": [
+        "该模块中「本可采用另一种做法，而本软件选择了这一种」的真实原因，成稿中渲染为「原因在于……」式说明。无法写出真实原因时留空数组，不得以空泛表述填充。"
+      ],
+      "boundary": [
+        "可预见的边界情形及软件的实际表现，例如依赖数据缺失时界面的显示内容、前置条件未满足时仍可使用的功能、超出额度时的处置方式。无相应内容时留空数组。"
+      ]
+    }
+  ],
+  "system_requirements": [
+    {
+      "item": "操作系统",
+      "minimum": "按项目实际填写",
+      "recommended": "按项目实际填写"
+    },
+    {
+      "item": "浏览器或客户端",
+      "minimum": "按项目实际填写",
+      "recommended": "按项目实际填写"
+    }
+  ],
+  "faq": [
+    {
+      "question": "按当前软件真实使用场景填写常见问题",
+      "answer": "给出面向普通用户的处理方法。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "当前软件中的业务术语",
+      "definition": "用普通中文解释含义。"
+    }
+  ],
+  "manual_extra_sections": [
+    {
+      "title": "按本项目实际需要命名，若无需要则整个数组留空",
+      "reason": "对照 references/manual_structure.md「项目自定章节」的三条判定标准，逐条说明本章须独立成章的理由。三条中任缺其一，即不应设立。",
+      "evidence": [
+        "源码路径、配置文件、运行产物、项目文档或操作视频帧"
+      ],
+      "position": "填写 before_modules、after_modules 或 before_glossary 三者之一；before_glossary 表示置于常见问题解答之后",
+      "order": 1,
+      "paragraphs": [],
+      "table": {
+        "headers": [
+          "需要表格时填写表头，无须表格时删除整个 table 字段"
+        ],
+        "rows": [
+          [
+            "对应的单元格内容"
+          ]
+        ]
+      }
+    }
+  ],
+  "model_review_notes": [
+    "操作手册采用模板七点结构，顺序不变：一、编写目的；二、软件的开发背景；三、软件简介；四、开发环境；五、运行环境；六、系统架构；七、功能说明。常见问题解答作为「七、功能说明」章的最后一节；模板骨架不含术语表，glossary 字段不渲染。除七个一级章之外的章节，由模型按当前项目实际情况判断是否设立，并写入 manual_extra_sections，设立标准见 references/manual_structure.md 的「项目自定章节」一节，三条判定标准须同时成立，任缺其一即不应设立。",
+    "操作手册的叙述性正文由模型撰写，生成环节不造句、不改写：编写目的写入 manual_overview，开发背景写入 manual_background，软件简介各项写入 manual_feature_highlights，开发环境写入 manual_dev_environment，运行环境写入 system_requirements 表格，系统架构写入 manual_system_architecture，各功能模块正文写入 manual_modules 每项的 body，项目自定章节正文写入 manual_extra_sections 每项的 paragraphs，常见问题写入 faq。生成环节仅负责章节顺序与编号、图注编号、表格渲染、页眉及各项校验。",
+    "manual_modules 中 entry、operation_steps、validation_rules、feedback、visible_elements、rationale、boundary 等字段为核对清单，不作为造句素材。模型须将上述字段的内容自行写入 body，其作用在于校验正文有无遗漏。未写入正文的内容不会出现在成稿中。",
+    "manual_modules 须按当前项目真实页面、导航入口、按钮、输入限制、系统反馈与截图位置编写，不得仅写抽象功能名。",
+    "操作手册正文中不得出现申请人的具体公司名称，一律用「企业」或「公司」代替；界面品牌文字若含公司名，改写为「产品品牌区」。软件全称作为产品名称按已确认字段保留。",
+    "正文里中文与英文字母/数字之间、字母与数字之间不要留空格（如 TypeScript5.x、Vue3.5）；英文词组内部空格（如 Element Plus）保留。",
+    "不得照抄范本文案。范本的作用在于说明手册须具体、可操作、便于审核人员理解。",
+    "不得以关键词表决定行业与功能。行业与功能的判定须能从项目证据或用户补充材料中说明来源。"
+  ]
+}

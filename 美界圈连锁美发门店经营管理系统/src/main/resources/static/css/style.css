@@ -1,0 +1,725 @@
+:root {
+    --yan-se: #1a1a1a;
+    --qing-se: #5b6470;
+    --dan-se: #8b95a1;
+    --xian-se: #e4e7eb;
+    --qing-se2: #f2f4f6;
+    --bai-se: #ffffff;
+    --zhu-se: #b8332e;
+    --zhu-se-2: #d24a45;
+    --lv-se: #2f7d5f;
+    --huang-se: #b8802a;
+    --zi-se: #3d5a99;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--yan-se);
+    background: var(--qing-se2);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 顶部条 */
+.tou-bu {
+    height: 52px;
+    background: var(--bai-se);
+    border-bottom: 1px solid var(--xian-se);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.tou-bu .biao-zhi {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--yan-se);
+}
+
+.tou-bu .biao-zhi span {
+    color: var(--zhu-se);
+}
+
+.tou-bu .dao-lan {
+    margin-left: 28px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+.tou-bu .dao-lan a {
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--qing-se);
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.tou-bu .dao-lan a:hover {
+    background: var(--qing-se2);
+    color: var(--yan-se);
+}
+
+.tou-bu .dao-lan a.dang-qian {
+    background: var(--zhu-se);
+    color: var(--bai-se);
+}
+
+/* 页面容器 */
+.ye-mian {
+    padding: 18px 20px 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.biao-ti {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.biao-ti-shuo {
+    font-size: 13px;
+    color: var(--dan-se);
+    margin-bottom: 14px;
+}
+
+/* 查询区 */
+.cha-xun-qu {
+    background: var(--bai-se);
+    border: 1px solid var(--xian-se);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+}
+
+.cha-xun-qu .xiang {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cha-xun-qu label {
+    font-size: 12px;
+    color: var(--qing-se);
+}
+
+input[type=text],
+input[type=number],
+input[type=date],
+input[type=datetime-local],
+select,
+textarea {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+    border: 1px solid var(--xian-se);
+    border-radius: 4px;
+    background: var(--bai-se);
+    color: var(--yan-se);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--zhu-se-2);
+}
+
+input[type=text],
+select {
+    min-width: 130px;
+}
+
+.cha-xun-qu .anniu {
+    display: flex;
+    gap: 8px;
+}
+
+/* 按钮 */
+.anniu {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid var(--xian-se);
+    background: var(--bai-se);
+    color: var(--yan-se);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.anniu:hover {
+    border-color: var(--dan-se);
+}
+
+.anniu.zhu {
+    background: var(--zhu-se);
+    border-color: var(--zhu-se);
+    color: var(--bai-se);
+}
+
+.anniu.zhu:hover {
+    background: var(--zhu-se-2);
+}
+
+.anniu.lan {
+    background: var(--bai-se);
+    border-color: var(--zi-se);
+    color: var(--zi-se);
+}
+
+.anniu.lan:hover {
+    background: #f2f5fa;
+}
+
+.anniu.wei {
+    color: var(--dan-se);
+    border-color: var(--xian-se);
+}
+
+.anniu:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 表格 */
+.biao-ge-wai {
+    background: var(--bai-se);
+    border: 1px solid var(--xian-se);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead th {
+    background: #f7f8fa;
+    text-align: left;
+    padding: 9px 12px;
+    font-weight: normal;
+    color: var(--qing-se);
+    font-size: 12px;
+    border-bottom: 1px solid var(--xian-se);
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f2f4;
+    vertical-align: middle;
+}
+
+tbody tr:hover td {
+    background: #fafbfc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.biao-ge .cao-zuo {
+    white-space: nowrap;
+}
+
+.biao-ge .cao-zuo .anniu {
+    padding: 3px 9px;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+.shu-zi {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 状态标签 */
+.biao-qian {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.biao-qian.he {
+    background: #eaf5ef;
+    color: var(--lv-se);
+}
+
+.biao-qian.huang {
+    background: #fdf3e3;
+    color: var(--huang-se);
+}
+
+.biao-qian.hong {
+    background: #fbeceb;
+    color: var(--zhu-se);
+}
+
+.biao-qian.lan {
+    background: #eef2f9;
+    color: var(--zi-se);
+}
+
+.biao-qian.hui {
+    background: #f0f1f3;
+    color: var(--dan-se);
+}
+
+/* 空状态 */
+.kong-zhuang-tai {
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--dan-se);
+    font-size: 13px;
+}
+
+.kong-zhuang-tai .biao-shi {
+    display: block;
+    font-size: 14px;
+    color: var(--qing-se);
+    margin-bottom: 6px;
+}
+
+/* 分页 */
+.fen-ye {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--xian-se);
+    font-size: 13px;
+    color: var(--qing-se);
+}
+
+.fen-ye .ye-shu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fen-ye .anniu {
+    padding: 3px 9px;
+    font-size: 12px;
+}
+
+.fen-ye .anniu.jin-zhong {
+    border-color: var(--zhu-se);
+    color: var(--zhu-se);
+}
+
+/* 弹窗 */
+.mo-tai-meng-liao {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 26, 0.42);
+    z-index: 200;
+    overflow-y: auto;
+}
+
+.mo-tai-meng-liao.xiang-shang {
+    display: block;
+}
+
+.mo-tai-kuang {
+    width: 640px;
+    max-width: calc(100% - 32px);
+    margin: 40px auto;
+    background: var(--bai-se);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+}
+
+.mo-tai-kuang.da {
+    width: 900px;
+}
+
+.mo-tai-tou {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--xian-se);
+    font-weight: bold;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.mo-tai-tou .guan-bi {
+    margin-left: auto;
+    cursor: pointer;
+    color: var(--dan-se);
+    font-size: 18px;
+    line-height: 1;
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+
+.mo-tai-tou .guan-bi:hover {
+    color: var(--yan-se);
+}
+
+.mo-tai-nei {
+    padding: 18px;
+    max-height: 68vh;
+    overflow-y: auto;
+}
+
+.mo-tai-di {
+    padding: 12px 18px;
+    border-top: 1px solid var(--xian-se);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #fafbfc;
+}
+
+.bao-zhu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 18px;
+}
+
+.bao-zhu.yi-lie {
+    grid-template-columns: 1fr;
+}
+
+.bao-zhu .xiang {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bao-zhu label {
+    font-size: 12px;
+    color: var(--qing-se);
+}
+
+.bao-zhu label .xu {
+    color: var(--zhu-se);
+}
+
+.bao-zhu .man {
+    grid-column: 1 / -1;
+}
+
+.bao-zhu input,
+.bao-zhu select,
+.bao-zhu textarea {
+    width: 100%;
+}
+
+.bao-zhu textarea {
+    min-height: 60px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* 提示条 */
+.ti-shi {
+    padding: 9px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+}
+
+.ti-shi.xian-shi {
+    display: block;
+}
+
+.ti-shi.cheng-gong {
+    background: #eaf5ef;
+    color: var(--lv-se);
+    border: 1px solid #cfe6da;
+}
+
+.ti-shi.shi-bai {
+    background: #fbeceb;
+    color: var(--zhu-se);
+    border: 1px solid #f2d5d3;
+}
+
+/* 统计卡片 */
+.ka-pian-qu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ka-pian {
+    background: var(--bai-se);
+    border: 1px solid var(--xian-se);
+    border-radius: 6px;
+    padding: 13px 15px;
+}
+
+.ka-pian .biao-zhi {
+    font-size: 12px;
+    color: var(--dan-se);
+    margin-bottom: 6px;
+}
+
+.ka-pian .shu-zhi {
+    font-size: 22px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.ka-pian .shu-zhi.dan-wei {
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--qing-se);
+    margin-left: 3px;
+}
+
+/* 面板 */
+.mian-ban {
+    background: var(--bai-se);
+    border: 1px solid var(--xian-se);
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+.mian-ban .tou {
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--xian-se);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.mian-ban .nei {
+    padding: 14px 15px;
+}
+
+.lie-biao {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.lie-biao .xiang {
+    border: 1px solid var(--xian-se);
+    border-radius: 5px;
+    padding: 9px 11px;
+    font-size: 13px;
+}
+
+.lie-biao .xiang .biao {
+    color: var(--dan-se);
+    font-size: 12px;
+}
+
+.lie-biao .xiang .zhi {
+    margin-top: 3px;
+    font-weight: bold;
+}
+
+.lie-biao .xiang .lei {
+    color: var(--dan-se);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* 首页 */
+.ying-ye-shou-ye {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 14px;
+    align-items: start;
+}
+
+.yin-xiang {
+    display: inline-block;
+    font-size: 12px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: #fdf3e3;
+    color: var(--huang-se);
+}
+
+.ming-xi {
+    font-weight: bold;
+}
+
+.lian-jie {
+    font-size: 12px;
+    color: var(--dan-se);
+}
+
+/* 图表 */
+.zhi-tu {
+    width: 100%;
+    height: 220px;
+}
+
+.zhi-tu-shuo {
+    font-size: 12px;
+    color: var(--dan-se);
+    margin-top: 6px;
+}
+
+/* 明细行编辑 */
+.ming-xi-bian-ji {
+    width: 100%;
+    border: 1px solid var(--xian-se);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.ming-xi-bian-ji table {
+    font-size: 13px;
+}
+
+.ming-xi-bian-ji input,
+.ming-xi-bian-ji select {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 6px;
+    font-size: 13px;
+}
+
+.ming-xi-bian-ji .hang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0f2f4;
+    font-size: 13px;
+}
+
+.ming-xi-bian-ji .hang:last-child {
+    border-bottom: none;
+}
+
+.ming-xi-bian-ji .hang .ming {
+    flex: 1;
+    min-width: 0;
+}
+
+.ming-xi-bian-ji .hang input[type=number] {
+    width: 74px;
+}
+
+.jin-e-jiao-hu {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-width: 84px;
+}
+
+/* 详情展示 */
+.xiang-qing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 18px;
+    margin-bottom: 14px;
+}
+
+.xiang-qing .xiang {
+    font-size: 13px;
+}
+
+.xiang-qing .xiang .biao {
+    color: var(--dan-se);
+    font-size: 12px;
+    display: block;
+}
+
+/* 抽屉 */
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 520px;
+    max-width: 92%;
+    background: var(--bai-se);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.14);
+    transform: translateX(100%);
+    transition: transform 0.2s;
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer.xiang-shang {
+    transform: translateX(0);
+}
+
+.drawer .tou {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--xian-se);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.drawer .tou .guan-bi {
+    margin-left: auto;
+    cursor: pointer;
+    color: var(--dan-se);
+    font-size: 18px;
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+
+.drawer .nei {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* 评价星星 */
+.xing-xing {
+    font-size: 20px;
+    color: #d8dce1;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+.xing-xing .dian-liang {
+    color: var(--huang-se);
+}
+
+/* 响应式 */
+@media (max-width: 1000px) {
+    .ying-ye-shou-ye {
+        grid-template-columns: 1fr;
+    }
+
+    .bao-zhu {
+        grid-template-columns: 1fr;
+    }
+
+    .xiang-qing {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,493 @@
+{
+  "project_root": "D:\\桌面\\软著\\美界圈连锁美发门店经营管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 0,
+  "estimated_selected_pages": 0,
+  "estimated_all_candidate_lines": 10670,
+  "estimated_all_candidate_pages": 214,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "src/main/java/meijiequan/controller/FaXingShiController.java",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 56,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "发型师模块的接口入口，含列表、详情、按职级取默认提成、新增、修改与删除六个端点，是发型师档案维护的对外门面。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/GongDanController.java",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 39,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "工单记录模块的接口入口，含工单列表、工单详情与评价补录三个端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/HaoCaiController.java",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 75,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "耗材模块的接口入口，含列表、全部、分类、详情、新增、修改、删除、入库、出库与流水端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/HuiYuanController.java",
+      "selected": true,
+      "line_count": 88,
+      "material_line_count": 72,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "会员储值模块的接口入口，含列表、全部、详情、开卡、修改、删除、冻结解冻、充值、充值记录与消费流水端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/KaiDanController.java",
+      "selected": true,
+      "line_count": 61,
+      "material_line_count": 50,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开单收银模块的接口入口，含工单列表、工单详情、金额试算、开单收款与退单五个端点，覆盖收银主流程。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/MenDianController.java",
+      "selected": true,
+      "line_count": 65,
+      "material_line_count": 52,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "门店参数模块的接口入口，含门店列表、营业中门店、详情、新增、修改、删除与营业状态端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/PeiZhiController.java",
+      "selected": true,
+      "line_count": 69,
+      "material_line_count": 56,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "连锁配置模块的接口入口，含配置列表、全部、分组、详情、按键取值、新增、修改与删除端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/ShouYeController.java",
+      "selected": true,
+      "line_count": 31,
+      "material_line_count": 24,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "首页概览模块的接口入口，含今日概览与最近开单两个端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/XiangMuController.java",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 64,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "服务项目模块的接口入口，含列表、全部、上架项目、分类、详情、新增、修改、删除与上下架端点，体现价格与上下架规则的对外接口。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/YingShouController.java",
+      "selected": true,
+      "line_count": 64,
+      "material_line_count": 54,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "营收统计模块的接口入口，含汇总、各门店业绩、项目分类收入、发型师业绩、每日趋势与支付方式分布六个端点。"
+    },
+    {
+      "path": "src/main/java/meijiequan/controller/YuYueController.java",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 55,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "预约模块的接口入口，含列表、详情、新增、修改、删除与状态流转六个端点，对应预约登记与待确认到已完成的推进。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/FaXingShiService.java",
+      "selected": true,
+      "line_count": 164,
+      "material_line_count": 149,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "发型师业务规则所在，含工号与手机唯一性校验、提成比例取值范围校验、职级默认提成映射以及存在未结束预约或已收款工单时禁止删除的判断。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/GongDanService.java",
+      "selected": true,
+      "line_count": 74,
+      "material_line_count": 66,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "工单业务规则所在，含评分1到5星与评价300字上限校验，以及已退单工单禁止评价的判断。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/HaoCaiService.java",
+      "selected": true,
+      "line_count": 233,
+      "material_line_count": 214,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "耗材业务规则所在，含编码唯一、库存与安全库存与进价非负校验、出库不超库存、单次入库上限，以及出入库流水的前后库存记录。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/HuiYuanService.java",
+      "selected": true,
+      "line_count": 254,
+      "material_line_count": 230,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "会员储值业务规则所在，含手机号唯一校验、卡号生成、充值金额上下限与最低充值金额校验、按等级计算赠送比例以及冻结与删除的限制。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/KaiDanService.java",
+      "selected": true,
+      "line_count": 361,
+      "material_line_count": 339,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "开单收银业务规则所在，含项目明细校验、折扣区间、应收与实收关系、储值卡余额校验、耗材库存校验、开单落库与退单按原路回滚的完整事务逻辑。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/MenDianService.java",
+      "selected": true,
+      "line_count": 122,
+      "material_line_count": 109,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "门店参数业务规则所在，含门店名称唯一、工位数1到100、电话格式校验，以及门店下有关联数据时只能停业不能删除的判断。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/PeiZhiService.java",
+      "selected": true,
+      "line_count": 177,
+      "material_line_count": 158,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "连锁配置业务规则所在，含配置键格式与唯一性校验、21个内置配置键不可删除的判断，以及预约间隔、会员折扣、最低充值金额、报表天数、退单时限与默认工位数各自区间的数值校验。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/ShouYeService.java",
+      "selected": true,
+      "line_count": 62,
+      "material_line_count": 52,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "首页概览业务规则所在，汇总今日开单、实收、预约、低库存、会员与发型师各项计数。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/XiangMuService.java",
+      "selected": true,
+      "line_count": 157,
+      "material_line_count": 141,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "服务项目业务规则所在，含编码与名称唯一、会员价不得高于标准价、时长15到480分钟校验，以及被工单引用后只能下架不能删除的判断。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/YingShouService.java",
+      "selected": true,
+      "line_count": 99,
+      "material_line_count": 83,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "营收统计业务规则所在，含默认最近30天的日期范围计算、各类汇总口径与项目分类占比的计算。"
+    },
+    {
+      "path": "src/main/java/meijiequan/service/YuYueService.java",
+      "selected": true,
+      "line_count": 203,
+      "material_line_count": 185,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由文件证据",
+      "model_reason": "预约业务规则所在，含预约号生成、顾客手机号格式校验、预约时间不得早于当前时间、预计时长范围、工位号不超过门店工位数，以及同发型师与同工位前后30分钟冲突检测。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/FaXingShiDao.java",
+      "selected": true,
+      "line_count": 176,
+      "material_line_count": 155,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "发型师数据访问，含列表分页查询、唯一性查询与统计计数语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/GongDanDao.java",
+      "selected": true,
+      "line_count": 252,
+      "material_line_count": 227,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "工单数据访问，含工单主表与两类明细的写入语句、列表分页查询，以及今日开单与今日实收的统计语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/HaoCaiDao.java",
+      "selected": true,
+      "line_count": 249,
+      "material_line_count": 225,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "耗材数据访问，含库存更新、出入库流水写入与低库存筛选语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/HuiYuanDao.java",
+      "selected": true,
+      "line_count": 246,
+      "material_line_count": 216,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "会员数据访问，含余额更新、累计消费增减与储值消费流水写入语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/MenDianDao.java",
+      "selected": true,
+      "line_count": 103,
+      "material_line_count": 85,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "门店数据访问，含门店列表、名称唯一性查询与关联数据计数的语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/XiangMuDao.java",
+      "selected": true,
+      "line_count": 185,
+      "material_line_count": 161,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "服务项目数据访问，含上架项目查询、分类汇总与被工单引用次数的统计语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/XiTongPeiZhiDao.java",
+      "selected": true,
+      "line_count": 131,
+      "material_line_count": 115,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "连锁配置数据访问，含按键取值、分组查询与配置项增删改语句。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/YingShouDao.java",
+      "selected": true,
+      "line_count": 160,
+      "material_line_count": 135,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "营收统计数据访问，含按开单时间过滤的六组分组汇总SQL，是统计口径的直接体现。"
+    },
+    {
+      "path": "src/main/java/meijiequan/dao/YuYueDao.java",
+      "selected": true,
+      "line_count": 209,
+      "material_line_count": 185,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "预约数据访问，含冲突检测的两条时间重叠查询语句与当日预约查询，是预约排重规则在SQL层的体现。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/FaXingShi.java",
+      "selected": true,
+      "line_count": 116,
+      "material_line_count": 89,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "发型师实体，承载工号、职级、提成比例与状态字段。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/GongDan.java",
+      "selected": true,
+      "line_count": 161,
+      "material_line_count": 124,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "工单主表实体，承载工单号、顾客、金额、支付方式、评分评价与开单时间等开单核心字段。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/HuiYuan.java",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 90,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "会员实体，承载卡号、等级、余额、累计充值与累计消费字段。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/KaiDanHaoCaiMingXi.java",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 17,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "开单耗材明细请求对象，承载耗材与用量，是耗材明细多行录入的数据载体。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/KaiDanXiangMuMingXi.java",
+      "selected": true,
+      "line_count": 34,
+      "material_line_count": 25,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "开单项目明细请求对象，承载项目、单价与数量，是项目明细多行录入的数据载体。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/YuYue.java",
+      "selected": true,
+      "line_count": 124,
+      "material_line_count": 95,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "预约实体，承载预约号、顾客、门店、发型师、工位与预约时段字段。"
+    },
+    {
+      "path": "src/main/java/meijiequan/model/ZhuangTaiDan.java",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 17,
+      "priority": 20,
+      "selection_tier": "backend",
+      "evidence": "页面文件证据",
+      "model_reason": "状态变更请求对象，供预约状态推进使用。"
+    },
+    {
+      "path": "src/main/java/meijiequan/common/DanWeiZhuanHuan.java",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 37,
+      "priority": 30,
+      "selection_tier": "backend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "请求体参数提取工具，供控制器从JSON请求体中取值。"
+    },
+    {
+      "path": "src/main/java/meijiequan/common/LiuRongRiQiQiJie.java",
+      "selected": true,
+      "line_count": 48,
+      "material_line_count": 38,
+      "priority": 30,
+      "selection_tier": "backend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "宽松日期解析工具，兼容空格与T分隔两种日期时间写法。"
+    },
+    {
+      "path": "src/main/java/meijiequan/common/RiQiPeiZhi.java",
+      "selected": true,
+      "line_count": 26,
+      "material_line_count": 21,
+      "priority": 30,
+      "selection_tier": "backend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "Jackson日期配置，保证日期时间在接口中的序列化格式一致。"
+    },
+    {
+      "path": "src/main/java/meijiequan/common/ShuJuGongJu.java",
+      "selected": true,
+      "line_count": 77,
+      "material_line_count": 65,
+      "priority": 30,
+      "selection_tier": "backend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "数字与字符串处理工具，供各服务类做空值与数字转换。"
+    },
+    {
+      "path": "src/main/java/meijiequan/common/TongYongHuanZhuang.java",
+      "selected": true,
+      "line_count": 42,
+      "material_line_count": 35,
+      "priority": 30,
+      "selection_tier": "backend",
+      "evidence": "数据交互文件证据",
+      "model_reason": "统一返回结构与分页结果构造工具，是各接口返回格式的共同基础。"
+    },
+    {
+      "path": "src/main/java/meijiequan/MeijiequanApplication.java",
+      "selected": true,
+      "line_count": 24,
+      "material_line_count": 19,
+      "priority": 35,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "程序启动类，标注Spring Boot自动装配并作为打包后的入口。"
+    },
+    {
+      "path": "src/main/resources/static/index.html",
+      "selected": true,
+      "line_count": 142,
+      "material_line_count": 134,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "首页概览页的页面结构，含顶部导航、六张统计卡片、最近开单表格、今日预约安排与常用入口区。"
+    },
+    {
+      "path": "src/main/resources/static/js/common.js",
+      "selected": true,
+      "line_count": 374,
+      "material_line_count": 324,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端公共脚本，含表格渲染、分页条、弹窗开关、状态标签配色、提示条与门店发型师下拉填充等全局交互。"
+    },
+    {
+      "path": "src/main/resources/static/js/faxingshi.js",
+      "selected": true,
+      "line_count": 186,
+      "material_line_count": 172,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "发型师页面脚本，含职级变更自动带出默认提成、手工改过则不再覆盖的逻辑与新增编辑删除的请求处理。"
+    }
+  ],
+  "confirmed_by": "user",
+  "confirmation_note": "用户确认代码文件选择清单：47 个文件（后端业务源码全量 + 前端 3 个文件），有效行数 5129 行，约 102 页",
+  "confirmed_at": "2026-12-02T06:48:31+00:00"
+}

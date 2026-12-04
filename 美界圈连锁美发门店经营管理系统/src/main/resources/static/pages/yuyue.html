@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工位预约 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html" class="dang-qian">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">工位预约</div>
+    <div class="biao-ti-shuo">同一工位同一时间只能排一位顾客，系统会帮你把冲突挡掉</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>预约号 / 顾客</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>开始日期</label>
+            <input type="date" id="kai-shi">
+        </div>
+        <div class="xiang">
+            <label>结束日期</label>
+            <input type="date" id="jie-shu">
+        </div>
+        <div class="xiang">
+            <label>门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang">
+            <label>发型师</label>
+            <select id="fa-xing-shi"></select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="待确认">待确认</option>
+                <option value="已确认">已确认</option>
+                <option value="已到店">已到店</option>
+                <option value="已完成">已完成</option>
+                <option value="已取消">已取消</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            预约列表
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">新增预约</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>预约号</th>
+                    <th>顾客</th>
+                    <th>手机</th>
+                    <th>门店</th>
+                    <th>发型师</th>
+                    <th>项目</th>
+                    <th>工位</th>
+                    <th>预约时间</th>
+                    <th class="shu-zi">时长(分)</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="yu-yue-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">新增预约</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>顾客姓名 <span class="xu">*</span></label>
+                    <input type="text" name="guKeXingMing">
+                </div>
+                <div class="xiang">
+                    <label>顾客手机 <span class="xu">*</span></label>
+                    <input type="text" name="guKeDianHua">
+                </div>
+                <div class="xiang">
+                    <label>门店 <span class="xu">*</span></label>
+                    <select name="menDianId" id="biao-men-dian"></select>
+                </div>
+                <div class="xiang">
+                    <label>发型师 <span class="xu">*</span></label>
+                    <select name="faXingShiId" id="biao-fa-xing-shi"></select>
+                </div>
+                <div class="xiang">
+                    <label>服务项目</label>
+                    <select name="xiangMuId" id="biao-xiang-mu"></select>
+                </div>
+                <div class="xiang">
+                    <label>工位号 <span class="xu">*</span></label>
+                    <input type="text" name="gongWeiHao" placeholder="比如 A01">
+                </div>
+                <div class="xiang">
+                    <label>预约时间 <span class="xu">*</span></label>
+                    <input type="datetime-local" name="yuYueShiJian">
+                </div>
+                <div class="xiang">
+                    <label>预计时长（分钟）</label>
+                    <input type="number" name="yuJiShiChang" value="60" min="15" max="480">
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="待确认">待确认</option>
+                        <option value="已确认">已确认</option>
+                        <option value="已到店">已到店</option>
+                        <option value="已完成">已完成</option>
+                        <option value="已取消">已取消</option>
+                    </select>
+                </div>
+                <div class="xiang man">
+                    <label>备注</label>
+                    <textarea name="beiZhu"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/yuyue.js"></script>
+</body>
+</html>

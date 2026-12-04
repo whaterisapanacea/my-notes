@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店营收统计 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html" class="dang-qian">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">门店营收统计</div>
+    <div class="biao-ti-shuo">退单不计入营收，单独计数；统计口径是开单时间</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>开始日期</label>
+            <input type="date" id="kai-shi">
+        </div>
+        <div class="xiang">
+            <label>结束日期</label>
+            <input type="date" id="jie-shu">
+        </div>
+        <div class="xiang">
+            <label>门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">近30天</button>
+        </div>
+    </div>
+
+    <div class="ka-pian-qu">
+        <div class="ka-pian">
+            <div class="biao-zhi">开单数</div>
+            <div class="shu-zhi" id="zh-kai-dan">-</div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">实收合计</div>
+            <div class="shu-zhi" id="zh-shi-shou">-<span class="shu-zhi dan-wei">元</span></div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">原价合计</div>
+            <div class="shu-zhi" id="zh-yuan-jia">-<span class="shu-zhi dan-wei">元</span></div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">耗材成本</div>
+            <div class="shu-zhi" id="zh-hao-cai">-<span class="shu-zhi dan-wei">元</span></div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">储值充值</div>
+            <div class="shu-zhi" id="zh-chong-zhi">-<span class="shu-zhi dan-wei">元</span></div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">退单数</div>
+            <div class="shu-zhi" id="zh-tui-dan">-</div>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">每日实收趋势</div>
+        <div class="nei">
+            <canvas class="zhi-tu" id="qu-zhou-tu"></canvas>
+            <div class="zhi-tu-shuo" id="qu-zhou-shuo"></div>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">各门店业绩</div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>门店</th>
+                    <th class="shu-zi">开单数</th>
+                    <th class="shu-zi">原价合计</th>
+                    <th class="shu-zi">实收合计</th>
+                    <th class="shu-zi">客单价</th>
+                </tr>
+                </thead>
+                <tbody id="men-dian-biao"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="ying-ye-shou-ye">
+        <div class="mian-ban">
+            <div class="tou">项目分类收入</div>
+            <div class="nei" style="padding:0">
+                <table class="biao-ge">
+                    <thead>
+                    <tr>
+                        <th>分类</th>
+                        <th class="shu-zi">开单数</th>
+                        <th class="shu-zi">数量</th>
+                        <th class="shu-zi">金额</th>
+                        <th class="shu-zi">占比</th>
+                    </tr>
+                    </thead>
+                    <tbody id="xiang-mu-biao"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mian-ban">
+            <div class="tou">支付方式分布</div>
+            <div class="nei" style="padding:0">
+                <table class="biao-ge">
+                    <thead>
+                    <tr>
+                        <th>支付方式</th>
+                        <th class="shu-zi">笔数</th>
+                        <th class="shu-zi">金额</th>
+                    </tr>
+                    </thead>
+                    <tbody id="zhi-fu-biao"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">发型师业绩与提成</div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>发型师</th>
+                    <th>职级</th>
+                    <th>门店</th>
+                    <th class="shu-zi">工单数</th>
+                    <th class="shu-zi">实收金额</th>
+                    <th class="shu-zi">提成金额</th>
+                </tr>
+                </thead>
+                <tbody id="fa-xing-shi-biao"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/yingshou.js"></script>
+</body>
+</html>

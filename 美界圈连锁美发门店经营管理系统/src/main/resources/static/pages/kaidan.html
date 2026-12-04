@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开单收银 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html" class="dang-qian">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">开单收银</div>
+    <div class="biao-ti-shuo">选项目、算金额、选支付方式，储值卡会直接扣余额</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>工单号 / 顾客</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>开始日期</label>
+            <input type="date" id="kai-shi">
+        </div>
+        <div class="xiang">
+            <label>结束日期</label>
+            <input type="date" id="jie-shu">
+        </div>
+        <div class="xiang">
+            <label>门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang">
+            <label>发型师</label>
+            <select id="fa-xing-shi"></select>
+        </div>
+        <div class="xiang">
+            <label>支付方式</label>
+            <select id="zhi-fu-fang-shi">
+                <option value="">全部方式</option>
+                <option value="现金">现金</option>
+                <option value="微信">微信</option>
+                <option value="支付宝">支付宝</option>
+                <option value="银行卡">银行卡</option>
+                <option value="储值卡">储值卡</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="已收款">已收款</option>
+                <option value="已退单">已退单</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            工单列表
+            <button class="anniu zhu" id="kai-dan-anniu" style="float:right">开单收银</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>工单号</th>
+                    <th>顾客</th>
+                    <th>门店</th>
+                    <th>发型师</th>
+                    <th class="shu-zi">原价</th>
+                    <th class="shu-zi">折扣</th>
+                    <th class="shu-zi">应收</th>
+                    <th class="shu-zi">实收</th>
+                    <th>支付方式</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="kai-dan-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="kai-dan-mo-tai">
+    <div class="mo-tai-kuang da">
+        <div class="mo-tai-tou">
+            开单收银
+            <button class="guan-bi" onclick="guanBiMoTai('kai-dan-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="kai-dan-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>会员（散客留空）</label>
+                    <select id="kd-hui-yuan"></select>
+                </div>
+                <div class="xiang">
+                    <label>散客姓名</label>
+                    <input type="text" id="kd-gu-ke" placeholder="选了会员就不用填">
+                </div>
+                <div class="xiang">
+                    <label>门店 <span class="xu">*</span></label>
+                    <select id="kd-men-dian"></select>
+                </div>
+                <div class="xiang">
+                    <label>发型师 <span class="xu">*</span></label>
+                    <select id="kd-fa-xing-shi"></select>
+                </div>
+                <div class="xiang">
+                    <label>折扣（0.5 到 1）</label>
+                    <input type="number" id="kd-zhe-kou" step="0.01" min="0.5" max="1" value="1">
+                </div>
+                <div class="xiang">
+                    <label>支付方式</label>
+                    <select id="kd-zhi-fu">
+                        <option value="现金">现金</option>
+                        <option value="微信">微信</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="银行卡">银行卡</option>
+                        <option value="储值卡">储值卡</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="biao-ti" style="font-size:14px;margin:14px 0 8px">服务项目</div>
+            <div class="ming-xi-bian-ji">
+                <div class="hang" style="background:#f7f8fa;font-size:12px;color:#5b6470">
+                    <span class="ming">项目</span>
+                    <span style="width:100px">单价</span>
+                    <span style="width:70px">数量</span>
+                    <span class="jin-e-jiao-hu" style="width:90px">小计</span>
+                    <span style="width:50px"></span>
+                </div>
+                <div id="kd-xiang-mu-lie"></div>
+            </div>
+            <button class="anniu" id="kd-tian-jia-xiang-mu">加一行项目</button>
+
+            <div class="biao-ti" style="font-size:14px;margin:16px 0 8px">耗材出库（可不填）</div>
+            <div class="ming-xi-bian-ji">
+                <div class="hang" style="background:#f7f8fa;font-size:12px;color:#5b6470">
+                    <span class="ming">耗材</span>
+                    <span style="width:80px">数量</span>
+                    <span style="width:80px"></span>
+                </div>
+                <div id="kd-hao-cai-lie"></div>
+            </div>
+            <button class="anniu" id="kd-tian-jia-hao-cai">加一行耗材</button>
+
+            <div style="margin-top:16px;padding:12px;background:#fafbfc;border-radius:5px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+                    <span>原价合计</span><span id="kd-yuan-jia">0.00</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+                    <span>应收</span><span id="kd-ying-shou">0.00</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+                    <span>实收</span>
+                    <span><input type="number" id="kd-shi-shou" step="0.01" min="0"
+                                 style="width:110px;text-align:right"></span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px">
+                    <span>备注</span>
+                    <input type="text" id="kd-bei-zhu" style="width:280px">
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('kai-dan-mo-tai')">取消</button>
+            <button class="anniu lan" id="kd-suan-jie">重新算价</button>
+            <button class="anniu zhu" id="kd-bao-cun">确认收款</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="xiang-qing-mo-tai">
+    <div class="mo-tai-kuang da">
+        <div class="mo-tai-tou">
+            工单明细
+            <button class="guan-bi" onclick="guanBiMoTai('xiang-qing-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="xiang-qing" id="xq-tou-shu"></div>
+            <div class="biao-ti" style="font-size:14px;margin-bottom:8px">项目明细</div>
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>项目</th>
+                    <th class="shu-zi">单价</th>
+                    <th class="shu-zi">数量</th>
+                    <th class="shu-zi">金额</th>
+                </tr>
+                </thead>
+                <tbody id="xq-xiang-mu"></tbody>
+            </table>
+            <div class="biao-ti" style="font-size:14px;margin:14px 0 8px">耗材明细</div>
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>耗材</th>
+                    <th class="shu-zi">单价</th>
+                    <th class="shu-zi">数量</th>
+                    <th class="shu-zi">金额</th>
+                </tr>
+                </thead>
+                <tbody id="xq-hao-cai"></tbody>
+            </table>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu zhu" onclick="guanBiMoTai('xiang-qing-mo-tai')">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/kaidan.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "action": "初稿生成",
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "round": 2,
+      "action": "压缩重复、保留流程衔接",
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "round": 3,
+      "action": "制式模板与机器生成特征复核",
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "round": 4,
+      "action": "设计取舍原因与边界情形复核",
+      "issues": [],
+      "warnings": []
+    }
+  ],
+  "module_count": 10
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发型师管理 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html" class="dang-qian">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">发型师管理</div>
+    <div class="biao-ti-shuo">记着每个人的工号、擅长项目和提成比例，排班和算提成都用得上</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>姓名 / 工号 / 手机</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>所属门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang">
+            <label>职级</label>
+            <select id="zhi-ji">
+                <option value="">全部职级</option>
+                <option value="初级">初级</option>
+                <option value="中级">中级</option>
+                <option value="高级">高级</option>
+                <option value="总监">总监</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="在职">在职</option>
+                <option value="休假">休假</option>
+                <option value="离职">离职</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            发型师名单
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">新增发型师</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>工号</th>
+                    <th>姓名</th>
+                    <th>手机</th>
+                    <th>职级</th>
+                    <th>擅长项目</th>
+                    <th>所属门店</th>
+                    <th class="shu-zi">提成%</th>
+                    <th>入职日期</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="fa-xing-shi-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">新增发型师</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>工号 <span class="xu">*</span></label>
+                    <input type="text" name="gongHao" placeholder="比如 FX013">
+                </div>
+                <div class="xiang">
+                    <label>姓名 <span class="xu">*</span></label>
+                    <input type="text" name="xingMing">
+                </div>
+                <div class="xiang">
+                    <label>手机 <span class="xu">*</span></label>
+                    <input type="text" name="dianHua" placeholder="11位手机号">
+                </div>
+                <div class="xiang">
+                    <label>所属门店 <span class="xu">*</span></label>
+                    <select name="menDianId" id="biao-men-dian"></select>
+                </div>
+                <div class="xiang">
+                    <label>职级 <span class="xu">*</span></label>
+                    <select name="zhiJi" id="biao-zhi-ji">
+                        <option value="初级">初级</option>
+                        <option value="中级">中级</option>
+                        <option value="高级">高级</option>
+                        <option value="总监">总监</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>提成比例 %</label>
+                    <input type="number" name="tiCheng" step="0.01" min="0" max="100">
+                </div>
+                <div class="xiang">
+                    <label>入职日期</label>
+                    <input type="date" name="ruZhiRiQi">
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="在职">在职</option>
+                        <option value="休假">休假</option>
+                        <option value="离职">离职</option>
+                    </select>
+                </div>
+                <div class="xiang man">
+                    <label>擅长项目</label>
+                    <input type="text" name="shanChang" placeholder="用逗号隔开，比如 染发,烫发">
+                </div>
+                <div class="xiang man">
+                    <label>备注</label>
+                    <textarea name="beiZhu"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/faxingshi.js"></script>
+</body>
+</html>

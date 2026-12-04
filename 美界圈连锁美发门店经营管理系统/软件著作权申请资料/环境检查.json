@@ -1,0 +1,24 @@
+{
+  "output_directory": "当前目录/软件著作权申请资料",
+  "capabilities": {
+    "markdown_drafts": true,
+    "application_docx": true,
+    "basic_docx": true,
+    "python_docx": true,
+    "pandoc_preview": false,
+    "operation_video_frames": false,
+    "code_pdf_direct": true
+  },
+  "versions": {
+    "fpdf2": "2.9.0",
+    "pandoc": "not found",
+    "ffmpeg": "not found",
+    "ffprobe": "not found"
+  },
+  "final_docx_mode": "python-docx",
+  "recommendation": "python-docx 可用，将采用 python-docx 生成符合规范的 Word 文档。fpdf2 可用，代码鉴别材料的 PDF 可由中间 Markdown 直接渲染，无须 Microsoft Word 或 LibreOffice；操作手册的 PDF 仍须经 Word 导出，因其目录页码由 Word 的域回填。",
+  "install_prompt": "无须安装，python-docx 已可用。",
+  "requires_user_input": false,
+  "confirmation_stage": null,
+  "next_action": "DOCX 生成环境可用，可进入项目分析。"
+}

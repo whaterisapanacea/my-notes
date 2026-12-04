@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="index.html" class="dang-qian">首页</a>
+        <a href="pages/faxingshi.html">发型师</a>
+        <a href="pages/yuyue.html">工位预约</a>
+        <a href="pages/xiangmu.html">服务项目</a>
+        <a href="pages/huiyuan.html">会员储值</a>
+        <a href="pages/kaidan.html">开单收银</a>
+        <a href="pages/haocai.html">耗材管理</a>
+        <a href="pages/gongdan.html">工单记录</a>
+        <a href="pages/yingshou.html">营收统计</a>
+        <a href="pages/peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">今日概览</div>
+    <div class="biao-ti-shuo">数据每天营业结束自动汇总，收银台和处理耗材的地方可以直接看</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="ka-pian-qu" id="ka-pian-qu">
+        <div class="ka-pian">
+            <div class="biao-zhi">今日开单</div>
+            <div class="shu-zhi" id="jt-kd">-</div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">今日实收</div>
+            <div class="shu-zhi" id="jt-ss">-<span class="shu-zhi dan-wei">元</span></div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">今日预约</div>
+            <div class="shu-zhi" id="jt-yy">-</div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">低库存耗材</div>
+            <div class="shu-zhi" id="jt-dk">-</div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">在册会员</div>
+            <div class="shu-zhi" id="jt-hy">-</div>
+        </div>
+        <div class="ka-pian">
+            <div class="biao-zhi">在职发型师</div>
+            <div class="shu-zhi" id="jt-fxs">-</div>
+        </div>
+    </div>
+
+    <div class="ying-ye-shou-ye">
+        <div>
+            <div class="mian-ban">
+                <div class="tou">最近开单</div>
+                <div class="nei" style="padding:0">
+                    <table class="biao-ge">
+                        <thead>
+                        <tr>
+                            <th>工单号</th>
+                            <th>顾客</th>
+                            <th>门店</th>
+                            <th>发型师</th>
+                            <th class="shu-zi">应收</th>
+                            <th>支付方式</th>
+                            <th>状态</th>
+                            <th>开单时间</th>
+                        </tr>
+                        </thead>
+                        <tbody id="zui-jin-biao"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mian-ban">
+                <div class="tou">今日预约安排</div>
+                <div class="nei" id="jin-ri-yu-yue"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="mian-ban">
+                <div class="tou">常用入口</div>
+                <div class="nei">
+                    <div class="lie-biao">
+                        <a class="xiang" href="pages/kaidan.html">
+                            <div class="biao">收银</div>
+                            <div class="zhi">开单收银</div>
+                            <div class="lei">给顾客结账、开发票工单</div>
+                        </a>
+                        <a class="xiang" href="pages/yuyue.html">
+                            <div class="biao">前台</div>
+                            <div class="zhi">工位预约</div>
+                            <div class="lei">排班、锁工位、改约</div>
+                        </a>
+                        <a class="xiang" href="pages/huiyuan.html">
+                            <div class="biao">客户</div>
+                            <div class="zhi">会员储值</div>
+                            <div class="lei">开卡、充值、查余额</div>
+                        </a>
+                        <a class="xiang" href="pages/haocai.html">
+                            <div class="biao">库房</div>
+                            <div class="zhi">耗材管理</div>
+                            <div class="lei">入库、出库、看流水</div>
+                        </a>
+                        <a class="xiang" href="pages/yingshou.html">
+                            <div class="biao">店长</div>
+                            <div class="zhi">营收统计</div>
+                            <div class="lei">门店业绩、提成核算</div>
+                        </a>
+                        <a class="xiang" href="pages/peizhi.html">
+                            <div class="biao">总部</div>
+                            <div class="zhi">连锁配置</div>
+                            <div class="lei">统一规则、门店参数</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mian-ban">
+                <div class="tou">基础数据</div>
+                <div class="nei">
+                    <div class="lie-biao" id="ji-chu-shu-ju"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/shouye.js"></script>
+</body>
+</html>

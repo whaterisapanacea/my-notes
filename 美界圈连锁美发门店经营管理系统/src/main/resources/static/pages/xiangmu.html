@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剪染烫项目管理 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html" class="dang-qian">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">剪染烫项目管理</div>
+    <div class="biao-ti-shuo">价目表和时长都从这里定，改完开单那边立刻生效</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>名称 / 编码</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>分类</label>
+            <select id="fen-lei">
+                <option value="">全部分类</option>
+                <option value="剪发">剪发</option>
+                <option value="染发">染发</option>
+                <option value="烫发">烫发</option>
+                <option value="护理">护理</option>
+                <option value="造型">造型</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="上架">上架</option>
+                <option value="下架">下架</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            项目价目表
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">新增项目</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>编码</th>
+                    <th>项目名称</th>
+                    <th>分类</th>
+                    <th class="shu-zi">标准价</th>
+                    <th class="shu-zi">会员价</th>
+                    <th class="shu-zi">时长(分)</th>
+                    <th class="shu-zi">耗材成本</th>
+                    <th>状态</th>
+                    <th>说明</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="xiang-mu-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">新增项目</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>项目编码 <span class="xu">*</span></label>
+                    <input type="text" name="xiangMuBianMa" placeholder="比如 XM021">
+                </div>
+                <div class="xiang">
+                    <label>项目名称 <span class="xu">*</span></label>
+                    <input type="text" name="xiangMuMing">
+                </div>
+                <div class="xiang">
+                    <label>分类 <span class="xu">*</span></label>
+                    <select name="fenLei">
+                        <option value="剪发">剪发</option>
+                        <option value="染发">染发</option>
+                        <option value="烫发">烫发</option>
+                        <option value="护理">护理</option>
+                        <option value="造型">造型</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>标准价 <span class="xu">*</span></label>
+                    <input type="number" name="biaoZhunJia" step="0.01" min="0">
+                </div>
+                <div class="xiang">
+                    <label>会员价 <span class="xu">*</span></label>
+                    <input type="number" name="huiYuanJia" step="0.01" min="0">
+                </div>
+                <div class="xiang">
+                    <label>时长（分钟）</label>
+                    <input type="number" name="shiChang" value="60" min="15" max="480">
+                </div>
+                <div class="xiang">
+                    <label>耗材成本</label>
+                    <input type="number" name="haoCaiChengBen" step="0.01" min="0" value="0">
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="上架">上架</option>
+                        <option value="下架">下架</option>
+                    </select>
+                </div>
+                <div class="xiang man">
+                    <label>说明</label>
+                    <textarea name="shuoMing"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/xiangmu.js"></script>
+</body>
+</html>

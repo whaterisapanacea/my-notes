@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员储值 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html" class="dang-qian">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">会员储值</div>
+    <div class="biao-ti-shuo">一个手机号只能开一张卡，充值按等级给赠送，余额实时可查</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>卡号 / 姓名 / 手机</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>等级</label>
+            <select id="deng-ji">
+                <option value="">全部等级</option>
+                <option value="普通">普通</option>
+                <option value="银卡">银卡</option>
+                <option value="金卡">金卡</option>
+                <option value="黑金">黑金</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>开卡门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="正常">正常</option>
+                <option value="冻结">冻结</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            会员列表
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">开新卡</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>卡号</th>
+                    <th>姓名</th>
+                    <th>手机</th>
+                    <th>等级</th>
+                    <th class="shu-zi">余额</th>
+                    <th class="shu-zi">累计充值</th>
+                    <th class="shu-zi">累计消费</th>
+                    <th>开卡门店</th>
+                    <th>开卡日期</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="hui-yuan-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">开新卡</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>姓名 <span class="xu">*</span></label>
+                    <input type="text" name="xingMing">
+                </div>
+                <div class="xiang">
+                    <label>手机 <span class="xu">*</span></label>
+                    <input type="text" name="dianHua">
+                </div>
+                <div class="xiang">
+                    <label>开卡门店 <span class="xu">*</span></label>
+                    <select name="menDianId" id="biao-men-dian"></select>
+                </div>
+                <div class="xiang">
+                    <label>会员等级</label>
+                    <select name="dengJi">
+                        <option value="普通">普通</option>
+                        <option value="银卡">银卡</option>
+                        <option value="金卡">金卡</option>
+                        <option value="黑金">黑金</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>开卡日期</label>
+                    <input type="date" name="kaiKaRiQi">
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="正常">正常</option>
+                        <option value="冻结">冻结</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="chong-zhi-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            会员充值
+            <button class="guan-bi" onclick="guanBiMoTai('chong-zhi-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="chong-zhi-mo-tai-ti-shi"></div>
+            <div class="bao-zhu yi-lie">
+                <div class="xiang">
+                    <label>充值金额 <span class="xu">*</span></label>
+                    <input type="number" id="chong-zhi-jin-e" step="0.01" min="1" max="50000"
+                           placeholder="最低充值金额以连锁配置为准">
+                </div>
+                <div class="xiang">
+                    <label>赠送金额（不填按等级自动算）</label>
+                    <input type="number" id="chong-zhi-zeng-song" step="0.01" min="0">
+                </div>
+                <div class="xiang">
+                    <label>支付方式</label>
+                    <select id="chong-zhi-zhi-fu">
+                        <option value="微信">微信</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="现金">现金</option>
+                        <option value="银行卡">银行卡</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>经办人</label>
+                    <input type="text" id="chong-zhi-cao-zuo-ren" placeholder="谁收的钱">
+                </div>
+            </div>
+            <div class="ti-shi xian-shi cheng-gong" id="chong-zhi-ti-shi" style="display:none"></div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('chong-zhi-mo-tai')">关闭</button>
+            <button class="anniu zhu" id="chong-zhi-baocun">确认充值</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="liu-shui-mo-tai">
+    <div class="mo-tai-kuang da">
+        <div class="mo-tai-tou">
+            充值与消费记录
+            <button class="guan-bi" onclick="guanBiMoTai('liu-shui-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div id="chong-zhi-ji-lu" style="margin-bottom:18px">
+                <div class="biao-ti" style="font-size:14px;margin-bottom:8px">充值记录</div>
+                <table class="biao-ge">
+                    <thead>
+                    <tr>
+                        <th>充值金额</th>
+                        <th>赠送金额</th>
+                        <th>到账合计</th>
+                        <th>支付方式</th>
+                        <th>经办人</th>
+                        <th>时间</th>
+                    </tr>
+                    </thead>
+                    <tbody id="chong-zhi-biao"></tbody>
+                </table>
+            </div>
+            <div class="biao-ti" style="font-size:14px;margin-bottom:8px">储值消费记录</div>
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>工单号</th>
+                    <th class="shu-zi">消费金额</th>
+                    <th class="shu-zi">消费后余额</th>
+                    <th>时间</th>
+                </tr>
+                </thead>
+                <tbody id="xiao-fei-biao"></tbody>
+            </table>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu zhu" onclick="guanBiMoTai('liu-shui-mo-tai')">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/huiyuan.js"></script>
+</body>
+</html>

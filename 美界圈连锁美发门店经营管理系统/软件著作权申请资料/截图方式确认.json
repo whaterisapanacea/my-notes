@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "已用 Playwright 驱动 Chromium 完成浏览器自动化截图，共 22 张真实界面截图",
+  "confirmed_at": "2026-12-02T06:48:12+00:00"
+}

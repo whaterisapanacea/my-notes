@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>耗材管理 - 美界圈连锁美发门店经营管理系统</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="tou-bu">
+    <div class="biao-zhi">美界圈连锁美发门店经营管理系统</div>
+    <nav class="dao-lan">
+        <a href="../index.html">首页</a>
+        <a href="faxingshi.html">发型师</a>
+        <a href="yuyue.html">工位预约</a>
+        <a href="xiangmu.html">服务项目</a>
+        <a href="huiyuan.html">会员储值</a>
+        <a href="kaidan.html">开单收银</a>
+        <a href="haocai.html" class="dang-qian">耗材管理</a>
+        <a href="gongdan.html">工单记录</a>
+        <a href="yingshou.html">营收统计</a>
+        <a href="peizhi.html">连锁配置</a>
+    </nav>
+</div>
+
+<div class="ye-mian">
+    <div class="biao-ti">耗材管理</div>
+    <div class="biao-ti-shuo">染膏、烫发水这些的进出库都记流水，库存低于安全线会自动标出来</div>
+
+    <div id="ti-shi" class="ti-shi"></div>
+
+    <div class="cha-xun-qu">
+        <div class="xiang">
+            <label>名称 / 编码 / 供应商</label>
+            <input type="text" id="guan-jian-zi" placeholder="关键字">
+        </div>
+        <div class="xiang">
+            <label>分类</label>
+            <select id="fen-lei">
+                <option value="">全部分类</option>
+                <option value="染膏">染膏</option>
+                <option value="烫发水">烫发水</option>
+                <option value="洗护">洗护</option>
+                <option value="工具">工具</option>
+                <option value="其他">其他</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>门店</label>
+            <select id="men-dian"></select>
+        </div>
+        <div class="xiang">
+            <label>状态</label>
+            <select id="zhuang-tai">
+                <option value="">全部状态</option>
+                <option value="正常">正常</option>
+                <option value="停用">停用</option>
+            </select>
+        </div>
+        <div class="xiang">
+            <label>只看低库存</label>
+            <select id="di-ku-cun">
+                <option value="false">否</option>
+                <option value="true">是</option>
+            </select>
+        </div>
+        <div class="xiang anniu">
+            <button class="anniu zhu" id="cha-xun-anniu">查询</button>
+            <button class="anniu" id="chong-zhi-anniu">重置</button>
+        </div>
+    </div>
+
+    <div class="mian-ban">
+        <div class="tou">
+            耗材库存
+            <button class="anniu zhu" id="tian-jia-anniu" style="float:right">新增耗材</button>
+        </div>
+        <div class="nei" style="padding:0">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>编码</th>
+                    <th>名称</th>
+                    <th>分类</th>
+                    <th class="shu-zi">库存</th>
+                    <th class="shu-zi">安全库存</th>
+                    <th>单位</th>
+                    <th class="shu-zi">进价</th>
+                    <th>供应商</th>
+                    <th>门店</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="hao-cai-biao"></tbody>
+            </table>
+            <div class="fen-ye">
+                <span id="zong-shu"></span>
+                <div class="ye-shu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="tian-jia-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            <span id="mo-tai-biao-ti">新增耗材</span>
+            <button class="guan-bi" onclick="guanBiMoTai('tian-jia-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="tian-jia-mo-tai-ti-shi"></div>
+            <div class="bao-zhu">
+                <div class="xiang">
+                    <label>编码 <span class="xu">*</span></label>
+                    <input type="text" name="haoCaiBianMa" placeholder="比如 HC016">
+                </div>
+                <div class="xiang">
+                    <label>名称 <span class="xu">*</span></label>
+                    <input type="text" name="mingCheng">
+                </div>
+                <div class="xiang">
+                    <label>分类 <span class="xu">*</span></label>
+                    <select name="fenLei">
+                        <option value="染膏">染膏</option>
+                        <option value="烫发水">烫发水</option>
+                        <option value="洗护">洗护</option>
+                        <option value="工具">工具</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>单位 <span class="xu">*</span></label>
+                    <input type="text" name="danWei" value="瓶">
+                </div>
+                <div class="xiang">
+                    <label>库存数量</label>
+                    <input type="number" name="kuCun" min="0" value="0">
+                </div>
+                <div class="xiang">
+                    <label>安全库存</label>
+                    <input type="number" name="anQuanKuCun" min="0" value="5">
+                </div>
+                <div class="xiang">
+                    <label>进价</label>
+                    <input type="number" name="jinJia" step="0.01" min="0" value="0">
+                </div>
+                <div class="xiang">
+                    <label>所属门店 <span class="xu">*</span></label>
+                    <select name="menDianId" id="biao-men-dian"></select>
+                </div>
+                <div class="xiang">
+                    <label>状态</label>
+                    <select name="zhuangTai">
+                        <option value="正常">正常</option>
+                        <option value="停用">停用</option>
+                    </select>
+                </div>
+                <div class="xiang man">
+                    <label>供应商</label>
+                    <input type="text" name="gongYingShang">
+                </div>
+            </div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('tian-jia-mo-tai')">取消</button>
+            <button class="anniu zhu" id="bao-cun-anniu">保存</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="liu-shui-mo-tai">
+    <div class="mo-tai-kuang">
+        <div class="mo-tai-tou">
+            出入库
+            <button class="guan-bi" onclick="guanBiMoTai('liu-shui-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <div class="ti-shi" id="liu-shui-mo-tai-ti-shi"></div>
+            <div class="bao-zhu yi-lie">
+                <div class="xiang">
+                    <label>操作类型</label>
+                    <select id="ls-lei-xing">
+                        <option value="入库">入库</option>
+                        <option value="出库">出库</option>
+                    </select>
+                </div>
+                <div class="xiang">
+                    <label>数量 <span class="xu">*</span></label>
+                    <input type="number" id="ls-shu-liang" min="1" value="1">
+                </div>
+                <div class="xiang">
+                    <label>经办人</label>
+                    <input type="text" id="ls-cao-zuo-ren">
+                </div>
+                <div class="xiang">
+                    <label>说明</label>
+                    <input type="text" id="ls-bei-zhu" placeholder="比如 补货">
+                </div>
+            </div>
+            <div id="ls-xian-yu" style="margin-top:10px;font-size:13px;color:#5b6470"></div>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu" onclick="guanBiMoTai('liu-shui-mo-tai')">取消</button>
+            <button class="anniu zhu" id="ls-bao-cun">确认</button>
+        </div>
+    </div>
+</div>
+
+<div class="mo-tai-meng-liao" id="ji-lu-mo-tai">
+    <div class="mo-tai-kuang da">
+        <div class="mo-tai-tou">
+            出入库流水
+            <button class="guan-bi" onclick="guanBiMoTai('ji-lu-mo-tai')">&times;</button>
+        </div>
+        <div class="mo-tai-nei">
+            <table class="biao-ge">
+                <thead>
+                <tr>
+                    <th>类型</th>
+                    <th class="shu-zi">数量</th>
+                    <th class="shu-zi">操作前库存</th>
+                    <th class="shu-zi">操作后库存</th>
+                    <th>关联工单</th>
+                    <th>经办人</th>
+                    <th>时间</th>
+                </tr>
+                </thead>
+                <tbody id="liu-shui-biao"></tbody>
+            </table>
+        </div>
+        <div class="mo-tai-di">
+            <button class="anniu zhu" onclick="guanBiMoTai('ji-lu-mo-tai')">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/haocai.js"></script>
+</body>
+</html>
