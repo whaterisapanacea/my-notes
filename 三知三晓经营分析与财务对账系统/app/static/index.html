@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三知三晓经营分析与财务对账系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo">三知三晓经营分析与财务对账系统</div>
+  <nav id="side-nav"></nav>
+</div>
+<div class="main">
+  <header class="topbar">
+    <h1 id="page-title">经营看板</h1>
+  </header>
+  <div id="content" class="content"></div>
+</div>
+<div id="motaichuang" class="motaichuang" style="display:none">
+  <div class="motaichuang-neirong">
+    <h3 id="motaichuang-title">新增</h3>
+    <div id="motaichuang-form"></div>
+    <div class="motaichuang-an-niu">
+      <button class="anniu quxiao" onclick="guanbiMotaichuang()">取消</button>
+      <button class="anniu tijiao" onclick="tijiaoMotaichuang()">确定</button>
+    </div>
+  </div>
+</div>
+<div id="xiangqing-tankuang" class="motaichuang" style="display:none">
+  <div class="motaichuang-neirong">
+    <h3 id="xiangqing-title">详情</h3>
+    <div id="xiangqing-neirong"></div>
+    <div class="motaichuang-an-niu">
+      <button class="anniu quxiao" onclick="guanbiXiangqing()">关闭</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" style="display:none"></div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/pages/kanban.js"></script>
+<script src="/static/js/pages/xiaoqu.js"></script>
+<script src="/static/js/pages/kecheng.js"></script>
+<script src="/static/js/pages/qudao.js"></script>
+<script src="/static/js/pages/zhifu.js"></script>
+<script src="/static/js/pages/dingdan.js"></script>
+<script src="/static/js/pages/duizhang.js"></script>
+<script src="/static/js/pages/chae.js"></script>
+<script src="/static/js/pages/tuifei.js"></script>
+<script src="/static/js/pages/fapiao.js"></script>
+<script src="/static/js/pages/shuiwu.js"></script>
+<script src="/static/js/pages/baobiao.js"></script>
+<script src="/static/js/pages/yujing.js"></script>
+<script src="/static/js/pages/ribao.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

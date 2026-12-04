@@ -1,0 +1,101 @@
+{
+  "software_name": "三知三晓经营分析与财务对账系统",
+  "project_root": "D:\\Desktop\\软著\\三知三晓经营分析与财务对账系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 33,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "三知三晓经营分析与财务对账系统",
+    "software_name_candidate": "三知三晓经营分析与财务对账系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "js baobiao",
+      "js chae",
+      "js dingdan",
+      "js duizhang",
+      "js fapiao",
+      "js kanban",
+      "js kecheng",
+      "js qudao",
+      "js ribao",
+      "js shuiwu",
+      "js tuifei",
+      "js xiaoqu",
+      "js yujing",
+      "js zhifu",
+      "baobiao service",
+      "biao yan service",
+      "cha e service",
+      "common service",
+      "dingdan service",
+      "duizhang service",
+      "fapiao service",
+      "kanban service",
+      "kecheng service",
+      "qudao service",
+      "ribao service",
+      "shuiwu service",
+      "tong ji service",
+      "tuifei service",
+      "xiaoqu service",
+      "yujing service"
+    ],
+    "entry_files": [],
+    "page_files": [
+      "app/static/js/pages/baobiao.js",
+      "app/static/js/pages/chae.js",
+      "app/static/js/pages/dingdan.js",
+      "app/static/js/pages/duizhang.js",
+      "app/static/js/pages/fapiao.js",
+      "app/static/js/pages/kanban.js",
+      "app/static/js/pages/kecheng.js",
+      "app/static/js/pages/qudao.js",
+      "app/static/js/pages/ribao.js",
+      "app/static/js/pages/shuiwu.js",
+      "app/static/js/pages/tuifei.js",
+      "app/static/js/pages/xiaoqu.js",
+      "app/static/js/pages/yujing.js",
+      "app/static/js/pages/zhifu.js"
+    ],
+    "component_files": [],
+    "api_files": [
+      "app/services/baobiao_service.py",
+      "app/services/biao_yan_service.py",
+      "app/services/cha_e_service.py",
+      "app/services/common_service.py",
+      "app/services/dingdan_service.py",
+      "app/services/duizhang_service.py",
+      "app/services/fapiao_service.py",
+      "app/services/kanban_service.py",
+      "app/services/kecheng_service.py",
+      "app/services/qudao_service.py",
+      "app/services/ribao_service.py",
+      "app/services/shuiwu_service.py",
+      "app/services/tong_ji_service.py",
+      "app/services/tuifei_service.py",
+      "app/services/xiaoqu_service.py",
+      "app/services/yujing_service.py",
+      "app/services/zhifu_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

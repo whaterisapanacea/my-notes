@@ -1,0 +1,16 @@
+# 分发辅助与运行时产物，不计入源程序量与代码鉴别材料
+start.bat
+start.sh
+data/
+*.db
+*.sqlite
+*.sqlite3
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+软件著作权申请资料/
+需求确认.md
+测试报告.md
+README.md
