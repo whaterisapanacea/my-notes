@@ -1,0 +1,27 @@
+server:
+  port: 8088
+
+spring:
+  datasource:
+    url: jdbc:sqlite:${DATA_DIR:./data}/app.db
+    username: ${DB_USER:form_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    clean-disabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.hsxa.form: DEBUG
+    org.springframework.security: INFO
+    org.mybatis: INFO
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:8081,http://127.0.0.1:5173,http://127.0.0.1:8081

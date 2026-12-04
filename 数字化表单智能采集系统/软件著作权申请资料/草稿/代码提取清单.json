@@ -1,0 +1,1217 @@
+{
+  "software_name": "数字化表单智能采集系统",
+  "version": "V1.0",
+  "mode": "front30_back30",
+  "lines_per_page": 50,
+  "rendered_pages": 60,
+  "total_pages": 60,
+  "segment_pages": 30,
+  "full_code_line_count": 14777,
+  "rendered_line_count": 3000,
+  "front_start": 1,
+  "front_end": 1500,
+  "back_start": 13278,
+  "back_end": 14777,
+  "file_order": "按相对路径升序",
+  "source_file_count": 171,
+  "files": [
+    {
+      "path": "form-ai-service/app/config.py",
+      "physical_lines": 45,
+      "code_lines": 11,
+      "code_start": 1,
+      "code_end": 11
+    },
+    {
+      "path": "form-ai-service/app/detectors.py",
+      "physical_lines": 467,
+      "code_lines": 289,
+      "code_start": 12,
+      "code_end": 300
+    },
+    {
+      "path": "form-ai-service/app/main.py",
+      "physical_lines": 154,
+      "code_lines": 103,
+      "code_start": 301,
+      "code_end": 403
+    },
+    {
+      "path": "form-ai-service/app/models.py",
+      "physical_lines": 80,
+      "code_lines": 44,
+      "code_start": 404,
+      "code_end": 447
+    },
+    {
+      "path": "form-ai-service/app/privacy.py",
+      "physical_lines": 148,
+      "code_lines": 94,
+      "code_start": 448,
+      "code_end": 541
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/entity/AiCheckResult.java",
+      "physical_lines": 36,
+      "code_lines": 29,
+      "code_start": 542,
+      "code_end": 570
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/entity/AiReviewRecord.java",
+      "physical_lines": 26,
+      "code_lines": 19,
+      "code_start": 571,
+      "code_end": 589
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/mapper/AiCheckResultMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 590,
+      "code_end": 596
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/mapper/AiReviewRecordMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 597,
+      "code_end": 603
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/service/AiClient.java",
+      "physical_lines": 54,
+      "code_lines": 43,
+      "code_start": 604,
+      "code_end": 646
+    },
+    {
+      "path": "form-platform/form-ai/src/main/java/com/hsxa/form/ai/service/AiService.java",
+      "physical_lines": 459,
+      "code_lines": 380,
+      "code_start": 647,
+      "code_end": 1026
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/config/AsyncConfig.java",
+      "physical_lines": 29,
+      "code_lines": 22,
+      "code_start": 1027,
+      "code_end": 1048
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/config/MybatisPlusConfig.java",
+      "physical_lines": 24,
+      "code_lines": 18,
+      "code_start": 1049,
+      "code_end": 1066
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/config/OpenApiConfig.java",
+      "physical_lines": 21,
+      "code_lines": 15,
+      "code_start": 1067,
+      "code_end": 1081
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/config/WebConfig.java",
+      "physical_lines": 30,
+      "code_lines": 23,
+      "code_start": 1082,
+      "code_end": 1104
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/AiController.java",
+      "physical_lines": 116,
+      "code_lines": 97,
+      "code_start": 1105,
+      "code_end": 1201
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/AuthController.java",
+      "physical_lines": 75,
+      "code_lines": 61,
+      "code_start": 1202,
+      "code_end": 1262
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/DataController.java",
+      "physical_lines": 194,
+      "code_lines": 168,
+      "code_start": 1263,
+      "code_end": 1430
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/FormController.java",
+      "physical_lines": 142,
+      "code_lines": 117,
+      "code_start": 1431,
+      "code_end": 1547
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/FormPermissionController.java",
+      "physical_lines": 77,
+      "code_lines": 63,
+      "code_start": 1548,
+      "code_end": 1610
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/PublicController.java",
+      "physical_lines": 124,
+      "code_lines": 107,
+      "code_start": 1611,
+      "code_end": 1717
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/controller/SystemController.java",
+      "physical_lines": 103,
+      "code_lines": 89,
+      "code_start": 1718,
+      "code_end": 1806
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/FormPlatformApplication.java",
+      "physical_lines": 34,
+      "code_lines": 20,
+      "code_start": 1807,
+      "code_end": 1826
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/web/GlobalExceptionHandler.java",
+      "physical_lines": 122,
+      "code_lines": 102,
+      "code_start": 1827,
+      "code_end": 1928
+    },
+    {
+      "path": "form-platform/form-api/src/main/java/com/hsxa/form/api/web/SpaForwardController.java",
+      "physical_lines": 29,
+      "code_lines": 21,
+      "code_start": 1929,
+      "code_end": 1949
+    },
+    {
+      "path": "form-platform/form-api/src/main/resources/db/migration/V1__init_schema.sql",
+      "physical_lines": 323,
+      "code_lines": 313,
+      "code_start": 1950,
+      "code_end": 2262
+    },
+    {
+      "path": "form-platform/form-api/src/main/resources/db/migration/V2__seed_data.sql",
+      "physical_lines": 207,
+      "code_lines": 188,
+      "code_start": 2263,
+      "code_end": 2450
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/api/ApiResponse.java",
+      "physical_lines": 86,
+      "code_lines": 57,
+      "code_start": 2451,
+      "code_end": 2507
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/api/ErrorCode.java",
+      "physical_lines": 55,
+      "code_lines": 42,
+      "code_start": 2508,
+      "code_end": 2549
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/api/PageRequest.java",
+      "physical_lines": 49,
+      "code_lines": 33,
+      "code_start": 2550,
+      "code_end": 2582
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/api/PageResult.java",
+      "physical_lines": 69,
+      "code_lines": 49,
+      "code_start": 2583,
+      "code_end": 2631
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/audit/AuditActions.java",
+      "physical_lines": 35,
+      "code_lines": 26,
+      "code_start": 2632,
+      "code_end": 2657
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/audit/AuditEvent.java",
+      "physical_lines": 40,
+      "code_lines": 31,
+      "code_start": 2658,
+      "code_end": 2688
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/event/AiCheckRequestedEvent.java",
+      "physical_lines": 24,
+      "code_lines": 15,
+      "code_start": 2689,
+      "code_end": 2703
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/exception/BizException.java",
+      "physical_lines": 62,
+      "code_lines": 43,
+      "code_start": 2704,
+      "code_end": 2746
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/trace/TraceContext.java",
+      "physical_lines": 36,
+      "code_lines": 21,
+      "code_start": 2747,
+      "code_end": 2767
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/trace/TraceIdFilter.java",
+      "physical_lines": 52,
+      "code_lines": 39,
+      "code_start": 2768,
+      "code_end": 2806
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/util/IdUtils.java",
+      "physical_lines": 55,
+      "code_lines": 36,
+      "code_start": 2807,
+      "code_end": 2842
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/util/JsonUtils.java",
+      "physical_lines": 103,
+      "code_lines": 81,
+      "code_start": 2843,
+      "code_end": 2923
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/util/LocalCache.java",
+      "physical_lines": 112,
+      "code_lines": 79,
+      "code_start": 2924,
+      "code_end": 3002
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/util/MaskUtils.java",
+      "physical_lines": 91,
+      "code_lines": 69,
+      "code_start": 3003,
+      "code_end": 3071
+    },
+    {
+      "path": "form-platform/form-common/src/main/java/com/hsxa/form/common/util/WebUtils.java",
+      "physical_lines": 51,
+      "code_lines": 37,
+      "code_start": 3072,
+      "code_end": 3108
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/entity/FormQueryView.java",
+      "physical_lines": 25,
+      "code_lines": 18,
+      "code_start": 3109,
+      "code_end": 3126
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/mapper/FormQueryViewMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 3127,
+      "code_end": 3133
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/model/ExportRequest.java",
+      "physical_lines": 17,
+      "code_lines": 10,
+      "code_start": 3134,
+      "code_end": 3143
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/model/QueryCondition.java",
+      "physical_lines": 14,
+      "code_lines": 8,
+      "code_start": 3144,
+      "code_end": 3151
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/model/QueryRequest.java",
+      "physical_lines": 21,
+      "code_lines": 13,
+      "code_start": 3152,
+      "code_end": 3164
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/model/QuerySort.java",
+      "physical_lines": 13,
+      "code_lines": 7,
+      "code_start": 3165,
+      "code_end": 3171
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/service/DataService.java",
+      "physical_lines": 849,
+      "code_lines": 663,
+      "code_start": 3172,
+      "code_end": 3834
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/service/ExportService.java",
+      "physical_lines": 197,
+      "code_lines": 147,
+      "code_start": 3835,
+      "code_end": 3981
+    },
+    {
+      "path": "form-platform/form-data/src/main/java/com/hsxa/form/data/service/StatsService.java",
+      "physical_lines": 283,
+      "code_lines": 206,
+      "code_start": 3982,
+      "code_end": 4187
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/entity/FormPermission.java",
+      "physical_lines": 27,
+      "code_lines": 20,
+      "code_start": 4188,
+      "code_end": 4207
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/entity/FormQueryView.java",
+      "physical_lines": 26,
+      "code_lines": 19,
+      "code_start": 4208,
+      "code_end": 4226
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/entity/FormShareLink.java",
+      "physical_lines": 30,
+      "code_lines": 23,
+      "code_start": 4227,
+      "code_end": 4249
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/entity/FormTemplate.java",
+      "physical_lines": 43,
+      "code_lines": 36,
+      "code_start": 4250,
+      "code_end": 4285
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/entity/FormVersion.java",
+      "physical_lines": 29,
+      "code_lines": 22,
+      "code_start": 4286,
+      "code_end": 4307
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/mapper/FormPermissionMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 4308,
+      "code_end": 4314
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/mapper/FormQueryViewMapper.java",
+      "physical_lines": 17,
+      "code_lines": 5,
+      "code_start": 4315,
+      "code_end": 4319
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/mapper/FormShareLinkMapper.java",
+      "physical_lines": 23,
+      "code_lines": 14,
+      "code_start": 4320,
+      "code_end": 4333
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/mapper/FormTemplateMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 4334,
+      "code_end": 4340
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/mapper/FormVersionMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 4341,
+      "code_end": 4347
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormCreateRequest.java",
+      "physical_lines": 54,
+      "code_lines": 37,
+      "code_start": 4348,
+      "code_end": 4384
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormDetailVO.java",
+      "physical_lines": 23,
+      "code_lines": 16,
+      "code_start": 4385,
+      "code_end": 4400
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormListItemVO.java",
+      "physical_lines": 31,
+      "code_lines": 24,
+      "code_start": 4401,
+      "code_end": 4424
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormPermissionItem.java",
+      "physical_lines": 25,
+      "code_lines": 14,
+      "code_start": 4425,
+      "code_end": 4438
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormPermissionSaveRequest.java",
+      "physical_lines": 17,
+      "code_lines": 10,
+      "code_start": 4439,
+      "code_end": 4448
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormPermissionVO.java",
+      "physical_lines": 26,
+      "code_lines": 16,
+      "code_start": 4449,
+      "code_end": 4464
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormSchemaVO.java",
+      "physical_lines": 19,
+      "code_lines": 12,
+      "code_start": 4465,
+      "code_end": 4476
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormUpdateRequest.java",
+      "physical_lines": 109,
+      "code_lines": 81,
+      "code_start": 4477,
+      "code_end": 4557
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/FormVersionVO.java",
+      "physical_lines": 23,
+      "code_lines": 16,
+      "code_start": 4558,
+      "code_end": 4573
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/PublishRequest.java",
+      "physical_lines": 91,
+      "code_lines": 67,
+      "code_start": 4574,
+      "code_end": 4640
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/SaveSchemaRequest.java",
+      "physical_lines": 37,
+      "code_lines": 25,
+      "code_start": 4641,
+      "code_end": 4665
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/ShareLinkCreateRequest.java",
+      "physical_lines": 19,
+      "code_lines": 12,
+      "code_start": 4666,
+      "code_end": 4677
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/model/ShareLinkVO.java",
+      "physical_lines": 23,
+      "code_lines": 16,
+      "code_start": 4678,
+      "code_end": 4693
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/FieldSchema.java",
+      "physical_lines": 47,
+      "code_lines": 36,
+      "code_start": 4694,
+      "code_end": 4729
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/FormSchema.java",
+      "physical_lines": 23,
+      "code_lines": 16,
+      "code_start": 4730,
+      "code_end": 4745
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/FormSchemaTypes.java",
+      "physical_lines": 44,
+      "code_lines": 26,
+      "code_start": 4746,
+      "code_end": 4771
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/FormSchemaValidator.java",
+      "physical_lines": 308,
+      "code_lines": 269,
+      "code_start": 4772,
+      "code_end": 5040
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/SchemaError.java",
+      "physical_lines": 17,
+      "code_lines": 11,
+      "code_start": 5041,
+      "code_end": 5051
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/schema/ValidationRule.java",
+      "physical_lines": 63,
+      "code_lines": 46,
+      "code_start": 5052,
+      "code_end": 5097
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/service/FormAccessService.java",
+      "physical_lines": 232,
+      "code_lines": 200,
+      "code_start": 5098,
+      "code_end": 5297
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/service/FormPermissionService.java",
+      "physical_lines": 438,
+      "code_lines": 333,
+      "code_start": 5298,
+      "code_end": 5630
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/service/FormService.java",
+      "physical_lines": 1288,
+      "code_lines": 984,
+      "code_start": 5631,
+      "code_end": 6614
+    },
+    {
+      "path": "form-platform/form-form/src/main/java/com/hsxa/form/form/service/ShareLinkService.java",
+      "physical_lines": 429,
+      "code_lines": 311,
+      "code_start": 6615,
+      "code_end": 6925
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/annotation/RequirePermission.java",
+      "physical_lines": 20,
+      "code_lines": 11,
+      "code_start": 6926,
+      "code_end": 6936
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/aspect/PermissionAspect.java",
+      "physical_lines": 61,
+      "code_lines": 45,
+      "code_start": 6937,
+      "code_end": 6981
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/config/CryptoProperties.java",
+      "physical_lines": 30,
+      "code_lines": 19,
+      "code_start": 6982,
+      "code_end": 7000
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/config/JwtProperties.java",
+      "physical_lines": 39,
+      "code_lines": 26,
+      "code_start": 7001,
+      "code_end": 7026
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/config/RestSecurityHandlers.java",
+      "physical_lines": 55,
+      "code_lines": 40,
+      "code_start": 7027,
+      "code_end": 7066
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/config/SecurityConfig.java",
+      "physical_lines": 113,
+      "code_lines": 89,
+      "code_start": 7067,
+      "code_end": 7155
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/config/SecurityProperties.java",
+      "physical_lines": 48,
+      "code_lines": 33,
+      "code_start": 7156,
+      "code_end": 7188
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/context/CurrentUserHolder.java",
+      "physical_lines": 44,
+      "code_lines": 31,
+      "code_start": 7189,
+      "code_end": 7219
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/crypto/CryptoService.java",
+      "physical_lines": 160,
+      "code_lines": 121,
+      "code_start": 7220,
+      "code_end": 7340
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/entity/SysDept.java",
+      "physical_lines": 34,
+      "code_lines": 25,
+      "code_start": 7341,
+      "code_end": 7365
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/entity/SysRole.java",
+      "physical_lines": 30,
+      "code_lines": 22,
+      "code_start": 7366,
+      "code_end": 7387
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/entity/SysRolePermission.java",
+      "physical_lines": 20,
+      "code_lines": 13,
+      "code_start": 7388,
+      "code_end": 7400
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/entity/SysUser.java",
+      "physical_lines": 37,
+      "code_lines": 29,
+      "code_start": 7401,
+      "code_end": 7429
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/entity/SysUserRole.java",
+      "physical_lines": 20,
+      "code_lines": 13,
+      "code_start": 7430,
+      "code_end": 7442
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/jwt/JwtAuthFilter.java",
+      "physical_lines": 84,
+      "code_lines": 66,
+      "code_start": 7443,
+      "code_end": 7508
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/jwt/JwtService.java",
+      "physical_lines": 103,
+      "code_lines": 78,
+      "code_start": 7509,
+      "code_end": 7586
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/mapper/SysDeptMapper.java",
+      "physical_lines": 13,
+      "code_lines": 7,
+      "code_start": 7587,
+      "code_end": 7593
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/mapper/SysRoleMapper.java",
+      "physical_lines": 30,
+      "code_lines": 20,
+      "code_start": 7594,
+      "code_end": 7613
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/mapper/SysRolePermissionMapper.java",
+      "physical_lines": 13,
+      "code_lines": 7,
+      "code_start": 7614,
+      "code_end": 7620
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/mapper/SysUserMapper.java",
+      "physical_lines": 17,
+      "code_lines": 10,
+      "code_start": 7621,
+      "code_end": 7630
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/mapper/SysUserRoleMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 7631,
+      "code_end": 7637
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/AuthResponse.java",
+      "physical_lines": 55,
+      "code_lines": 39,
+      "code_start": 7638,
+      "code_end": 7676
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/ChangePasswordRequest.java",
+      "physical_lines": 32,
+      "code_lines": 20,
+      "code_start": 7677,
+      "code_end": 7696
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/CurrentUser.java",
+      "physical_lines": 153,
+      "code_lines": 115,
+      "code_start": 7697,
+      "code_end": 7811
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/LoginRequest.java",
+      "physical_lines": 42,
+      "code_lines": 27,
+      "code_start": 7812,
+      "code_end": 7838
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/ResetPasswordRequest.java",
+      "physical_lines": 33,
+      "code_lines": 21,
+      "code_start": 7839,
+      "code_end": 7859
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/TokenRequest.java",
+      "physical_lines": 18,
+      "code_lines": 10,
+      "code_start": 7860,
+      "code_end": 7869
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/model/UserInfo.java",
+      "physical_lines": 117,
+      "code_lines": 88,
+      "code_start": 7870,
+      "code_end": 7957
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/service/AuthService.java",
+      "physical_lines": 257,
+      "code_lines": 210,
+      "code_start": 7958,
+      "code_end": 8167
+    },
+    {
+      "path": "form-platform/form-security/src/main/java/com/hsxa/form/security/service/UserPermissionService.java",
+      "physical_lines": 125,
+      "code_lines": 96,
+      "code_start": 8168,
+      "code_end": 8263
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/entity/FormAttachment.java",
+      "physical_lines": 30,
+      "code_lines": 23,
+      "code_start": 8264,
+      "code_end": 8286
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/entity/FormSubmission.java",
+      "physical_lines": 45,
+      "code_lines": 38,
+      "code_start": 8287,
+      "code_end": 8324
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/entity/FormSubmissionValue.java",
+      "physical_lines": 27,
+      "code_lines": 20,
+      "code_start": 8325,
+      "code_end": 8344
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/mapper/FormAttachmentMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 8345,
+      "code_end": 8351
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/mapper/FormSubmissionMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 8352,
+      "code_end": 8358
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/mapper/FormSubmissionValueMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 8359,
+      "code_end": 8365
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/AccessVO.java",
+      "physical_lines": 17,
+      "code_lines": 11,
+      "code_start": 8366,
+      "code_end": 8376
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/AttachmentRef.java",
+      "physical_lines": 13,
+      "code_lines": 7,
+      "code_start": 8377,
+      "code_end": 8383
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/PublicFormVO.java",
+      "physical_lines": 24,
+      "code_lines": 17,
+      "code_start": 8384,
+      "code_end": 8400
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/SubmitMeta.java",
+      "physical_lines": 18,
+      "code_lines": 11,
+      "code_start": 8401,
+      "code_end": 8411
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/SubmitRequest.java",
+      "physical_lines": 39,
+      "code_lines": 21,
+      "code_start": 8412,
+      "code_end": 8432
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/SubmitResultVO.java",
+      "physical_lines": 19,
+      "code_lines": 12,
+      "code_start": 8433,
+      "code_end": 8444
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/UniqueRequest.java",
+      "physical_lines": 20,
+      "code_lines": 11,
+      "code_start": 8445,
+      "code_end": 8455
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/model/UniqueVO.java",
+      "physical_lines": 17,
+      "code_lines": 11,
+      "code_start": 8456,
+      "code_end": 8466
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/service/AccessControlService.java",
+      "physical_lines": 336,
+      "code_lines": 239,
+      "code_start": 8467,
+      "code_end": 8705
+    },
+    {
+      "path": "form-platform/form-submission/src/main/java/com/hsxa/form/submission/service/SubmissionService.java",
+      "physical_lines": 594,
+      "code_lines": 461,
+      "code_start": 8706,
+      "code_end": 9166
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/entity/LogAudit.java",
+      "physical_lines": 31,
+      "code_lines": 24,
+      "code_start": 9167,
+      "code_end": 9190
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/entity/SysConfig.java",
+      "physical_lines": 25,
+      "code_lines": 18,
+      "code_start": 9191,
+      "code_end": 9208
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/mapper/LogAuditMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 9209,
+      "code_end": 9215
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/mapper/SysConfigMapper.java",
+      "physical_lines": 12,
+      "code_lines": 7,
+      "code_start": 9216,
+      "code_end": 9222
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/service/AuditService.java",
+      "physical_lines": 76,
+      "code_lines": 60,
+      "code_start": 9223,
+      "code_end": 9282
+    },
+    {
+      "path": "form-platform/form-system/src/main/java/com/hsxa/form/system/service/ConfigService.java",
+      "physical_lines": 62,
+      "code_lines": 49,
+      "code_start": 9283,
+      "code_end": 9331
+    },
+    {
+      "path": "form-platform/form-validation/src/main/java/com/hsxa/form/validation/ConditionEvaluator.java",
+      "physical_lines": 333,
+      "code_lines": 260,
+      "code_start": 9332,
+      "code_end": 9591
+    },
+    {
+      "path": "form-platform/form-validation/src/main/java/com/hsxa/form/validation/ExpressionEngine.java",
+      "physical_lines": 147,
+      "code_lines": 98,
+      "code_start": 9592,
+      "code_end": 9689
+    },
+    {
+      "path": "form-platform/form-validation/src/main/java/com/hsxa/form/validation/model/ValidationError.java",
+      "physical_lines": 39,
+      "code_lines": 26,
+      "code_start": 9690,
+      "code_end": 9715
+    },
+    {
+      "path": "form-platform/form-validation/src/main/java/com/hsxa/form/validation/ValidationContext.java",
+      "physical_lines": 54,
+      "code_lines": 31,
+      "code_start": 9716,
+      "code_end": 9746
+    },
+    {
+      "path": "form-platform/form-validation/src/main/java/com/hsxa/form/validation/ValidationEngine.java",
+      "physical_lines": 841,
+      "code_lines": 663,
+      "code_start": 9747,
+      "code_end": 10409
+    },
+    {
+      "path": "form-platform/form-validation/src/test/java/com/hsxa/form/validation/ValidationCasesTest.java",
+      "physical_lines": 61,
+      "code_lines": 55,
+      "code_start": 10410,
+      "code_end": 10464
+    },
+    {
+      "path": "form-platform/form-validation/src/test/resources/validation-cases.json",
+      "physical_lines": 159,
+      "code_lines": 159,
+      "code_start": 10465,
+      "code_end": 10623
+    },
+    {
+      "path": "form-web/index.html",
+      "physical_lines": 13,
+      "code_lines": 13,
+      "code_start": 10624,
+      "code_end": 10636
+    },
+    {
+      "path": "form-web/src/api/index.ts",
+      "physical_lines": 86,
+      "code_lines": 69,
+      "code_start": 10637,
+      "code_end": 10705
+    },
+    {
+      "path": "form-web/src/App.vue",
+      "physical_lines": 9,
+      "code_lines": 5,
+      "code_start": 10706,
+      "code_end": 10710
+    },
+    {
+      "path": "form-web/src/components/AiAssistant.vue",
+      "physical_lines": 186,
+      "code_lines": 146,
+      "code_start": 10711,
+      "code_end": 10856
+    },
+    {
+      "path": "form-web/src/components/ComponentPalette.vue",
+      "physical_lines": 98,
+      "code_lines": 77,
+      "code_start": 10857,
+      "code_end": 10933
+    },
+    {
+      "path": "form-web/src/components/FieldList.vue",
+      "physical_lines": 174,
+      "code_lines": 146,
+      "code_start": 10934,
+      "code_end": 11079
+    },
+    {
+      "path": "form-web/src/components/FieldRenderer.vue",
+      "physical_lines": 132,
+      "code_lines": 113,
+      "code_start": 11080,
+      "code_end": 11192
+    },
+    {
+      "path": "form-web/src/components/PropertyPanel.vue",
+      "physical_lines": 321,
+      "code_lines": 262,
+      "code_start": 11193,
+      "code_end": 11454
+    },
+    {
+      "path": "form-web/src/components/RuleEditor.vue",
+      "physical_lines": 428,
+      "code_lines": 354,
+      "code_start": 11455,
+      "code_end": 11808
+    },
+    {
+      "path": "form-web/src/designer/fieldDefs.ts",
+      "physical_lines": 129,
+      "code_lines": 99,
+      "code_start": 11809,
+      "code_end": 11907
+    },
+    {
+      "path": "form-web/src/designer/ruleMessages.ts",
+      "physical_lines": 36,
+      "code_lines": 28,
+      "code_start": 11908,
+      "code_end": 11935
+    },
+    {
+      "path": "form-web/src/designer/templates.ts",
+      "physical_lines": 244,
+      "code_lines": 198,
+      "code_start": 11936,
+      "code_end": 12133
+    },
+    {
+      "path": "form-web/src/designer/useDesigner.ts",
+      "physical_lines": 496,
+      "code_lines": 381,
+      "code_start": 12134,
+      "code_end": 12514
+    },
+    {
+      "path": "form-web/src/env.d.ts",
+      "physical_lines": 37,
+      "code_lines": 25,
+      "code_start": 12515,
+      "code_end": 12539
+    },
+    {
+      "path": "form-web/src/main.ts",
+      "physical_lines": 28,
+      "code_lines": 17,
+      "code_start": 12540,
+      "code_end": 12556
+    },
+    {
+      "path": "form-web/src/router/index.ts",
+      "physical_lines": 49,
+      "code_lines": 33,
+      "code_start": 12557,
+      "code_end": 12589
+    },
+    {
+      "path": "form-web/src/stores/user.ts",
+      "physical_lines": 84,
+      "code_lines": 55,
+      "code_start": 12590,
+      "code_end": 12644
+    },
+    {
+      "path": "form-web/src/styles/main.css",
+      "physical_lines": 90,
+      "code_lines": 79,
+      "code_start": 12645,
+      "code_end": 12723
+    },
+    {
+      "path": "form-web/src/utils/request.ts",
+      "physical_lines": 98,
+      "code_lines": 66,
+      "code_start": 12724,
+      "code_end": 12789
+    },
+    {
+      "path": "form-web/src/validation/engine.ts",
+      "physical_lines": 844,
+      "code_lines": 641,
+      "code_start": 12790,
+      "code_end": 13430
+    },
+    {
+      "path": "form-web/src/views/AiReview.vue",
+      "physical_lines": 96,
+      "code_lines": 82,
+      "code_start": 13431,
+      "code_end": 13512
+    },
+    {
+      "path": "form-web/src/views/DataList.vue",
+      "physical_lines": 216,
+      "code_lines": 183,
+      "code_start": 13513,
+      "code_end": 13695
+    },
+    {
+      "path": "form-web/src/views/Designer.vue",
+      "physical_lines": 294,
+      "code_lines": 253,
+      "code_start": 13696,
+      "code_end": 13948
+    },
+    {
+      "path": "form-web/src/views/Fill.vue",
+      "physical_lines": 320,
+      "code_lines": 259,
+      "code_start": 13949,
+      "code_end": 14207
+    },
+    {
+      "path": "form-web/src/views/FormList.vue",
+      "physical_lines": 341,
+      "code_lines": 296,
+      "code_start": 14208,
+      "code_end": 14503
+    },
+    {
+      "path": "form-web/src/views/Layout.vue",
+      "physical_lines": 76,
+      "code_lines": 66,
+      "code_start": 14504,
+      "code_end": 14569
+    },
+    {
+      "path": "form-web/src/views/Login.vue",
+      "physical_lines": 111,
+      "code_lines": 93,
+      "code_start": 14570,
+      "code_end": 14662
+    },
+    {
+      "path": "form-web/src/views/Stats.vue",
+      "physical_lines": 139,
+      "code_lines": 115,
+      "code_start": 14663,
+      "code_end": 14777
+    }
+  ],
+  "note": "前 30 页为完整源程序第 1~1500 行，后 30 页为最后 1500 行；文件按相对路径排序，注释与空行已剔除。"
+}

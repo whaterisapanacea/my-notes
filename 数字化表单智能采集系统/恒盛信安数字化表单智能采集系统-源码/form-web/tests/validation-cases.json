@@ -1,0 +1,159 @@
+{
+  "description": "前后端校验引擎共享用例集，字段与规则 DSL 对齐 docs/03 与 docs/04",
+  "cases": [
+    {
+      "caseId": "VR-T01",
+      "name": "必填-空值拦截",
+      "field": { "key": "name", "label": "姓名", "type": "input" },
+      "rules": [{ "id": "r_required", "type": "required", "severity": "error", "message": "姓名必填" }],
+      "values": { "name": "" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T02",
+      "name": "必填-有值通过",
+      "field": { "key": "name", "label": "姓名", "type": "input" },
+      "rules": [{ "id": "r_required", "type": "required", "severity": "error", "message": "姓名必填" }],
+      "values": { "name": "张三" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T03",
+      "name": "长度-中文按Unicode字符计",
+      "field": { "key": "name", "label": "姓名", "type": "input" },
+      "rules": [{ "id": "r_length", "type": "length", "severity": "error", "message": "2~4个字符", "min": 2, "max": 4 }],
+      "values": { "name": "张三丰" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T04",
+      "name": "长度-超长拦截",
+      "field": { "key": "name", "label": "姓名", "type": "input" },
+      "rules": [{ "id": "r_length", "type": "length", "severity": "error", "message": "2~4个字符", "min": 2, "max": 4 }],
+      "values": { "name": "张三丰一二" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T05",
+      "name": "手机号-合法通过",
+      "field": { "key": "phone", "label": "手机号", "type": "input" },
+      "rules": [{ "id": "r_phone", "type": "phone", "severity": "error", "message": "手机号格式错误" }],
+      "values": { "phone": "13800138000" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T06",
+      "name": "手机号-非法拦截",
+      "field": { "key": "phone", "label": "手机号", "type": "input" },
+      "rules": [{ "id": "r_phone", "type": "phone", "severity": "error", "message": "手机号格式错误" }],
+      "values": { "phone": "12345" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T07",
+      "name": "邮箱-非法拦截",
+      "field": { "key": "email", "label": "邮箱", "type": "input" },
+      "rules": [{ "id": "r_email", "type": "email", "severity": "error", "message": "邮箱格式错误" }],
+      "values": { "email": "abc@" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T08",
+      "name": "身份证-校验位合法",
+      "field": { "key": "idNo", "label": "身份证", "type": "input" },
+      "rules": [{ "id": "r_id", "type": "idCard", "severity": "error", "message": "身份证号错误" }],
+      "values": { "idNo": "11010519491231002X" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T09",
+      "name": "正则-工号格式",
+      "field": { "key": "empNo", "label": "工号", "type": "input" },
+      "rules": [{ "id": "r_pattern", "type": "pattern", "severity": "error", "message": "工号格式错误", "pattern": "^[A-Z]{2}\\d{4}$" }],
+      "values": { "empNo": "AB1234" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T10",
+      "name": "数值范围-精度拦截",
+      "field": { "key": "amount", "label": "金额", "type": "number" },
+      "rules": [{ "id": "r_num", "type": "numberRange", "severity": "error", "message": "金额范围错误", "min": 0, "max": 100, "precision": 2 }],
+      "values": { "amount": 1.234 },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T11",
+      "name": "条件必填-命中条件",
+      "field": { "key": "riskDesc", "label": "风险描述", "type": "textarea" },
+      "rules": [{ "id": "r_cond", "type": "required", "severity": "error", "message": "高风险必须填写", "condition": { "field": "riskLevel", "operator": "eq", "value": "HIGH" } }],
+      "values": { "riskLevel": "HIGH", "riskDesc": "" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T12",
+      "name": "条件必填-未命中跳过",
+      "field": { "key": "riskDesc", "label": "风险描述", "type": "textarea" },
+      "rules": [{ "id": "r_cond", "type": "required", "severity": "error", "message": "高风险必须填写", "condition": { "field": "riskLevel", "operator": "eq", "value": "HIGH" } }],
+      "values": { "riskLevel": "LOW", "riskDesc": "" },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T13",
+      "name": "跨字段比较-结束日期早于开始日期",
+      "field": { "key": "endDate", "label": "结束日期", "type": "date" },
+      "rules": [{ "id": "r_cmp", "type": "compare", "severity": "error", "message": "结束日期不能早于开始日期", "field": "startDate", "operator": "gte" }],
+      "values": { "startDate": "2026-01-10", "endDate": "2026-01-09" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T14",
+      "name": "受限表达式-金额超预算80%",
+      "field": { "key": "amount", "label": "申请金额", "type": "number" },
+      "auxFields": [{ "key": "budget", "label": "预算", "type": "number" }],
+      "rules": [{ "id": "r_expr", "type": "expression", "severity": "error", "message": "申请金额不得超过预算的80%", "expression": "amount <= budget * 0.8" }],
+      "values": { "amount": 90, "budget": 100 },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T15",
+      "name": "受限表达式-通过",
+      "field": { "key": "amount", "label": "申请金额", "type": "number" },
+      "auxFields": [{ "key": "budget", "label": "预算", "type": "number" }],
+      "rules": [{ "id": "r_expr", "type": "expression", "severity": "error", "message": "申请金额不得超过预算的80%", "expression": "amount <= budget * 0.8" }],
+      "values": { "amount": 80, "budget": 100 },
+      "expectedErrors": 0
+    },
+    {
+      "caseId": "VR-T16",
+      "name": "文件数量-超过上限",
+      "field": { "key": "files", "label": "附件", "type": "upload" },
+      "rules": [{ "id": "r_count", "type": "fileCount", "severity": "error", "message": "最多3个附件", "min": 1, "max": 3 }],
+      "values": { "files": [{ "name": "a.pdf" }, { "name": "b.pdf" }, { "name": "c.pdf" }, { "name": "d.pdf" }] },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T17",
+      "name": "URL-非法拦截",
+      "field": { "key": "site", "label": "网站", "type": "input" },
+      "rules": [{ "id": "r_url", "type": "url", "severity": "error", "message": "URL格式错误" }],
+      "values": { "site": "ftp://example.com" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T18",
+      "name": "邮编-非法拦截",
+      "field": { "key": "zip", "label": "邮编", "type": "input" },
+      "rules": [{ "id": "r_zip", "type": "postalCode", "severity": "error", "message": "邮编格式错误" }],
+      "values": { "zip": "1234" },
+      "expectedErrors": 1
+    },
+    {
+      "caseId": "VR-T19",
+      "name": "时间范围-超出拦截",
+      "field": { "key": "workTime", "label": "工作时间", "type": "time" },
+      "rules": [{ "id": "r_time", "type": "timeRange", "severity": "error", "message": "时间需在08:00~18:00", "min": "08:00", "max": "18:00" }],
+      "values": { "workTime": "20:00" },
+      "expectedErrors": 1
+    }
+  ]
+}

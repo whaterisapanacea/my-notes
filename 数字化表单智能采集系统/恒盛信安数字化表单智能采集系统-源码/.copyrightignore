@@ -1,0 +1,45 @@
+# 分发辅助与生成物，不进最小源码包、不计入代码鉴别材料
+start.bat
+*.exe
+*.bat
+*.sh
+
+# 依赖与构建产物
+node_modules/
+dist/
+dist-app/
+dist-input/
+target/
+build/
+bin/
+obj/
+*.class
+*.pyc
+__pycache__/
+
+# 运行时数据
+data/
+*.db
+*.sqlite
+*.sqlite3
+app.log
+app.err.log
+
+# 文档与过程文件
+README.md
+需求确认.md
+测试报告.md
+软件著作权申请资料/
+*.pdf
+*.docx
+*.zip
+
+# 前端构建产物（前端源码保留，构建产物重新生成）
+form-web/dist/
+form-platform/form-api/src/main/resources/static/
+
+# 缓存与临时文件
+.vite/
+.eslintcache
+*.log
+~$*

@@ -1,0 +1,44 @@
+# ---- secrets ----
+.env
+.env.local
+*.local
+s3-credentials.txt
+
+# ---- java ----
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+# ---- node ----
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+.vite/
+playwright-report/
+test-results/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- ide / os ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- runtime ----
+logs/
+*.log
+uploads/
+data/
