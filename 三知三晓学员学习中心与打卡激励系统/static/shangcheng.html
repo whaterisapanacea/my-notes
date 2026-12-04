@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>兑换商城</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>积分兑换商城</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增商品</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>商品名</label><input id="s-mingCheng" placeholder="按商品名搜">
+    <label>状态</label>
+    <select id="s-zhuangTai">
+      <option value="">全部</option>
+      <option>上架</option><option>下架</option>
+    </select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="shangcheng-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/shangcheng',
+  biaoMing: 'shangcheng-biao',
+  search: ['mingCheng', 'zhuangTai'],
+  cols: [
+    {k: 'ming_cheng', label: '商品名称'},
+    {k: 'xu_yao_ji_fen', label: '所需积分', type: 'number', dec: 0},
+    {k: 'ku_cun', label: '库存', type: 'number', dec: 0},
+    {k: 'zhuang_tai', label: '状态'}
+  ],
+  editFields: [
+    {k: 'mingCheng', label: '商品名称', required: true},
+    {k: 'xuYaoJiFen', label: '所需积分', type: 'number', required: true},
+    {k: 'kuCun', label: '库存', type: 'number'},
+    {k: 'zhuangTai', label: '状态', options: ['上架', '下架']}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增商品', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑商品', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+// 兑换：选学员和商品
+function duiHuan(row) {
+  daKaiMotaichuang('兑换「' + row.ming_cheng + '」', [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true}
+  ], async vals => {
+    const r = await postJSON('/duihuan/dahui',
+      {xueShengId: Number(vals.xueShengId), shangPinId: row.id});
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

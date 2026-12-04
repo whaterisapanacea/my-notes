@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>签到奖励</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>签到奖励</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增奖励</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>奖励类型</label>
+    <select id="s-leiXing">
+      <option value="">全部</option>
+      <option>每日签到</option><option>连续打卡7天</option>
+      <option>连续打卡30天</option><option>作业按时完成</option>
+      <option>练习满分</option><option>好友助力</option>
+    </select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="jiangli-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/jiangli',
+  biaoMing: 'jiangli-biao',
+  search: ['xueShengId', 'leiXing'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'lei_xing', label: '奖励类型'},
+    {k: 'jiang_fen', label: '奖励积分', type: 'number', dec: 0},
+    {k: 'fa_fang_ri_qi', label: '发放日期'}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'leiXing', label: '奖励类型', required: true, options: [
+      '每日签到', '连续打卡7天', '连续打卡30天',
+      '作业按时完成', '练习满分', '好友助力']},
+    {k: 'jiangFen', label: '奖励积分', type: 'number', required: true},
+    {k: 'faFangRiQi', label: '发放日期', ph: '2026-11-20'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.lei_xing + ' · ' + row.xue_sheng_ming
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增签到奖励', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑签到奖励', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-12-03",
+  "method": "browser-automation",
+  "method_detail": "主会话浏览器自动化截图（127.0.0.1:8080 真实页面）",
+  "source_dir": "软件著作权申请资料/用户截图",
+  "organized_dir": "软件著作权申请资料/截图",
+  "total_screenshots": 22,
+  "inserted_in_manual": 21,
+  "screenshots": [
+    {"file": "index.png", "module": "首页", "inserted": false, "note": "首页入口卡片证据，手册未单列首页章节"},
+    {"file": "xuesheng.png", "module": "学员管理", "figure": "图 7-1"},
+    {"file": "kecheng.png", "module": "我的课程", "figure": "图 7-2"},
+    {"file": "kebiao.png", "module": "我的课表", "figure": "图 7-3"},
+    {"file": "rangxing.png", "module": "上课提醒", "figure": "图 7-4"},
+    {"file": "zuoye.png", "module": "作业任务", "figure": "图 7-5"},
+    {"file": "lianxi.png", "module": "练习记录", "figure": "图 7-6"},
+    {"file": "jihua.png", "module": "学习计划", "figure": "图 7-7"},
+    {"file": "shichang.png", "module": "学习时长", "figure": "图 7-8"},
+    {"file": "mubiao.png", "module": "阶段目标", "figure": "图 7-9"},
+    {"file": "qiandao.png", "module": "每日签到", "figure": "图 7-10"},
+    {"file": "buqian.png", "module": "补签卡", "figure": "图 7-11"},
+    {"file": "jiangli.png", "module": "签到奖励", "figure": "图 7-12"},
+    {"file": "jifen.png", "module": "积分账户", "figure": "图 7-13"},
+    {"file": "chengzhang.png", "module": "成长值等级", "figure": "图 7-14"},
+    {"file": "xiangzhang.png", "module": "勋章体系", "figure": "图 7-15"},
+    {"file": "shangcheng.png", "module": "兑换商城", "figure": "图 7-16"},
+    {"file": "duihuan.png", "module": "兑换记录", "figure": "图 7-17"},
+    {"file": "jiazhang.png", "module": "家长旁看", "figure": "图 7-18"},
+    {"file": "baogao.png", "module": "学习报告", "figure": "图 7-19"},
+    {"file": "haibao.png", "module": "成果海报", "figure": "图 7-20"},
+    {"file": "zhuli.png", "module": "好友助力", "figure": "图 7-21"}
+  ]
+}

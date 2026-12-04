@@ -1,0 +1,70 @@
+{
+  "software_name": "三知三晓学员学习中心与打卡激励系统",
+  "project_root": "D:\\Desktop\\软著\\三知三晓学员学习中心与打卡激励系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "README.md",
+      "size": 3317,
+      "headings": [
+        "三知三晓学员学习中心与打卡激励系统",
+        "技术栈",
+        "启动",
+        "访问",
+        "接口清单（均为 JSON）",
+        "业务规则",
+        "初始数据"
+      ],
+      "opening": "三知三晓学员学习中心与打卡激励系统 本地运行的学员学习工作台：课程与课表、学习计划与时长统计、每日签到与连续打卡、 积分账户与成长值等级、勋章体系、积分兑换商城、家长旁看、学习报告、成果海报与好友助力。 技术栈 - 后端：Go 1.27 + 标准库 net/http + SQLite（modernc.org/sqlite，纯 Go 驱动，无 cgo） - 前端：原生 HTML/CSS/JS，后端 static/ 目录托管，零构建 - 数据库：SQLite 内嵌，数据文件 data/app.db 首次启动自动创建 启动 依赖已 vendored 进 go.sum 时可直接编译： 首次拉依赖（需要联网）： 或直接双击 start.bat ：它检查 Go、编译、启动并打开浏览器。 访问 - 页面： http://127.0.0.1:8080/ - 端口默认 8080，可用 app.exe -port 9000 换端口 - 数据目录默认 ./data ，可用 app.exe -data D:\\data 指定 接口清单（均为 JSON） 模块 接口 --- --- 学员 /xuesheng/list /add /update /delete /xuanze 我的课程 /kecheng/list /add /update /delete 我的课表 /kebiao/list /add /update /delete 上课提醒 /rangxing/list /add /update /delete 作业任务 /zuoye/list /add /update /delete 练习记录 /lianxi/list /add /update /delete 学习计划 /jihua/list /add /update /delete 学习时长 /shichang/list /add /update /delete /tongji 阶段目标 /mubiao/list /add /update /delete（达成度后端计算） 每日签到 /qiandao/list /daka /delete 补签卡"
+    },
+    {
+      "path": "测试报告.md",
+      "size": 5461,
+      "headings": [
+        "测试报告：三知三晓学员学习中心与打卡激励系统",
+        "一、构建与启动",
+        "二、接口测试（Invoke-RestMethod / Invoke-WebRequest 逐接口）",
+        "通过（34 项断言）",
+        "边界用例直连验证（Invoke-WebRequest 逐个确认返回 400 + ok:false）",
+        "里程碑端到端（连续打卡 → 积分 + 勋章自动发放）",
+        "三、浏览器逐功能测试（21 个页面）",
+        "四、结论"
+      ],
+      "opening": "测试报告：三知三晓学员学习中心与打卡激励系统 - 项目路径： D:\\Desktop\\软著\\三知三晓学员学习中心与打卡激励系统 - 技术栈：Go 1.27 + net/http + modernc.org/sqlite（纯 Go 驱动）；前端原生 HTML/CSS/JS，static/ 托管 - 后端代码量：36 个 .go 文件，非空行 5095 行（门槛 4000，达标） - 测试日期：2026-12-03 一、构建与启动 - go build -ldflags=\"-s -w\" -o app.exe . 构建通过，产物约 11MB 单文件 exe。 - 首次启动自动建库建表（schema.sql）并灌初始演示数据（data.sql）， data/app.db 运行时生成。 - 服务监听 127.0.0.1:8080 ，首页 http://127.0.0.1:8080/ 可访问。 二、接口测试（Invoke-RestMethod / Invoke-WebRequest 逐接口） 通过（34 项断言） 模块 用例 结果 --- --- --- 学员 列表 5 条；新增；重名返回老 id 通过 课程 空课程名被拦；新增；无关联可删；有课表/提醒/作业/练习/时长关联时删除被拦并提示 通过 签到 首次签到成功 +10 积分；重复签到被拦；流水入账；账户、成长值同步增加 通过 补签卡 新增；补昨天成功；重复补同一天被拦；补今天被拦 通过 兑换 下架商品兑不了；积分不足被拦；成功兑换后积分 -100、库存 -1、流水入账（事务） 通过 阶段目标 达成度 = 当前值/目标值 后端计算（78/100 → 78%） 通过 时长统计 累计 150 分钟、学习天数、日均 通过 报告 新增；周期小结自动生成；推送后状态改「已推送」 通过 海报 生成（标题留空自动写文案）；标记已分享 通过 助力 新增 +30 积分入账；单次超 50 被拦 通过 旁看 新增关系；详情页聚合课程数/连续打卡/积分/成长值/等级/报告数；留言新增 通过 勋章 无里程碑时无获得记录；已发放人数为 0 的勋章可删 通过"
+    },
+    {
+      "path": "需求确认.md",
+      "size": 7434,
+      "headings": [
+        "需求确认：三知三晓学员学习中心与打卡激励系统",
+        "一、功能清单（共 20 个功能模块）",
+        "二、选型方案",
+        "三、操作范围"
+      ],
+      "opening": "需求确认：三知三晓学员学习中心与打卡激励系统 一、功能清单（共 20 个功能模块） 功能点 列表字段 查询条件 新增/编辑字段 删除规则 对应接口 对应页面 --- --- --- --- --- --- --- 我的课程 课程名、课程类型、任课教师、上课时间、上课地点、状态 课程名、课程类型、状态 课程名 、课程类型、任课教师、上课时间、上课地点、状态 有关联课表或作业时禁止删除并提示 /kecheng/list、/add、/update、/delete kecheng.html 我的课表 课程、星期、节次、教室 课程、星期 课程 、星期 、节次、教室 有关联上课提醒时禁止删除并提示 /kebiao/list、/add、/update、/delete kebiao.html 上课提醒 课程、提醒时间、提醒方式、状态 课程、状态 课程 、提醒时间、提醒方式、状态 无 /rangxing/list、/add、/update、/delete rangxing.html 作业任务 课程、作业名称、布置日期、截止日期、完成状态 课程、完成状态、截止日期区间 课程 、作业名称 、布置日期、截止日期、完成状态 无 /zuoye/list、/add、/update、/delete zuoye.html 练习记录 课程、练习类型、练习时长、得分、记录日期 课程、练习类型、日期区间 课程 、练习类型、练习时长、得分、记录日期 无 /lianxi/list、/add、/update、/delete lianxi.html 学习计划 学员、计划名称、起止时间、目标描述、进度 学员、计划名称、状态 学员 、计划名称 、起止时间、目标描述、状态 无 /jihua/list、/add、/update、/delete jihua.html 学习时长记录 学员、课程、学习时长、记录日期 学员、课程、日期区间 学员 、课程 、学习时长 、记录日期 无 /shichang/list、/add、/update、/delete shichang.html 阶段目标 学员、目标名称、阶段、指标、目标值、当前值、"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "三知三晓学员学习中心与打卡激励系统",
+    "software_name_candidate": "三知三晓学员学习中心与打卡激励系统",
+    "frameworks": [],
+    "language": "JavaScript、Go、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

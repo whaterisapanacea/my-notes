@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>成果分享海报</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/baogao.html">学习报告</a> |
+  <a href="/haibao.html" class="cur">成果海报</a> | <a href="/zhuli.html">好友助力</a>
+</div>
+<div class="page-head">
+  <h2>成果分享海报</h2>
+  <button class="btn btn-main" onclick="daKaiShengCheng()">生成海报</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>标题</label><input id="s-mingCheng" placeholder="按标题搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="haibao-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/haibao',
+  biaoMing: 'haibao-biao',
+  search: ['xueShengId', 'mingCheng'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'ming_cheng', label: '海报标题'},
+    {k: 'sheng_cheng_shi_jian', label: '生成时间'},
+    {k: 'fen_xiang_status', label: '分享状态'},
+    {k: 'wen_an', label: '海报文案'}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'mingCheng', label: '海报标题', required: true},
+    {k: 'shengChengShiJian', label: '生成时间', ph: '2026-11-20'},
+    {k: 'fenXiangStatus', label: '分享状态',
+     options: ['待分享', '已分享']}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+// 生成海报：标题留空就自动写文案
+function daKaiShengCheng() {
+  daKaiMotaichuang('生成海报', [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'biaoTi', label: '海报标题', ph: '留空自动生成文案'}
+  ], async vals => {
+    const r = await postJSON('/haibao/shengcheng',
+      {xueShengId: Number(vals.xueShengId), biaoTi: vals.biaoTi});
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.ok ? '海报生成好了：' + r.wenAn : r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑海报', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+// 标记已分享
+async function fenxiang(row) {
+  if (!confirm('把「' + row.ming_cheng + '」标记为已分享吗？')) return;
+  const r = await chaoQuJSON('/haibao/fenxiang?id=' + row.id);
+  xianShiTiSh(r.ok, r.msg);
+  if (r.ok) shuaXin();
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

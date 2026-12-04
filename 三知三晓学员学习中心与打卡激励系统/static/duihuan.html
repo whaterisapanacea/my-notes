@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>积分兑换记录</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>积分兑换记录</h2>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>商品</label>
+    <select id="s-shangPinId"><option value="">全部</option></select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="duihuan-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/duihuan',
+  biaoMing: 'duihuan-biao',
+  search: ['xueShengId', 'shangPinId'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'shang_pin_ming', label: '商品'},
+    {k: 'xiao_hao_ji_fen', label: '消耗积分', type: 'number', dec: 0},
+    {k: 'shi_jian', label: '兑换时间'}
+  ]
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+async function fenDongShangPin() {
+  const data = await chaoQuJSON('/shangcheng/list?daXiao=100');
+  const s = document.getElementById('s-shangPinId');
+  for (const it of (data.list || [])) {
+    s.appendChild(new Option(it.ming_cheng, it.id));
+  }
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+fenDongShangPin();
+shuaXin();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>上课提醒</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>上课提醒</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增提醒</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>课程</label>
+    <select id="s-keChengId"><option value="">全部</option></select>
+    <label>状态</label>
+    <select id="s-zhuangTai">
+      <option value="">全部</option>
+      <option>待提醒</option><option>已提醒</option><option>不用提醒</option>
+    </select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="rangxing-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/rangxing',
+  biaoMing: 'rangxing-biao',
+  search: ['keChengId', 'zhuangTai'],
+  cols: [
+    {k: 'ming_cheng', label: '课程'},
+    {k: 'shi_jian', label: '提醒时间'},
+    {k: 'fang_shi', label: '提醒方式'},
+    {k: 'zhuang_tai', label: '状态'}
+  ],
+  editFields: [
+    {k: 'keChengId', label: '课程', type: 'select', required: true},
+    {k: 'shiJian', label: '提醒时间', required: true, ph: '如 周一 15:40'},
+    {k: 'fangShi', label: '提醒方式', options: ['站内提醒', '短信提醒', '家长提醒']},
+    {k: 'zhuangTai', label: '状态', options: ['待提醒', '已提醒', '不用提醒']}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng + ' 的提醒'
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增提醒', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑提醒', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+async function fenDongKeCheng() {
+  const data = await chaoQuJSON('/xuanzhe/kecheng');
+  const s = document.getElementById('s-keChengId');
+  const add = document.getElementById('f-keChengId');
+  for (const it of (data.list || [])) {
+    s.appendChild(new Option(it.mingCheng, it.id));
+    if (add) add.appendChild(new Option(it.mingCheng, it.id));
+  }
+}
+
+tianXuanZe('s-keChengId', '/xuanzhe/kecheng');
+fenDongKeCheng();
+shuaXin();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>阶段目标</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>阶段目标达成度</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增目标</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>目标名</label><input id="s-mingCheng" placeholder="按目标名搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="mubiao-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/mubiao',
+  biaoMing: 'mubiao-biao',
+  search: ['xueShengId', 'mingCheng'],
+  cols: [
+    {k: 'ming_cheng', label: '学员'},
+    {k: 'mu_ming', label: '目标名称'},
+    {k: 'jie_duan', label: '阶段'},
+    {k: 'zhi_biao', label: '指标'},
+    {k: 'mu_biao_zhi', label: '目标值', type: 'number', dec: 0},
+    {k: 'dang_qian_zhi', label: '当前值', type: 'number', dec: 0},
+    {k: 'da_cheng_du', label: '达成度', type: 'number', dec: 0,
+     render: row => {
+       const p = Number(row.da_cheng_du || 0).toFixed(1);
+       return p + '%' + (row.huo_de_le ? ' ✓' : '');
+     }}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'mingCheng', label: '目标名称', required: true},
+    {k: 'jieDuan', label: '阶段', ph: '如 11月'},
+    {k: 'zhiBiao', label: '指标', ph: '如 识字卡片认读数'},
+    {k: 'muBiaoZhi', label: '目标值', type: 'number', required: true},
+    {k: 'dangQianZhi', label: '当前值', type: 'number'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng1
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增阶段目标', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑阶段目标', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

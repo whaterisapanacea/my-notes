@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学习报告</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/baogao.html" class="cur">学习报告</a> |
+  <a href="/haibao.html">成果海报</a> | <a href="/zhuli.html">好友助力</a>
+</div>
+<div class="page-head">
+  <h2>学习报告</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增报告</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>周期</label><input id="s-zhouQi" placeholder="如 2026-11-13~2026-11-19">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="baogao-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/baogao',
+  biaoMing: 'baogao-biao',
+  search: ['xueShengId', 'zhouQi'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'zhou_qi', label: '报告周期'},
+    {k: 'sheng_cheng_ri_qi', label: '生成日期'},
+    {k: 'tui_song_status', label: '推送状态'},
+    {k: 'xiao_gu', label: '周期小结'}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'zhouQi', label: '报告周期', required: true,
+     ph: '起~止，如 2026-11-13~2026-11-19'},
+    {k: 'shengChengRiQi', label: '生成日期', ph: '2026-11-20'},
+    {k: 'tuiSongStatus', label: '推送状态',
+     options: ['待推送', '已推送']}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.zhou_qi + ' 报告'
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增学习报告', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑学习报告', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+// 推送报告
+async function tuisong(row) {
+  if (!confirm('确定推送「' + row.zhou_qi + '」这份报告吗？')) return;
+  const r = await chaoQuJSON('/baogao/tuisong?id=' + row.id);
+  xianShiTiSh(r.ok, r.msg);
+  if (r.ok) shuaXin();
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

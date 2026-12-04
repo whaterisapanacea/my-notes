@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学习时长记录</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>学习时长记录</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增记录</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>课程</label>
+    <select id="s-keChengId"><option value="">全部</option></select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+    <button class="btn btn-ghost" onclick="tongJi()">看统计</button>
+  </div>
+  <div class="kpi-row" id="tongji-kpi"></div>
+  <div class="biao" id="shichang-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/shichang',
+  biaoMing: 'shichang-biao',
+  search: ['xueShengId', 'keChengId'],
+  cols: [
+    {k: 'ming_cheng', label: '学员'},
+    {k: 'ke_ming', label: '课程'},
+    {k: 'shi_chang', label: '时长(分钟)', type: 'number', dec: 0},
+    {k: 'ri_qi', label: '记录日期'}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'keChengId', label: '课程', type: 'select', required: true},
+    {k: 'shiChang', label: '时长(分钟)', type: 'number', required: true},
+    {k: 'riQi', label: '记录日期', ph: '2026-11-20'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng + ' · ' + row.ri_qi
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增时长记录', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑时长记录', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+async function tongJi() {
+  const xsID = document.getElementById('s-xueShengId').value;
+  if (!xsID) { xianShiTiSh(false, '先选一个学员再看统计'); return; }
+  const tj = await chaoQuJSON('/shichang/tongji?xueShengId=' + xsID);
+  document.getElementById('tongji-kpi').innerHTML =
+    '<div class="kpi"><div class="kpi-t">累计时长(分钟)</div>' +
+    '<div class="kpi-v">' + tj.zongShiChang.toFixed(0) + '</div></div>' +
+    '<div class="kpi"><div class="kpi-t">学习天数</div>' +
+    '<div class="kpi-v">' + tj.riQiShu + '</div></div>' +
+    '<div class="kpi"><div class="kpi-t">日均时长(分钟)</div>' +
+    '<div class="kpi-v">' + tj.riJunShiChang.toFixed(1) + '</div></div>';
+}
+
+async function fenDongKeCheng() {
+  const data = await chaoQuJSON('/xuanzhe/kecheng');
+  const s = document.getElementById('s-keChengId');
+  const add = document.getElementById('f-keChengId');
+  for (const it of (data.list || [])) {
+    s.appendChild(new Option(it.mingCheng, it.id));
+    if (add) add.appendChild(new Option(it.mingCheng, it.id));
+  }
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+fenDongKeCheng();
+shuaXin();
+</script>
+</body>
+</html>

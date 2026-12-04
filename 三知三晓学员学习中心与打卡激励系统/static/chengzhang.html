@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>成长值等级</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>成长值等级</h2>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId">
+      <option value="">看全部</option>
+    </select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="chengzhang-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/chengzhang',
+  biaoMing: 'chengzhang-biao',
+  search: ['mingCheng'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'zhi', label: '成长值', type: 'number', dec: 0},
+    {k: 'deng_ji', label: '当前等级'},
+    {k: 'jin_du', label: '升级进度', type: 'number', dec: 0,
+     render: row => Number(row.jin_du || 0).toFixed(1) + '%'}
+  ]
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

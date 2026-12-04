@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>积分账户</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>积分账户</h2>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId">
+      <option value="">看全部</option>
+    </select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+    <button class="btn btn-ghost" onclick="kaiXiLiuShui()">看流水</button>
+  </div>
+  <div class="biao" id="jifen-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+  <div class="biao" id="liushui-biao" style="display:none;margin-top:16px"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/jifen',
+  biaoMing: 'jifen-biao',
+  search: ['mingCheng'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'dang_qian', label: '当前积分', type: 'number', dec: 0},
+    {k: 'lei_ji_huo_de', label: '累计获得', type: 'number', dec: 0},
+    {k: 'lei_ji_xiao_fei', label: '累计消费', type: 'number', dec: 0},
+    {k: 'deng_ji', label: '等级'}
+  ]
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+async function kaiXiLiuShui() {
+  const xsID = document.getElementById('s-xueShengId').value;
+  if (!xsID) { xianShiTiSh(false, '先选一个学员再看流水'); return; }
+  const data = await chaoQuJSON('/jifen/journal?xueShengId=' + xsID);
+  const biao = document.getElementById('liushui-biao');
+  biao.style.display = 'block';
+  if (!data.list || data.list.length === 0) {
+    biao.innerHTML = '<div class="kong-zhuang">这个学员还没有积分流水</div>';
+    return;
+  }
+  let html = '<table><thead><tr>' +
+    '<th>日期</th><th>类型</th><th>变动</th><th>说明</th></tr></thead><tbody>';
+  for (const r of data.list) {
+    const v = Number(r.yi_dong || 0);
+    html += '<tr><td>' + r.ri_qi + '</td><td>' + r.lei_xing +
+      '</td><td>' + (v > 0 ? '+' : '') + v +
+      '</td><td>' + r.bei_zhu + '</td></tr>';
+  }
+  html += '</tbody></table>';
+  biao.innerHTML = html;
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

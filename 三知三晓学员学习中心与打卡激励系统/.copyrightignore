@@ -1,0 +1,8 @@
+# 分发辅助与运行时产物，不计入源程序量
+start.bat
+start.sh
+app.exe
+data/
+*.db
+*.sqlite
+*.sqlite3

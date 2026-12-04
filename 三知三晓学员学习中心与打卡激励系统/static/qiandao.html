@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>每日签到</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>每日签到</h2>
+  <button class="btn btn-main" onclick="qiandao()">我要签到</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>开始日期</label><input id="s-riQiKaiShi" placeholder="2026-11-01">
+    <label>结束日期</label><input id="s-riQiJieShu" placeholder="2026-11-30">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="qiandao-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/qiandao',
+  biaoMing: 'qiandao-biao',
+  search: ['xueShengId', 'riQiKaiShi', 'riQiJieShu'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'ri_qi', label: '签到日期'},
+    {k: 'lianxu_da_ka', label: '连续打卡', type: 'number', dec: 0},
+    {k: 'zhuang_tai', label: '状态'}
+  ],
+  onDelete: row => row.xue_sheng_ming + ' · ' + row.ri_qi
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+async function qiandao() {
+  const xsID = document.getElementById('s-xueShengId').value;
+  if (!xsID) { xianShiTiSh(false, '先在上面选一个学员'); return; }
+  const r = await postJSON('/qiandao/daka', {xueShengId: Number(xsID)});
+  xianShiTiSh(r.ok, r.msg);
+  if (r.ok) shuaXin();
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

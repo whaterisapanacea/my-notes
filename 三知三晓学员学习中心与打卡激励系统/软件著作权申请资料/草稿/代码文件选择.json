@@ -1,0 +1,482 @@
+{
+    "project_root":  "D:\\Desktop\\软著\\三知三晓学员学习中心与打卡激励系统",
+    "selection_required":  true,
+    "model_selection_required":  true,
+    "confirmation_required":  true,
+    "user_confirmed":  true,
+    "target_pages":  60,
+    "lines_per_page":  50,
+    "target_lines":  3000,
+    "estimated_selected_lines":  0,
+    "estimated_selected_pages":  0,
+    "estimated_all_candidate_lines":  7241,
+    "estimated_all_candidate_pages":  145,
+    "supplement_rule":  "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+    "confirmation_stage":  "code-selection",
+    "next_action":  "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+    "instructions":  "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+    "files":  [
+                  {
+                      "path":  "main.go",
+                      "selected":  true,
+                      "line_count":  60,
+                      "material_line_count":  50,
+                      "priority":  0,
+                      "selection_tier":  "backend",
+                      "evidence":  "入口文件证据",
+                      "model_reason":  "程序入口：参数解析、数据库打开与初始化、路由注册与静态资源托管，演示单进程启动全流程"
+                  },
+                  {
+                      "path":  "internal/handler/router.go",
+                      "selected":  true,
+                      "line_count":  141,
+                      "material_line_count":  105,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "全部 HTTP 路由注册，21 个功能模块的接口清单总览"
+                  },
+                  {
+                      "path":  "static/index.html",
+                      "selected":  true,
+                      "line_count":  38,
+                      "material_line_count":  38,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "首页：7 张功能入口卡片导航"
+                  },
+                  {
+                      "path":  "static/jiazhang.html",
+                      "selected":  true,
+                      "line_count":  123,
+                      "material_line_count":  117,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "用户要求剔除数据库脚本/压缩前端占比至约10%，不入选"
+                  },
+                  {
+                      "path":  "static/jifen.html",
+                      "selected":  true,
+                      "line_count":  72,
+                      "material_line_count":  69,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "用户要求剔除数据库脚本/压缩前端占比至约10%，不入选"
+                  },
+                  {
+                      "path":  "static/js/common.js",
+                      "selected":  true,
+                      "line_count":  202,
+                      "material_line_count":  177,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "前端公共逻辑：列表渲染、弹窗表单、分页与请求封装"
+                  },
+                  {
+                      "path":  "static/kecheng.html",
+                      "selected":  true,
+                      "line_count":  83,
+                      "material_line_count":  79,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "我的课程页：查询区、列表与弹窗表单"
+                  },
+                  {
+                      "path":  "static/qiandao.html",
+                      "selected":  true,
+                      "line_count":  57,
+                      "material_line_count":  54,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "用户要求剔除数据库脚本/压缩前端占比至约10%，不入选"
+                  },
+                  {
+                      "path":  "static/student.html",
+                      "selected":  true,
+                      "line_count":  29,
+                      "material_line_count":  29,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "学生端门户页：我的课程、每日签到、积分与成长、勋章体系、兑换商城、学习计划、好友助力学功能入口卡片"
+                  },
+                  {
+                      "path":  "static/teacher.html",
+                      "selected":  true,
+                      "line_count":  23,
+                      "material_line_count":  23,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "老师端门户页：课程管理、布置作业、学员学习情况、学员管理功能入口卡片"
+                  },
+                  {
+                      "path":  "static/xuesheng-qingkuang.html",
+                      "selected":  true,
+                      "line_count":  57,
+                      "material_line_count":  57,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "学员学习情况页：老师端按学员聚合签到天数、连续打卡、累计时长、当前积分、成长值与等级的列表页"
+                  },
+                  {
+                      "path":  "static/xuesheng-guanli.html",
+                      "selected":  true,
+                      "line_count":  65,
+                      "material_line_count":  65,
+                      "priority":  80,
+                      "selection_tier":  "frontend",
+                      "evidence":  "普通源码文件",
+                      "model_reason":  "学员管理页：老师端学员基础数据维护与积分账户开户（替代旧 xuesheng.html）"
+                  },
+                  {
+                      "path":  "internal/handler/baogao.go",
+                      "selected":  true,
+                      "line_count":  226,
+                      "material_line_count":  195,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "学习报告接口：周期小结生成与推送"
+                  },
+                  {
+                      "path":  "internal/handler/common.go",
+                      "selected":  true,
+                      "line_count":  58,
+                      "material_line_count":  43,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "接口层公共响应与分页处理"
+                  },
+                  {
+                      "path":  "internal/handler/jiazhang.go",
+                      "selected":  true,
+                      "line_count":  141,
+                      "material_line_count":  122,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "家长旁看关系、聚合详情与旁看留言接口"
+                  },
+                  {
+                      "path":  "internal/handler/jifen.go",
+                      "selected":  true,
+                      "line_count":  70,
+                      "material_line_count":  61,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "积分账户与流水接口"
+                  },
+                  {
+                      "path":  "internal/handler/jihua.go",
+                      "selected":  true,
+                      "line_count":  203,
+                      "material_line_count":  176,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "学习计划、学习时长统计与阶段目标达成度接口"
+                  },
+                  {
+                      "path":  "internal/handler/kecheng.go",
+                      "selected":  true,
+                      "line_count":  317,
+                      "material_line_count":  274,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "课程、课表、提醒、作业、练习接口：含删除前关联检查"
+                  },
+                  {
+                      "path":  "internal/handler/qiandao.go",
+                      "selected":  true,
+                      "line_count":  189,
+                      "material_line_count":  164,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "每日签到、补签卡、签到奖励接口"
+                  },
+                  {
+                      "path":  "internal/handler/shangcheng.go",
+                      "selected":  true,
+                      "line_count":  98,
+                      "material_line_count":  85,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "商城商品与积分兑换、好友助力接口"
+                  },
+                  {
+                      "path":  "internal/handler/static.go",
+                      "selected":  true,
+                      "line_count":  10,
+                      "material_line_count":  7,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "静态资源与首页文件服务"
+                  },
+                  {
+                      "path":  "internal/handler/xiangzhang.go",
+                      "selected":  true,
+                      "line_count":  89,
+                      "material_line_count":  76,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "勋章体系与获得记录接口"
+                  },
+                  {
+                      "path":  "internal/handler/xuesheng.go",
+                      "selected":  true,
+                      "line_count":  78,
+                      "material_line_count":  67,
+                      "priority":  5,
+                      "selection_tier":  "backend",
+                      "evidence":  "控制器文件证据",
+                      "model_reason":  "学员管理接口：增删改查与重名返回老编号"
+                  },
+                  {
+                      "path":  "internal/service/duihuan.go",
+                      "selected":  true,
+                      "line_count":  142,
+                      "material_line_count":  126,
+                      "priority":  10,
+                      "selection_tier":  "backend",
+                      "evidence":  "路由或服务文件证据",
+                      "model_reason":  "补签卡使用、兑换结算、报告推送与海报生成服务"
+                  },
+                  {
+                      "path":  "internal/service/qiandao.go",
+                      "selected":  true,
+                      "line_count":  135,
+                      "material_line_count":  121,
+                      "priority":  10,
+                      "selection_tier":  "backend",
+                      "evidence":  "路由或服务文件证据",
+                      "model_reason":  "签到结算核心：查重、连续打卡推算、积分入账、里程碑发放与勋章自动发放"
+                  },
+                  {
+                      "path":  "internal/dao/baogao.go",
+                      "selected":  true,
+                      "line_count":  415,
+                      "material_line_count":  376,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "学习报告数据访问：周期小结自动生成"
+                  },
+                  {
+                      "path":  "internal/dao/db.go",
+                      "selected":  true,
+                      "line_count":  120,
+                      "material_line_count":  102,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "数据库打开、建库建表与初始数据灌入"
+                  },
+                  {
+                      "path":  "internal/dao/jiangli_check.go",
+                      "selected":  true,
+                      "line_count":  10,
+                      "material_line_count":  8,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "里程碑已发放查重"
+                  },
+                  {
+                      "path":  "internal/dao/jiazhang.go",
+                      "selected":  true,
+                      "line_count":  244,
+                      "material_line_count":  217,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "旁看关系与留言数据访问、旁看详情聚合查询"
+                  },
+                  {
+                      "path":  "internal/dao/jifen.go",
+                      "selected":  true,
+                      "line_count":  190,
+                      "material_line_count":  171,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "积分账户与流水数据访问：兑换事务（扣积分、减库存、写流水同一事务）"
+                  },
+                  {
+                      "path":  "internal/dao/jihua.go",
+                      "selected":  true,
+                      "line_count":  306,
+                      "material_line_count":  273,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "计划、时长与目标数据访问：时长统计与达成度计算"
+                  },
+                  {
+                      "path":  "internal/dao/kecheng.go",
+                      "selected":  true,
+                      "line_count":  388,
+                      "material_line_count":  343,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "课程与关联数据访问：删除前逐类关联检查"
+                  },
+                  {
+                      "path":  "internal/dao/qiandao.go",
+                      "selected":  true,
+                      "line_count":  291,
+                      "material_line_count":  258,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "签到数据访问：连续打卡日期查询、里程碑查重"
+                  },
+                  {
+                      "path":  "internal/dao/shangcheng.go",
+                      "selected":  true,
+                      "line_count":  217,
+                      "material_line_count":  199,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "商城商品数据访问"
+                  },
+                  {
+                      "path":  "internal/dao/util.go",
+                      "selected":  true,
+                      "line_count":  71,
+                      "material_line_count":  62,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "数据访问公共工具：通用查询与分页"
+                  },
+                  {
+                      "path":  "internal/dao/xiangzhang.go",
+                      "selected":  true,
+                      "line_count":  183,
+                      "material_line_count":  164,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "勋章定义与获得记录数据访问"
+                  },
+                  {
+                      "path":  "internal/dao/xuesheng.go",
+                      "selected":  true,
+                      "line_count":  137,
+                      "material_line_count":  121,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "学员数据访问"
+                  },
+                  {
+                      "path":  "internal/model/baogao.go",
+                      "selected":  true,
+                      "line_count":  161,
+                      "material_line_count":  135,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "学习报告数据模型"
+                  },
+                  {
+                      "path":  "internal/model/helper.go",
+                      "selected":  true,
+                      "line_count":  32,
+                      "material_line_count":  21,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "日期工具：今日、昨日与日期加减"
+                  },
+                  {
+                      "path":  "internal/model/jifen.go",
+                      "selected":  true,
+                      "line_count":  127,
+                      "material_line_count":  102,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "积分账户与成长值等级模型：四档门槛与升级进度计算"
+                  },
+                  {
+                      "path":  "internal/model/jihua.go",
+                      "selected":  true,
+                      "line_count":  135,
+                      "material_line_count":  117,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "计划、时长、目标数据模型"
+                  },
+                  {
+                      "path":  "internal/model/kecheng.go",
+                      "selected":  true,
+                      "line_count":  183,
+                      "material_line_count":  155,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "课程、课表、提醒、作业、练习数据模型"
+                  },
+                  {
+                      "path":  "internal/model/qiandao.go",
+                      "selected":  true,
+                      "line_count":  165,
+                      "material_line_count":  138,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "签到模型：连续打卡天数推算算法"
+                  },
+                  {
+                      "path":  "internal/model/shangcheng.go",
+                      "selected":  true,
+                      "line_count":  70,
+                      "material_line_count":  58,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "商城商品数据模型"
+                  },
+                  {
+                      "path":  "internal/model/xiangzhang.go",
+                      "selected":  true,
+                      "line_count":  57,
+                      "material_line_count":  45,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "勋章数据模型"
+                  },
+                  {
+                      "path":  "internal/model/xuesheng.go",
+                      "selected":  true,
+                      "line_count":  153,
+                      "material_line_count":  126,
+                      "priority":  15,
+                      "selection_tier":  "backend",
+                      "evidence":  "数据访问文件证据",
+                      "model_reason":  "学员数据模型"
+                  }
+              ],
+    "confirmation_note":  "用户确认45个文件抽取清单无误",
+    "confirmed_at":  "2026-12-03T15:28:46+00:00"
+}

@@ -1,0 +1,116 @@
+{
+  "project_root": "D:\\Desktop\\软著\\三知三晓学员学习中心与打卡激励系统",
+  "project_name": "三知三晓学员学习中心与打卡激励系统",
+  "software_name_candidate": "三知三晓学员学习中心与打卡激励系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Go、SQL",
+  "source": {
+    "file_count": 62,
+    "line_count": 8160,
+    "total_file_count": 62,
+    "total_line_count": 8160,
+    "code_line_count": 7179,
+    "removed_line_count": 981,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".go": 36,
+      ".html": 22,
+      ".js": 1,
+      ".sql": 2
+    },
+    "category_counts": {
+      "model": 12,
+      "route": 1,
+      "source": 48,
+      "style": 1
+    },
+    "categorized_files": {
+      "route": [
+        "internal/handler/router.go"
+      ],
+      "model": [
+        "internal/dao/baogao.go",
+        "internal/dao/db.go",
+        "internal/dao/jiangli_check.go",
+        "internal/dao/jiazhang.go",
+        "internal/dao/jifen.go",
+        "internal/dao/jihua.go",
+        "internal/dao/kecheng.go",
+        "internal/dao/qiandao.go",
+        "internal/dao/shangcheng.go",
+        "internal/dao/util.go",
+        "internal/dao/xiangzhang.go",
+        "internal/dao/xuesheng.go"
+      ],
+      "style": [
+        "static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "main.go",
+        "schema.sql",
+        "internal/handler/baogao.go",
+        "internal/handler/common.go",
+        "internal/handler/jiazhang.go",
+        "internal/handler/jifen.go",
+        "internal/handler/jihua.go",
+        "internal/handler/kecheng.go",
+        "internal/handler/qiandao.go",
+        "internal/handler/shangcheng.go",
+        "internal/handler/static.go",
+        "internal/handler/xiangzhang.go",
+        "internal/handler/xuesheng.go",
+        "internal/model/baogao.go",
+        "internal/model/helper.go",
+        "internal/model/jifen.go",
+        "internal/model/jihua.go",
+        "internal/model/kecheng.go",
+        "internal/model/qiandao.go",
+        "internal/model/shangcheng.go",
+        "internal/model/xiangzhang.go",
+        "internal/model/xuesheng.go",
+        "internal/service/duihuan.go",
+        "internal/service/qiandao.go",
+        "static/baogao.html",
+        "static/buqian.html",
+        "static/chengzhang.html",
+        "static/duihuan.html",
+        "static/haibao.html",
+        "static/index.html",
+        "static/jiangli.html",
+        "static/jiazhang.html",
+        "static/jifen.html",
+        "static/jihua.html",
+        "static/kebiao.html",
+        "static/kecheng.html",
+        "static/lianxi.html",
+        "static/mubiao.html",
+        "static/qiandao.html",
+        "static/rangxing.html",
+        "static/shangcheng.html",
+        "static/shichang.html",
+        "static/xiangzhang.html",
+        "static/xuesheng.html",
+        "static/zhuli.html",
+        "static/zuoye.html",
+        "static/js/common.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 三知三晓学员学习中心与打卡激励系统\n本地运行的学员学习工作台：课程与课表、学习计划与时长统计、每日签到与连续打卡、\n积分账户与成长值等级、勋章体系、积分兑换商城、家长旁看、学习报告、成果海报与好友助力。\n## 技术栈\n- 后端：Go 1.27 + 标准库 net/http + SQLite（modernc.org/sqlite，纯 Go 驱动，无 cgo）\n- 前端：原生 HTML/CSS/JS，后端 static/ 目录托管，零构建\n- 数据库：SQLite 内嵌，数据文件 `data/app.db` 首次启动自动创建\n## 启动\n依赖已 vendored 进 go.sum 时可直接编译：\n```bat\ngo build -o app.exe .\napp.exe\n```\n首次拉依赖（需要联网）：\n```bat\ngo mod tidy\ngo build -o app.exe .\n```\n或直接双击 `start.bat`：它检查 Go、编译、启动并打开浏览器。\n## 访问\n- 页面：`http://127.0.0.1:8080/`\n- 端口默认 8080，可用 `app.exe -port 9000` 换端口\n- 数据目录默认 `./data`，可用 `app.exe -data D:\\data` 指定\n## 接口清单（均为 JSON）\n| 模块 | 接口 |\n| --- | --- |\n| 学员 | /xuesheng/list /add /update /delete /xuanze |\n| 我的课程 | /kecheng/list /add /update /delete |\n| 我的课表 | /kebiao/list /add /update /delete |\n| 上课提醒 | /rangxing/list /add /update /delete |\n| 作业任务 | /zuoye/list /add /update /delete |\n| 练习记录 | /lianxi/list /add /update /delete |\n| 学习计划 | /jihua/list /add /update /delete |\n| 学习时长 | /shichang/list /add /update /delete /tongji |\n| 阶段目标 | /mubiao/list /add /update /delete（达成度后端计算） |\n| 每日签到 | /qiandao/list /daka /delete |\n| 补签卡 | /buqian/list /add /update /delete /shiyong |\n| 签到奖励 | /jiangli/list /add /update /delete |\n| 积分账户 | /jifen/list /journal /xiangqing |\n| 成长值等级 | /chengzhang/list（等级与升级进度后端计算） |\n| 勋章体系 | /xiangzhang/list /add /update /delete /honor /honor/delete |\n| 商城商品 | /shangcheng/list /add /update /delete |\n| 兑换记录 | /duihuan/list；兑换动作 /duihuan/dahui |\n| 家长旁看 | /jiazhang/list /add /update /delete /pinglun /pinglun/add /pinglun/update /pinglun/delete /xiangqing |\n| 学习报告 | /baogao/list /add /update /delete /tuisong |\n| 成果海报 | /haibao/list /add /update /delete /shengcheng /fenxiang |\n| 好友助力 | /zhuli/list /add /update /delete |",
+  "run_command_candidates": [],
+  "feature_candidates": []
+}

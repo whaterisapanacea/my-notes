@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>补签卡</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>补签卡</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增补签卡</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>卡号</label><input id="s-kaHao" placeholder="按卡号搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="buqian-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/buqian',
+  biaoMing: 'buqian-biao',
+  search: ['xueShengId', 'kaHao'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'ka_hao', label: '卡号'},
+    {k: 'shu_liang', label: '剩余数量', type: 'number', dec: 0},
+    {k: 'zhuang_tai', label: '状态'}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'kaHao', label: '卡号', required: true},
+    {k: 'shuLiang', label: '数量', type: 'number', required: true},
+    {k: 'zhuangTai', label: '状态', options: ['未使用', '已用完']}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ka_hao
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增补签卡', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑补签卡', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+// 用卡补签：弹个小窗选日期
+function buQian(row) {
+  const xsID = row.xue_sheng_id;
+  daKaiMotaichuang('用「' + row.ka_hao + '」补签', [
+    {k: 'riQi', label: '补哪一天', required: true, ph: '只能补昨天及以前'}
+  ], async vals => {
+    const r = await postJSON('/buqian/shiyong',
+      {xueShengId: xsID, kaHao: row.ka_hao, riQi: vals.riQi});
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

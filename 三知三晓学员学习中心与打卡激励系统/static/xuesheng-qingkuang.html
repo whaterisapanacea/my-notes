@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学员学习情况</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html">学生端</a> |
+  <a href="/teacher.html" class="cur">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>学员学习情况一览</h2>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员姓名</label><input id="s-mingCheng" placeholder="按姓名搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="qingkuang-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  biaoMing: 'qingkuang-biao',
+  cols: [
+    {k: 'ming_cheng', label: '学员'},
+    {k: 'ban_ji', label: '班级'},
+    {k: 'qiandao_tian_shu', label: '签到天数', type: 'number', dec: 0},
+    {k: 'lian_xu_da_ka', label: '连续打卡', type: 'number', dec: 0},
+    {k: 'zong_shi_chang', label: '累计时长(分钟)', type: 'number', dec: 0},
+    {k: 'dang_qian', label: '当前积分', type: 'number', dec: 0},
+    {k: 'zhi', label: '成长值', type: 'number', dec: 0},
+    {k: 'deng_ji', label: '等级'}
+  ]
+};
+
+// 这个接口不带 /list 后缀，自己拼查询串
+async function shuaXin() {
+  const qs = new URLSearchParams();
+  const el = document.getElementById('s-mingCheng');
+  if (el && el.value.trim() !== '') qs.set('mingCheng', el.value.trim());
+  qs.set('ye', dangQianYe);
+  qs.set('daXiao', dangQianDaXiao);
+  const data = await chaoQuJSON('/xuesheng/qingkuang?' + qs.toString());
+  if (!data || data.list === undefined) {
+    xianShiTiSh(false, '查询失败，等会儿再试');
+    return;
+  }
+  huaBiaoGe(cfg.biaoMing, data.list, cfg.cols, cfg);
+  huaFanYe(data.total, () => shuaXin());
+}
+
+shuaXin();
+</script>
+</body>
+</html>

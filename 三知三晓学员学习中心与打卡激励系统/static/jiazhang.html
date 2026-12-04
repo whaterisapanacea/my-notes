@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>家长端 · 旁看视角</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html" class="cur">家长端</a>
+</div>
+<div class="page-head"><h2>家长端 · 旁看视角</h2></div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+    <button class="btn btn-ghost" onclick="kaiXiXiangQing()">旁看详情</button>
+  </div>
+  <div class="home-grid">
+    <a class="home-card" href="/baogao.html"><h3>学习报告</h3><p>孩子各周期学习报告与推送状态</p></a>
+    <a class="home-card" href="/haibao.html"><h3>成果分享海报</h3><p>孩子的学习成果海报与分享状态</p></a>
+  </div>
+  <div class="biao" id="jiazhang-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+  <div class="biao" id="xiangqing-biao" style="display:none;margin-top:16px"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+// 旁看关系列表（老师/管理员维护，家长端可查看）
+const cfg = {
+  url: '/jiazhang',
+  biaoMing: 'jiazhang-biao',
+  search: ['xueShengId'],
+  cols: [
+    {k: 'xue_ming', label: '学员'},
+    {k: 'ming_cheng', label: '家长称呼'},
+    {k: 'quan_xian', label: '旁看权限'},
+    {k: 'sheng_xiao_ri_qi', label: '生效日期'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng + ' 看 ' + row.xue_ming
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑旁看关系', [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'mingCheng', label: '家长称呼', required: true},
+    {k: 'quanXian', label: '旁看权限', options: [
+      '全部内容', '学习报告', '打卡记录', '积分成长']},
+    {k: 'shengXiaoRiQi', label: '生效日期', ph: '2026-11-01'}
+  ], async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+async function kaiXiXiangQing() {
+  const xsID = document.getElementById('s-xueShengId').value;
+  if (!xsID) { xianShiTiSh(false, '先选一个学员'); return; }
+  const d = await chaoQuJSON('/jiazhang/xiangqing?xueShengId=' + xsID);
+  const biao = document.getElementById('xiangqing-biao');
+  biao.style.display = 'block';
+  biao.innerHTML = '<table><thead><tr>' +
+    '<th>学员</th><th>家长</th><th>课程数</th><th>连续打卡</th>' +
+    '<th>当前积分</th><th>成长值</th><th>等级</th><th>报告数</th>' +
+    '</tr></thead><tbody><tr>' +
+    '<td>' + d.xueSheng.mingCheng + '</td>' +
+    '<td>' + d.baiFang.mingCheng + '</td>' +
+    '<td>' + d.kechengShu + '</td>' +
+    '<td>' + d.qiandaoLianXu + ' 天</td>' +
+    '<td>' + d.dangQianJiFen + '</td>' +
+    '<td>' + d.chengzhangZhi.toFixed(0) + '</td>' +
+    '<td>' + d.dangQianDengJi + '</td>' +
+    '<td>' + d.baogaoShu + '</td>' +
+    '</tr></tbody></table>';
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>好友助力</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>好友助力</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增助力</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>学员</label>
+    <select id="s-xueShengId"><option value="">全部</option></select>
+    <label>助力人</label><input id="s-zhuLiRen" placeholder="按助力人搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="zhuli-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/zhuli',
+  biaoMing: 'zhuli-biao',
+  search: ['xueShengId', 'zhuLiRen'],
+  cols: [
+    {k: 'xue_sheng_ming', label: '学员'},
+    {k: 'zhu_li_ren', label: '助力人'},
+    {k: 'zhu_li_shi_jian', label: '助力时间'},
+    {k: 'zhu_li_ji_fen', label: '助力积分', type: 'number', dec: 0}
+  ],
+  editFields: [
+    {k: 'xueShengId', label: '学员', type: 'select', required: true},
+    {k: 'zhuLiRen', label: '助力人', required: true},
+    {k: 'zhuLiShiJian', label: '助力时间', ph: '2026-11-20'},
+    {k: 'zhuLiJiFen', label: '助力积分(1-50)', type: 'number', required: true}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.zhu_li_ren + ' 的助力'
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增好友助力', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑助力记录', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+tianXuanZe('s-xueShengId', '/xuesheng/xuanze');
+tianXuanZe('f-xueShengId', '/xuesheng/xuanze');
+shuaXin();
+</script>
+</body>
+</html>

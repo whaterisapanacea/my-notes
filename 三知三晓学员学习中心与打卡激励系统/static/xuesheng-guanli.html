@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学员管理</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html">学生端</a> |
+  <a href="/teacher.html" class="cur">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>学员管理</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增学员</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>姓名</label><input id="s-mingCheng" placeholder="按姓名搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询</button>
+  </div>
+  <div class="biao" id="xuesheng-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/xuesheng',
+  biaoMing: 'xuesheng-biao',
+  search: ['mingCheng'],
+  cols: [
+    {k: 'ming_cheng', label: '姓名'},
+    {k: 'ban_ji', label: '班级'},
+    {k: 'xue_nian', label: '年级'}
+  ],
+  editFields: [
+    {k: 'mingCheng', label: '姓名', required: true},
+    {k: 'banJi', label: '班级'},
+    {k: 'xueNian', label: '年级'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增学员', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑学员', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+shuaXin();
+</script>
+</body>
+</html>

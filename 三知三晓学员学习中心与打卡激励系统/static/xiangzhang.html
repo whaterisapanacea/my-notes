@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>勋章体系</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page-bar">
+  <a href="/index.html">首页</a> | <a href="/student.html" class="cur">学生端</a> |
+  <a href="/teacher.html">老师端</a> | <a href="/jiazhang.html">家长端</a>
+</div>
+<div class="page-head">
+  <h2>勋章体系</h2>
+  <button class="btn btn-main" onclick="daKaiTianJia()">新增勋章</button>
+</div>
+<div class="wrap">
+  <div class="chaxun-area">
+    <label>勋章名</label><input id="s-mingCheng" placeholder="按勋章名搜">
+    <button class="btn btn-main" onclick="dangQianYe=1;shuaXin()">查询勋章</button>
+    <button class="btn btn-ghost" onclick="kaiXiHonor()">获得记录</button>
+  </div>
+  <div class="biao" id="xiangzhang-biao"></div>
+  <div class="fanye" id="fan-ye"></div>
+  <div class="biao" id="honor-biao" style="display:none;margin-top:16px"></div>
+</div>
+<script src="/js/common.js"></script>
+<script>
+const cfg = {
+  url: '/xiangzhang',
+  biaoMing: 'xiangzhang-biao',
+  search: ['mingCheng'],
+  cols: [
+    {k: 'ming_cheng', label: '勋章名称'},
+    {k: 'tu_biao', label: '图标'},
+    {k: 'tiao_jian', label: '获得条件'},
+    {k: 'fa_fang_ren_shu', label: '已发放人数', type: 'number', dec: 0}
+  ],
+  editFields: [
+    {k: 'mingCheng', label: '勋章名称', required: true},
+    {k: 'tuBiao', label: '图标', options: [
+      'star', 'medal', 'coin', 'heart', 'book', 'trophy']},
+    {k: 'tiaoJian', label: '获得条件', type: 'textarea',
+     ph: '如 连续打卡满7天'}
+  ],
+  onEdit: row => daKaiBianJi(row),
+  onDelete: row => row.ming_cheng
+};
+
+async function shuaXin() { await shuaXinQieDiu(cfg); }
+
+function daKaiTianJia() {
+  daKaiMotaichuang('新增勋章', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/add', vals);
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+function daKaiBianJi(row) {
+  daKaiMotaichuang('编辑勋章', cfg.editFields, async vals => {
+    const r = await postJSON(cfg.url + '/update',
+      Object.assign({id: row.id}, vals));
+    guanBiMotaichuang();
+    xianShiTiSh(r.ok, r.msg);
+    if (r.ok) shuaXin();
+  });
+}
+
+async function kaiXiHonor() {
+  const data = await chaoQuJSON('/xiangzhang/honor?daXiao=100');
+  const biao = document.getElementById('honor-biao');
+  biao.style.display = 'block';
+  if (!data.list || data.list.length === 0) {
+    biao.innerHTML = '<div class="kong-zhuang">还没有人拿到勋章，' +
+      '去签到攒里程碑吧</div>';
+    return;
+  }
+  let html = '<table><thead><tr>' +
+    '<th>学员</th><th>勋章</th><th>获得日期</th><th>操作</th>' +
+    '</tr></thead><tbody>';
+  for (const r of data.list) {
+    html += '<tr><td>' + r.xue_sheng_ming + '</td><td>' +
+      r.xiang_zhang_ming + '</td><td>' + r.ri_qi +
+      '</td><td><button class="btn btn-danger btn-sm" onclick="shanChuQueRen(\'/xiangzhang/honor/delete\',' +
+      r.id + ',\'勋章获得记录\')">删除</button></td></tr>';
+  }
+  html += '</tbody></table>';
+  biao.innerHTML = html;
+}
+
+shuaXin();
+</script>
+</body>
+</html>
