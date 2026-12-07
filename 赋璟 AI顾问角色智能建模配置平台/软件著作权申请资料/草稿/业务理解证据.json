@@ -1,0 +1,106 @@
+{
+  "software_name": "赋璟 AI顾问角色智能建模配置平台",
+  "project_root": "D:\\Desktop\\软著\\12.4\\赋璟 AI顾问角色智能建模配置平台",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "README.md",
+      "size": 2873,
+      "headings": [
+        "赋璟 AI顾问角色智能建模配置平台",
+        "运行要求",
+        "启动",
+        "功能与接口",
+        "页面",
+        "数据说明"
+      ],
+      "opening": "赋璟 AI顾问角色智能建模配置平台 顾问角色智能建模配置平台：可视化配置企业咨询数字顾问角色，自动把角色配置转化为模型提示约束，配合人设一致性校验保证角色长期咨询不跑偏。 运行要求 - Python 3.10 或更高版本 - 启动脚本会自动安装依赖（fastapi、uvicorn），首次运行需联网 启动 Windows 下双击 start.bat ，或命令行执行： 浏览器访问 http://localhost:8080/page ，演示账号 admin / admin123 。 功能与接口 功能 接口 --- --- 登录 / 会话 POST /denglu/login、GET /denglu/session、POST /denglu/logout 角色列表（分页、查询） GET /juese/list 角色详情 GET /juese/detail 新增 / 编辑 / 删除角色 POST /juese/add、/juese/update、/juese/delete 角色配置读取 / 保存 GET /juese/peizhi、POST /juese/peizhi-save、 POST /juese/peizhi-field-save（单字段保存） 角色克隆 / 模板克隆 POST /juese/clone、/juese/clone-preview（预览）、 /muban/clone、/muban/laiyuan（来源角色） 模板列表 / 详情 / 增删改 GET /muban/list、/muban/detail；POST /muban/add、/update、/delete 版本列表 / 回滚 GET /banben/list、POST /banben/huishu、 /banben/huishu-preview（回滚预览）、/banben/compare（版本对比）、 /banben/timeline（时间线）、/banben/export（快照导出） 提示约束生成 GET /shuchuang/generate、/shuchuang/batch（批量）、 /shuc"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 29,
+      "headings": [],
+      "opening": "fastapi =0.110 uvicorn =0.29"
+    },
+    {
+      "path": "测试报告.md",
+      "size": 5070,
+      "headings": [
+        "测试报告 —— 赋璟 AI顾问角色智能建模配置平台",
+        "一、构建与启动",
+        "二、API 逐项测试（Invoke-RestMethod 等价脚本，80 项全部通过）",
+        "登录与会话（9 项通过）",
+        "顾问角色（22 项通过）",
+        "顾问模板库（12 项通过）",
+        "版本管理（9 项通过）",
+        "提示约束生成（7 项通过）",
+        "人设一致性校验（11 项通过）",
+        "边界用例（10 项通过）",
+        "三、数据库落库抽查（SQLite 直查）",
+        "四、浏览器逐功能实测（Playwright 等价浏览器工具，全部通过）",
+        "五、修复记录（测试中发现并修复）",
+        "六、结论"
+      ],
+      "opening": "测试报告 —— 赋璟 AI顾问角色智能建模配置平台 日期：2026-12-04 技术栈：Python 3.12 + FastAPI + SQLite（内嵌） 前端：原生 HTML/CSS/JS 一、构建与启动 - 依赖安装： pip install -r requirements.txt 通过（fastapi、uvicorn） - 启动： python -m uvicorn app.main:app --host 127.0.0.1 --port 8080 - 首次启动自动建库建表并灌初始数据（schema.sql / data.sql）， data/app.db 自动生成 - 健康检查 GET /health 返回 {\"ok\": true} 二、API 逐项测试（Invoke-RestMethod 等价脚本，80 项全部通过） 登录与会话（9 项通过） - admin/admin123 登录成功返回 token；错误密码被拒 - 会话查询、会话续期、登录预检、会话列表、会话数均正常 - 退出登录后会话失效（token 查找返回空） 顾问角色（22 项通过） - 列表分页（26 条）、带来源模板列、详情、详情聚合、参数解析、约束引擎预览 - 统计、统计趋势、三维统计、行业选项、按行业查询、按配置搜索、名称联想、配置字典、删除影响 - 行业内重名被拒；新增、编辑、停用/启用正常 - 配置保存：缺必填（专业背景/擅长领域）被拦；完整保存成功并返回解析摘要；单字段保存成功 - 克隆预览（3 个候选名）、批量克隆（生成 2 个角色）成功 顾问模板库（12 项通过） - 列表（≥3 内置模板）、详情、来源角色、统计、趋势、配置搜索、按类型查询 - 新增模板、结构化配置保存、编辑、停用；从模板克隆成功 - 停用模板后克隆被拒；恢复启用后克隆恢复 版本管理（9 项通过） - 版本列表、时间线、创建人统计、创建人列表、回滚预览、版本对比（同版本无差异）、快照导出 - 版本回滚成功（回滚生成新版本记录） 提示约束生成（7 项通过） - 生成（政策申报结构模板，210 字起）、带约束编译摘"
+    },
+    {
+      "path": "需求确认.md",
+      "size": 4130,
+      "headings": [
+        "赋璟 AI顾问角色智能建模配置平台 —— 需求确认",
+        "一、功能清单",
+        "二、选型方案",
+        "三、字段与校验规则",
+        "四、说明"
+      ],
+      "opening": "赋璟 AI顾问角色智能建模配置平台 —— 需求确认 一、功能清单 功能点 列表字段 查询条件 新增/编辑字段 删除规则 对应接口 对应页面 --- --- --- --- --- --- --- 登录 - - 账号、密码 - /denglu login.html 顾问角色管理 角色ID、名称、所属行业、角色类型、话术风格、状态、创建时间 关键词（名称/行业）、行业、类型、状态 名称、行业、类型、话术风格、状态、备注 删除前校验：无版本记录可直接删，有版本记录软删除（标记停用） /juese/list、/juese/detail、/juese/add、/juese/update、/juese/delete index.html 角色配置 人物专业背景、擅长领域、话术风格、专业禁忌、政策边界、专属知识调用规则 角色ID 六个配置字段内容 随角色删除 /juese/config、/juese/config-update jiese-edit.html（编辑弹窗） 顾问模板库 模板ID、模板名称、模板类型（政策申报/合规风控/信用服务/自定义）、说明、状态 关键词、类型、状态 名称、类型、说明、配置内容 模板软删除（被克隆引用时禁止删除） /muban/list、/muban/detail、/muban/add、/muban/update、/muban/delete muban.html 一键克隆 - - 新角色名称、克隆数量、来源模板/角色 - /muban/clone、/juese/clone muban.html、index.html 版本管理 版本号、变更说明、创建人、创建时间 角色ID 保存时自动生成配置快照 版本不可删除 /banben/list、/banben/huishu banben.html 提示约束生成 生成的系统提示约束文本 角色ID - - /juese/shuchuang shuchuang.html 人设一致性校验 校验项、校验结果、问题详情 角色ID - - /juese/jianyao jianyao.html 二、选型方案 项目 选择 理由"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "赋璟 AI顾问角色智能建模配置平台",
+    "software_name_candidate": "赋璟 AI顾问角色智能建模配置平台",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "banben service",
+      "denglu service",
+      "jianyan guize",
+      "jianyan service",
+      "juese can shu jie xi",
+      "juese service",
+      "muban service",
+      "pei zhi jian yan",
+      "ren she yue she",
+      "shuchuang service",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/banben_service.py",
+      "app/services/denglu_service.py",
+      "app/services/jianyan_guize.py",
+      "app/services/jianyan_service.py",
+      "app/services/juese_can_shu_jie_xi.py",
+      "app/services/juese_service.py",
+      "app/services/muban_service.py",
+      "app/services/pei_zhi_jian_yan.py",
+      "app/services/ren_she_yue_she.py",
+      "app/services/shuchuang_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

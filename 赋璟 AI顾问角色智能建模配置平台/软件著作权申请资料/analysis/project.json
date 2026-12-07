@@ -1,0 +1,117 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.4\\赋璟 AI顾问角色智能建模配置平台",
+  "project_name": "赋璟 AI顾问角色智能建模配置平台",
+  "software_name_candidate": "赋璟 AI顾问角色智能建模配置平台",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 51,
+    "line_count": 7332,
+    "total_file_count": 51,
+    "total_line_count": 7332,
+    "code_line_count": 5964,
+    "removed_line_count": 1368,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 7,
+      ".js": 10,
+      ".py": 31,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 11,
+      "model": 8,
+      "source": 31,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/banben_service.py",
+        "app/services/denglu_service.py",
+        "app/services/jianyan_guize.py",
+        "app/services/jianyan_service.py",
+        "app/services/juese_can_shu_jie_xi.py",
+        "app/services/juese_service.py",
+        "app/services/muban_service.py",
+        "app/services/pei_zhi_jian_yan.py",
+        "app/services/ren_she_yue_she.py",
+        "app/services/shuchuang_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/banben_dao.py",
+        "app/dao/denglu_dao.py",
+        "app/dao/jianyan_dao.py",
+        "app/dao/juese_dao.py",
+        "app/dao/muban_dao.py",
+        "app/dao/__init__.py",
+        "app/models/mo_xing.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/db.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/common/chang_shang.py",
+        "app/common/__init__.py",
+        "app/routers/banben.py",
+        "app/routers/denglu.py",
+        "app/routers/jianyan.py",
+        "app/routers/jiese.py",
+        "app/routers/muban.py",
+        "app/routers/shuchuang.py",
+        "app/routers/__init__.py",
+        "app/static/banben.html",
+        "app/static/index.html",
+        "app/static/jianyao.html",
+        "app/static/jiese-edit.html",
+        "app/static/login.html",
+        "app/static/muban.html",
+        "app/static/shuchuang.html",
+        "app/static/js/banben.js",
+        "app/static/js/common.js",
+        "app/static/js/common2.js",
+        "app/static/js/index.js",
+        "app/static/js/jianyao.js",
+        "app/static/js/jianyao2.js",
+        "app/static/js/jiese-edit.js",
+        "app/static/js/login.js",
+        "app/static/js/muban.js",
+        "app/static/js/shuchuang.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 赋璟 AI顾问角色智能建模配置平台\n顾问角色智能建模配置平台：可视化配置企业咨询数字顾问角色，自动把角色配置转化为模型提示约束，配合人设一致性校验保证角色长期咨询不跑偏。\n## 运行要求\n- Python 3.10 或更高版本\n- 启动脚本会自动安装依赖（fastapi、uvicorn），首次运行需联网\n## 启动\nWindows 下双击 `start.bat`，或命令行执行：\n```\npython -m pip install -r requirements.txt\npython -m uvicorn app.main:app --host 127.0.0.1 --port 8080\n```\n浏览器访问 http://localhost:8080/page ，演示账号 `admin` / `admin123`。\n## 功能与接口\n| 功能 | 接口 |\n| --- | --- |\n| 登录 / 会话 | POST /denglu/login、GET /denglu/session、POST /denglu/logout |\n| 角色列表（分页、查询） | GET /juese/list |\n| 角色详情 | GET /juese/detail |\n| 新增 / 编辑 / 删除角色 | POST /juese/add、/juese/update、/juese/delete |\n| 角色配置读取 / 保存 | GET /juese/peizhi、POST /juese/peizhi-save、\n|  | POST /juese/peizhi-field-save（单字段保存） |\n| 角色克隆 / 模板克隆 | POST /juese/clone、/juese/clone-preview（预览）、\n|  | /muban/clone、/muban/laiyuan（来源角色） |\n| 模板列表 / 详情 / 增删改 | GET /muban/list、/muban/detail；POST /muban/add、/update、/delete |\n| 版本列表 / 回滚 | GET /banben/list、POST /banben/huishu、\n|  | /banben/huishu-preview（回滚预览）、/banben/compare（版本对比）、\n|  | /banben/timeline（时间线）、/banben/export（快照导出） |\n| 提示约束生成 | GET /shuchuang/generate、/shuchuang/batch（批量）、\n|  | /shuchuang/moban-yulan（结构模板预览）、/shuchuang/section-stats |\n| 人设一致性校验 | GET /jianyan/run、/jianyan/list、/jianyan/gailan、\n|  | /jianyan/guize（规则说明）、/jianyan/report（校验报告）、\n|  | /jianyan/batch-run（批量校验）、/jianyan/jian-ce（参数体检） |\n## 页面\n- `/page` 角色管理：列表、查询、新增、删除、从已有角色克隆\n- `/page/jiese-edit?role_id=` 角色配置：六个配置字段编辑，保存生成版本快照\n- `/page/muban` 顾问模板库：内置政策申报、合规风控、信用服务模板，一键克隆\n- `/page/banben?role_id=` 版本管理：快照查看、版本回滚\n- `/page/shuchuang` 提示约束生成：选择角色生成系统提示约束文本\n- `/page/jianyao` 人设一致性校验：十条规则校验，总览与明细记录\n- `/page/login` 登录\n## 数据说明\n- SQLite 数据文件 `data/app.db` 首次启动自动创建\n- 建表脚本 `schema.sql`（CREATE TABLE IF NOT EXISTS），初始数据 `data.sql`（INSERT OR IGNORE）\n- 内置 3 套标准模板与 1 个示例角色（技改申报助手）及 10 条校验记录",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "banben service",
+    "denglu service",
+    "jianyan guize",
+    "jianyan service",
+    "juese can shu jie xi",
+    "juese service",
+    "muban service",
+    "pei zhi jian yan",
+    "ren she yue she",
+    "shuchuang service",
+    "init"
+  ]
+}

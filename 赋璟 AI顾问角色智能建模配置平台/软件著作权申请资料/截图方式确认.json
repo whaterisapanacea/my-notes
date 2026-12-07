@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者以 Edge 无头浏览器自行启动项目（127.0.0.1:8090），按七个功能模块逐页截取功能块界面，截图保存于 截图/ 目录并按模块命名，已插入操作手册草稿对应图位",
+  "confirmed_at": "2026-12-04T14:39:30+00:00"
+}
