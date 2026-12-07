@@ -1,0 +1,118 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.5\\美界圈医美项目预约及客户随访管理软件",
+  "project_name": "美界圈医美项目预约及客户随访管理软件",
+  "software_name_candidate": "美界圈医美项目预约及客户随访管理软件",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 54,
+    "line_count": 7463,
+    "total_file_count": 54,
+    "total_line_count": 7463,
+    "code_line_count": 6531,
+    "removed_line_count": 932,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 11,
+      ".js": 10,
+      ".py": 30,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 12,
+      "source": 41,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/dashboard.py",
+        "app/services/jihua.py",
+        "app/services/jilu.py",
+        "app/services/kehu.py",
+        "app/services/mizhen.py",
+        "app/services/renwu.py",
+        "app/services/taizhang.py",
+        "app/services/tixing.py",
+        "app/services/xiangmu.py",
+        "app/services/yuangong.py",
+        "app/services/yuyue.py",
+        "app/services/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/auth.py",
+        "app/common.py",
+        "app/db.py",
+        "app/labels.py",
+        "app/main.py",
+        "app/models.py",
+        "app/routers/dashboard.py",
+        "app/routers/jihua.py",
+        "app/routers/jilu.py",
+        "app/routers/kehu.py",
+        "app/routers/mizhen.py",
+        "app/routers/renwu.py",
+        "app/routers/taizhang.py",
+        "app/routers/tixing.py",
+        "app/routers/xiangmu.py",
+        "app/routers/yuangong.py",
+        "app/routers/yuyue.py",
+        "app/routers/__init__.py",
+        "app/static/index.html",
+        "app/static/jihua.html",
+        "app/static/jilu.html",
+        "app/static/kehu.html",
+        "app/static/login.html",
+        "app/static/mizhen.html",
+        "app/static/renwu.html",
+        "app/static/taizhang.html",
+        "app/static/tixing.html",
+        "app/static/xiangmu.html",
+        "app/static/yuyue.html",
+        "app/static/js/common.js",
+        "app/static/js/jihua.js",
+        "app/static/js/jilu.js",
+        "app/static/js/kehu.js",
+        "app/static/js/mizhen.js",
+        "app/static/js/renwu.js",
+        "app/static/js/taizhang.js",
+        "app/static/js/tixing.js",
+        "app/static/js/xiangmu.js",
+        "app/static/js/yuyue.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 美界圈医美项目预约及客户随访管理软件\n医美机构的项目预约与客户随访管理系统：客户档案、医美项目、预约登记、面诊记录、随访计划配置、随访任务分配、随访记录、预约/回访提醒、随访台账，全部在一个本地系统里跑通。\n## 技术栈\n- 后端：Python 3.10+ / FastAPI / SQLite（内嵌，数据文件 `data/app.db` 首次启动自动生成）\n- 前端：原生 HTML/CSS/JS，由后端静态资源托管，零构建\n- 打包：PyInstaller `--onefile` 产出单文件 exe（打包脚本见 `软件著作权申请资料` 相关流程）\n## 启动\n方式一（开发）：\n```bat\npip install -r requirements.txt\npython -m uvicorn app.main:app --port 8080\n```\n浏览器打开 http://localhost:8080/static/index.html\n方式二：双击 `start.bat`，端口被占用时自动顺延。\n演示账号：`zx001` / `ys001` / `qt001`，密码均为 `123456`。\n## 功能与接口\n| 功能 | 接口 |\n| --- | --- |\n| 登录/会话 | POST /login、POST /logout、GET /api/whoami |\n| 员工账号 | /yuangong/list、/add、/update、/delete、/password |\n| 客户档案 | /kehu/list、/detail、/relations、/stats、/birthday、/add、/update、/toggle、/delete |\n| 医美项目 | /xiangmu/list、/detail、/stats、/yuyue-count、/add、/update、/toggle、/delete |\n| 预约登记 | /yuyue/list、/today、/stats、/export、/add、/update、/cancel、/delete |\n| 面诊记录 | /mizhen/list、/stats、/export、/add、/update、/delete |\n| 随访计划 | /jihua/list、/preview、/add、/update、/copy、/toggle、/delete |\n| 随访任务 | /renwu/list、/today、/chao-qi、/stats、/by-xiangmu、/add、/update、/reassign、/delete |\n| 随访记录 | /jilu/list、/stats、/wu-yuan、/add、/update、/delete |\n| 提醒 | /tixing/list、/today、/add、/done、/refresh、/delete |\n| 随访台账 | /taizhang/list、/detail、/monthly、/export |\n| 工作台 | /dashboard/info、/dashboard/options |\n## 数据联动\n- 新增/修改预约时自动生成「预约前一天」提醒，取消/删除时同步清理。\n- 面诊记录保存后，按项目类别匹配的随访计划自动生成 1/3/7/30 天等节点随访任务，负责人默认记录人，并生成到期回访提醒。\n- 提醒页打开时自动刷新：到期任务补回访提醒，过期任务标记逾期。\n- 客户/项目/计划被业务引用时禁止物理删除，只能停用，保证台账可追溯。\n## 初始数据\n`data.sql` 预置 3 个员工账号、8 位客户、6 个医美项目、若干预约与面诊记录、1 套通用随访计划（1/3/7/30 天）、历史随访任务与记录（演示日期在 2026-11 至 2026-12）。",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "dashboard",
+    "jihua",
+    "jilu",
+    "kehu",
+    "mizhen",
+    "renwu",
+    "taizhang",
+    "tixing",
+    "xiangmu",
+    "yuangong",
+    "yuyue",
+    "init"
+  ]
+}

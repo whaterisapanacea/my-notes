@@ -1,0 +1,542 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.5\\美界圈医美项目预约及客户随访管理软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 4550,
+  "estimated_selected_pages": 91,
+  "estimated_all_candidate_lines": 6583,
+  "estimated_all_candidate_pages": 132,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 82,
+      "material_line_count": 64,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "应用入口：注册各业务路由、挂载静态目录、提供登录登出与会话查询接口，是材料起点。"
+    },
+    {
+      "path": "app/routers/dashboard.py",
+      "selected": true,
+      "line_count": 15,
+      "material_line_count": 9,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/jihua.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 57,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/jilu.py",
+      "selected": true,
+      "line_count": 75,
+      "material_line_count": 58,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/kehu.py",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 71,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/mizhen.py",
+      "selected": true,
+      "line_count": 77,
+      "material_line_count": 61,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/renwu.py",
+      "selected": true,
+      "line_count": 95,
+      "material_line_count": 73,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/taizhang.py",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 34,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/tixing.py",
+      "selected": true,
+      "line_count": 54,
+      "material_line_count": 39,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/xiangmu.py",
+      "selected": true,
+      "line_count": 74,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/yuangong.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 40,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/routers/yuyue.py",
+      "selected": true,
+      "line_count": 90,
+      "material_line_count": 70,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应业务服务，体现接口与页面的对应关系。"
+    },
+    {
+      "path": "app/services/dashboard.py",
+      "selected": true,
+      "line_count": 145,
+      "material_line_count": 130,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "工作台服务：今日预约、逾期任务、今日提醒、本月新增等聚合指标计算。"
+    },
+    {
+      "path": "app/services/jihua.py",
+      "selected": true,
+      "line_count": 256,
+      "material_line_count": 227,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "随访计划服务：计划增删改查、复制、节点预览。"
+    },
+    {
+      "path": "app/services/jilu.py",
+      "selected": true,
+      "line_count": 274,
+      "material_line_count": 241,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "随访记录服务：记录填写、效果评价、任务自动关闭与执行率统计。"
+    },
+    {
+      "path": "app/services/kehu.py",
+      "selected": true,
+      "line_count": 417,
+      "material_line_count": 383,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "客户档案服务：多条件查询、生日名单、聚合视图、停用代替删除的校验规则。"
+    },
+    {
+      "path": "app/services/mizhen.py",
+      "selected": true,
+      "line_count": 296,
+      "material_line_count": 263,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "面诊服务：保存面诊后按项目类别匹配随访计划自动生成随访任务与回访提醒的核心联动。"
+    },
+    {
+      "path": "app/services/renwu.py",
+      "selected": true,
+      "line_count": 375,
+      "material_line_count": 335,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "随访任务服务：自动生成、手动分配、改指派、今日应完成、逾期清单与统计。"
+    },
+    {
+      "path": "app/services/taizhang.py",
+      "selected": true,
+      "line_count": 261,
+      "material_line_count": 240,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "随访台账服务：客户维度汇总、时间线、月度汇总与导出。"
+    },
+    {
+      "path": "app/services/tixing.py",
+      "selected": true,
+      "line_count": 176,
+      "material_line_count": 158,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "提醒服务：提醒列表、标记已提醒、进页自动刷新补提醒与逾期标记。"
+    },
+    {
+      "path": "app/services/xiangmu.py",
+      "selected": true,
+      "line_count": 266,
+      "material_line_count": 236,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "医美项目服务：四类项目增删改查、类别统计、预约热度。"
+    },
+    {
+      "path": "app/services/yuangong.py",
+      "selected": true,
+      "line_count": 151,
+      "material_line_count": 136,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "员工账号服务：账号增删改查与改密，供登录与归属员工下拉使用。"
+    },
+    {
+      "path": "app/services/yuyue.py",
+      "selected": true,
+      "line_count": 396,
+      "material_line_count": 348,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "预约服务：撞单校验、状态流转、CSV导出、预约前一天提醒自动生成，是业务规则最密集的文件之一。"
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": true,
+      "line_count": 118,
+      "material_line_count": 109,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "工作台首页页面：指标卡与今日预约、逾期清单、今日提醒表格。"
+    },
+    {
+      "path": "app/static/jihua.html",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 95,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/jilu.html",
+      "selected": false,
+      "line_count": 97,
+      "material_line_count": 93,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 108,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端公共脚本：请求封装、提示条、弹窗、分页、导航与会话守卫，体现前后端交互方式。"
+    },
+    {
+      "path": "app/static/js/jihua.js",
+      "selected": false,
+      "line_count": 131,
+      "material_line_count": 120,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/jilu.js",
+      "selected": false,
+      "line_count": 146,
+      "material_line_count": 135,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/kehu.js",
+      "selected": true,
+      "line_count": 201,
+      "material_line_count": 183,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "客户档案页脚本：多条件查询、新增编辑表单、聚合视图弹窗，代表前端列表与表单交互。"
+    },
+    {
+      "path": "app/static/js/mizhen.js",
+      "selected": false,
+      "line_count": 104,
+      "material_line_count": 95,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/renwu.js",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 161,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/taizhang.js",
+      "selected": false,
+      "line_count": 94,
+      "material_line_count": 85,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/tixing.js",
+      "selected": false,
+      "line_count": 90,
+      "material_line_count": 81,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/xiangmu.js",
+      "selected": false,
+      "line_count": 135,
+      "material_line_count": 124,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/js/yuyue.js",
+      "selected": false,
+      "line_count": 131,
+      "material_line_count": 120,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/kehu.html",
+      "selected": false,
+      "line_count": 103,
+      "material_line_count": 98,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 47,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录页：工号密码输入与登录提交。"
+    },
+    {
+      "path": "app/static/mizhen.html",
+      "selected": false,
+      "line_count": 62,
+      "material_line_count": 59,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/renwu.html",
+      "selected": false,
+      "line_count": 89,
+      "material_line_count": 85,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/taizhang.html",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 62,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/tixing.html",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 71,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/xiangmu.html",
+      "selected": false,
+      "line_count": 89,
+      "material_line_count": 85,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/yuyue.html",
+      "selected": false,
+      "line_count": 82,
+      "material_line_count": 79,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/static/css/app.css",
+      "selected": false,
+      "line_count": 337,
+      "material_line_count": 277,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 71,
+      "material_line_count": 60,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "会话与登录校验：工号密码校验、会话令牌与cookie处理、当前用户解析。"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 38,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "公共工具：分页、参数解析等前后端共用逻辑。"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 60,
+      "material_line_count": 43,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库连接与初始化：连接管理、建表执行、日期工具。"
+    },
+    {
+      "path": "app/labels.py",
+      "selected": true,
+      "line_count": 149,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "状态码到中文界面文案的映射，是操作手册界面文案口径的来源。"
+    },
+    {
+      "path": "app/models.py",
+      "selected": true,
+      "line_count": 500,
+      "material_line_count": 419,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "请求数据模型：各业务接口的输入校验结构。"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 64,
+      "material_line_count": 56,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "不选：前端页面与脚本仅按约一成配比选取代表性文件，其余页面结构相近，不重复计入材料。"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 128,
+      "material_line_count": 117,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户确认时修改：去掉数据库文件 schema.sql，不计入代码鉴别材料抽取范围。"
+    }
+  ],
+  "confirmation_note": "用户确认并修改代码抽取范围：去掉数据库文件 schema.sql，最终抽取32个文件（后端Python 29个：main.py入口、auth.py、db.py、common.py、labels.py、models.py、11个routers路由、11个services服务；前端4个：js/common.js、js/kehu.js、static/index.html、static/login.html）。",
+  "confirmed_at": "2026-12-06T01:50:32+00:00"
+}

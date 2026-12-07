@@ -1,0 +1,62 @@
+{
+  "software_name": "美界圈医美项目预约及客户随访管理软件",
+  "project_root": "D:\\Desktop\\软著\\12.5\\美界圈医美项目预约及客户随访管理软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 43,
+      "headings": [],
+      "opening": "fastapi =0.110 uvicorn =0.27 pydantic =2.5"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "美界圈医美项目预约及客户随访管理软件",
+    "software_name_candidate": "美界圈医美项目预约及客户随访管理软件",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "dashboard",
+      "jihua",
+      "jilu",
+      "kehu",
+      "mizhen",
+      "renwu",
+      "taizhang",
+      "tixing",
+      "xiangmu",
+      "yuangong",
+      "yuyue",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/dashboard.py",
+      "app/services/jihua.py",
+      "app/services/jilu.py",
+      "app/services/kehu.py",
+      "app/services/mizhen.py",
+      "app/services/renwu.py",
+      "app/services/taizhang.py",
+      "app/services/tixing.py",
+      "app/services/xiangmu.py",
+      "app/services/yuangong.py",
+      "app/services/yuyue.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}
