@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>台账导出 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    let DICTS = { hangYe: [], diFang: [] };
+
+    (async function () {
+      await loadUser();
+      buildLayout('taiZhang.html', '台账导出');
+      const d1 = await api('/ziDian/hangYe/list');
+      const d2 = await api('/ziDian/diFang/list');
+      DICTS.hangYe = d1.list;
+      DICTS.diFang = d2.list;
+
+      const box = document.getElementById('page-content');
+      box.innerHTML =
+        '<div class="card">'
+        + '<div class="card-title"><span>'
+        + '<span class="title-dot"></span>筛选条件'
+        + '<span class="muted-inline">按行业、归属地等条件筛选档案库</span></span>'
+        + '<button class="btn btn-primary" onclick="exportNow()">导出 CSV</button></div>'
+        + '<div class="filter-bar">'
+        + '<div class="field"><label>单位名称</label>'
+        + '<input id="f-mingCheng" placeholder="名称关键字"></div>'
+        + '<div class="field"><label>信用代码</label>'
+        + '<input id="f-daima" placeholder="18 位"></div>'
+        + '<div class="field"><label>主体类型</label><select id="f-leixing">'
+        + '<option value="">全部</option><option value="qiYe">企业</option>'
+        + '<option value="jiGou">机构</option></select></div>'
+        + '<div class="field"><label>行业</label><select id="f-hangYe">'
+        + '<option value="">全部</option>' + DICTS.hangYe.map(h =>
+          '<option value="' + esc(h.hangYeMingCheng) + '">'
+          + esc(h.hangYeMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="field"><label>归属地</label><select id="f-diFang">'
+        + '<option value="">全部</option>' + DICTS.diFang.map(d =>
+          '<option value="' + esc(d.diFangMingCheng) + '">'
+          + esc(d.diFangMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="field"><label>入驻状态</label><select id="f-zt">'
+        + '<option value="">全部</option><option value="yiRuCun">已入驻</option>'
+        + '<option value="yiTingYong">已停用</option></select></div>'
+        + '</div>'
+        + '<p class="muted" style="margin-top:10px">'
+        + '按上面条件筛选档案库，导出完整入驻台账，Excel 双击打开不乱码。</p>'
+        + '</div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot" style="background:#4f8f5d"></span>导出预览'
+        + '<span class="muted-inline" id="preview-tip">先选条件再导出</span></span></div>'
+        + '<div id="preview-box"><div class="empty">' + ICONS.empty
+        + '<div class="empty-title">设置筛选条件后点「导出 CSV」</div>'
+        + '<div class="empty-hint">导出内容含台账明细与按行业小计</div></div></div></div>';
+    })();
+
+    function exportNow() {
+      const p = new URLSearchParams({
+        mingCheng: document.getElementById('f-mingCheng').value.trim(),
+        daima: document.getElementById('f-daima').value.trim(),
+        leixing: document.getElementById('f-leixing').value,
+        hangYe: document.getElementById('f-hangYe').value,
+        diFang: document.getElementById('f-diFang').value,
+        zhuangTai: document.getElementById('f-zt').value,
+      });
+      window.location.href = '/taiZhang/daochu?' + p.toString();
+      document.getElementById('preview-tip').textContent =
+        '正在导出…如浏览器没有自动下载，请查看下载目录';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>多级审核 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    let YONGHU = null;
+
+    (async function () {
+      YONGHU = await loadUser();
+      if (!YONGHU) return;
+      buildLayout('shenHe.html', '多级审核');
+      if (YONGHU.jiaoSe === 'applicant') {
+        document.getElementById('page-content').innerHTML =
+          '<div class="card"><div class="empty">' + ICONS.empty
+          + '<div>审核工作由审核员与管理员处理，申请人请在「入驻申请」页跟踪进度</div></div></div>';
+        return;
+      }
+      await loadDaiBan();
+      if (YONGHU.jiaoSe === 'admin') await loadLiuCheng();
+    })();
+
+    async function loadDaiBan() {
+      const data = await api('/shenHe/daiBan');
+      const box = document.getElementById('page-content');
+      box.innerHTML =
+        '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot"></span>我的审核待办'
+        + '<span class="muted-inline" style="margin-left:8px">共 ' + data.count + ' 条</span></span></div>'
+        + '<div id="daiban-box"></div></div>'
+        + '<div class="modal-mask" id="shen-modal">'
+        + '<div class="modal"><div class="modal-head">审核处理'
+        + '<span class="close" onclick="closeModal(\'shen-modal\')">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item full"><label>申请单号</label>'
+        + '<div class="muted" id="s-danHao"></div></div>'
+        + '<div class="form-item full"><label>单位名称</label>'
+        + '<div id="s-mingCheng"></div></div>'
+        + '<div class="form-item full"><label>审核意见<i>*</i></label>'
+        + '<textarea id="s-yiJian" placeholder="写明核对情况"></textarea></div>'
+        + '<div class="form-item full"><label>审核结果<i>*</i></label>'
+        + '<div class="flex"><label><input type="radio" name="jieGuo"'
+        + ' value="tongguo" checked> 通过</label>'
+        + '<label><input type="radio" name="jieGuo" value="bohui"> 驳回</label></div></div>'
+        + '<div class="form-item full" id="bohui-wrap" style="display:none">'
+        + '<label>驳回原因<i>*</i></label>'
+        + '<textarea id="s-yuanYin" placeholder="驳回必须写原因"></textarea></div>'
+        + '</div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="closeModal(\'shen-modal\')">取消</button>'
+        + '<button class="btn btn-primary" onclick="submitShenHe()">提交审核</button></div>'
+        + '</div></div>';
+
+      if (!data.list.length) {
+        document.getElementById('daiban-box').innerHTML =
+          '<div class="empty">' + ICONS.empty
+          + '<div class="empty-title">当前没有指派给你的待办申请</div>'
+          + '<div class="empty-hint">新申请进入审核流程后会出现在这里</div></div>';
+        return;
+      }
+      document.getElementById('daiban-box').innerHTML =
+        '<div class="flex" style="margin-bottom:10px">'
+        + '<button class="btn btn-primary" onclick="batchSubmit()">批量审核（勾选后）</button>'
+        + '<span class="muted" id="batch-tip">已选 0 条</span></div>'
+        + '<div class="table-wrap"><table><thead><tr>'
+        + '<th style="width:36px"><input type="checkbox" id="check-all" onchange="toggleAll(this)"></th>'
+        + '<th>申请单号</th><th>单位名称</th><th>信用代码</th><th>类型</th>'
+        + '<th>当前环节</th><th>填报</th><th>提交时间</th><th>操作</th>'
+        + '</tr></thead><tbody>'
+        + data.list.map(r => '<tr>'
+        + '<td><input type="checkbox" class="row-check" value="'
+        + r.id + '" onchange="updateBatchTip()"></td>'
+        + '<td class="muted">' + esc(r.danHao) + '</td>'
+        + '<td>' + esc(r.danWeiMingCheng) + '</td>'
+        + '<td>' + esc(r.tongYiSheHuiXinYongDaiMa) + '</td>'
+        + '<td>' + leixingText(r.zhuTiLeiXing) + '</td>'
+        + '<td>' + esc(r.huanJieMingCheng) + '</td>'
+        + '<td>' + (r.tianBaoZhuangTai === 'yiTianBao'
+          ? '<span class="tag tag-green">已填报</span>'
+          : '<span class="tag tag-amber">未填报</span>') + '</td>'
+        + '<td class="muted">' + fmtTime(r.tiJiaoShiJian) + '</td>'
+        + '<td><button class="btn btn-sm btn-primary" onclick="openShenHe('
+        + r.id + ',\'' + esc(r.danHao) + '\',\'' + esc(r.danWeiMingCheng)
+        + '\')">审核</button></td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+
+    function updateBatchTip() {
+      const n = document.querySelectorAll('.row-check:checked').length;
+      const tip = document.getElementById('batch-tip');
+      if (tip) tip.textContent = '已选 ' + n + ' 条';
+    }
+
+    function toggleAll(el) {
+      document.querySelectorAll('.row-check').forEach(c => {
+        c.checked = el.checked;
+      });
+      updateBatchTip();
+    }
+
+    async function batchSubmit() {
+      const ids = [...document.querySelectorAll('.row-check:checked')]
+        .map(c => parseInt(c.value, 10));
+      if (!ids.length) { toast('先勾选要审核的申请', true); return; }
+      const yiJian = prompt('批量审核意见（应用到全部勾选项）：');
+      if (!yiJian) return;
+      const res = await api('/shenHe/batchTiJiao', {
+        method: 'POST',
+        body: { ids, yiJian, jieGuo: 'tongguo' },
+      });
+      if (res) {
+        toast('批量审核完成：成功 ' + res.success
+          + ' 条，失败 ' + res.failed + ' 条');
+        loadDaiBan();
+      }
+    }
+
+    let SHEN_ID = 0;
+
+    function openShenHe(id, danHao, mingCheng) {
+      SHEN_ID = id;
+      document.getElementById('s-danHao').textContent = danHao;
+      document.getElementById('s-mingCheng').textContent = mingCheng;
+      document.getElementById('s-yiJian').value = '';
+      document.getElementById('s-yuanYin').value = '';
+      openModal('shen-modal');
+    }
+
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'jieGuo') {
+        document.getElementById('bohui-wrap').style.display =
+          e.target.value === 'bohui' ? '' : 'none';
+      }
+    });
+
+    async function submitShenHe() {
+      const yiJian = document.getElementById('s-yiJian').value.trim();
+      if (!yiJian) { toast('审核意见必填', true); return; }
+      const jieGuo = document.querySelector('input[name="jieGuo"]:checked').value;
+      const body = { id: SHEN_ID, yiJian, jieGuo,
+        boHuiYuanYin: document.getElementById('s-yuanYin').value.trim() };
+      const res = await api('/shenHe/tiJiao', { method: 'POST', body });
+      if (res) {
+        toast(res.dangAnBianHao
+          ? '终审通过，已归档为档案 ' + res.dangAnBianHao
+          : (res.zhuangTai === 'yiBoHui' ? '已驳回' : '已通过，流转到下一环节'));
+        closeModal('shen-modal');
+        loadDaiBan();
+      }
+    }
+
+    async function loadLiuCheng() {
+      const data = await api('/shenHe/liuCheng');
+      const box = document.getElementById('page-content');
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = '<div class="card-title"><span>'
+        + '<span class="title-dot" style="background:#b45309"></span>审核流程配置'
+        + '<span class="muted-inline">环节顺序与审核员指派</span></span>'
+        + '<button class="btn btn-sm btn-primary" onclick="openPeiZhi()">'
+        + '新增环节</button></div>'
+        + '<div class="table-wrap"><table><thead><tr>'
+        + '<th>环节序号</th><th>环节名称</th><th>指派审核员</th>'
+        + '<th>备注</th><th>操作</th></tr></thead><tbody>'
+        + data.list.map(r => '<tr>'
+        + '<td>' + r.xuHao + '</td><td>' + esc(r.huanJieMingCheng) + '</td>'
+        + '<td>' + esc(r.shenHeRenId || '任意审核员') + '</td>'
+        + '<td class="muted">' + esc(r.beiZhu || '') + '</td>'
+        + '<td><div class="flex">'
+        + '<button class="btn btn-sm" onclick="openPeiZhi(' + r.xuHao
+        + ',\'' + esc(r.huanJieMingCheng) + '\',\'' + esc(r.shenHeRenId)
+        + '\',\'' + esc(r.beiZhu || '') + '\')">编辑</button>'
+        + '<button class="btn btn-sm btn-danger" onclick="delLiuCheng('
+        + r.xuHao + ')">删除</button></div></td></tr>').join('')
+        + '</tbody></table></div>';
+      box.appendChild(div);
+
+      if (!data.list.length) {
+        div.querySelector('.table-wrap').innerHTML =
+          '<div class="empty">' + ICONS.empty
+          + '<div>还没有配置审核环节</div></div>';
+      }
+    }
+
+    function openPeiZhi(xuHao, huanJie, ren, beiZhu) {
+      const box = document.getElementById('page-content');
+      const mask = document.createElement('div');
+      mask.className = 'modal-mask';
+      mask.innerHTML = '<div class="modal"><div class="modal-head">环节配置'
+        + '<span class="close" onclick="this.closest(\'.modal-mask\').remove()">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item"><label>环节序号</label>'
+        + '<input id="p-xuHao" type="number" min="1" max="10"></div>'
+        + '<div class="form-item"><label>环节名称<i>*</i></label>'
+        + '<input id="p-huanJie"></div>'
+        + '<div class="form-item"><label>指派审核员</label>'
+        + '<select id="p-ren"></select></div>'
+        + '<div class="form-item"><label>备注</label>'
+        + '<input id="p-beiZhu"></div></div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="this.closest(\'.modal-mask\').remove()">取消</button>'
+        + '<button class="btn btn-primary" onclick="savePeiZhi(this)">保存</button>'
+        + '</div></div>';
+      box.appendChild(mask);
+      document.getElementById('p-xuHao').value = xuHao || '';
+      document.getElementById('p-huanJie').value = huanJie || '';
+      document.getElementById('p-beiZhu').value = beiZhu || '';
+      api('/yongHu/list?jiaoSe=reviewer&ye=1&daXiao=100').then(d => {
+        document.getElementById('p-ren').innerHTML =
+          '<option value="">任意审核员</option>'
+          + d.list.map(u =>
+            '<option value="' + u.id + '"'
+            + (String(ren) === String(u.id) ? ' selected' : '') + '>'
+            + esc(u.xingMing) + '</option>').join('');
+      });
+      mask.classList.add('show');
+    }
+
+    async function savePeiZhi(btn) {
+      const xuHao = parseInt(document.getElementById('p-xuHao').value, 10);
+      const huanJie = document.getElementById('p-huanJie').value.trim();
+      if (!xuHao || !huanJie) { toast('环节序号和名称都要填', true); return; }
+      const body = {
+        xuHao, huanJie,
+        shenHeRenId: document.getElementById('p-ren').value,
+        beiZhu: document.getElementById('p-beiZhu').value.trim(),
+      };
+      const res = await api('/shenHe/liuCheng', { method: 'POST', body });
+      if (res && res.ok) {
+        toast('流程已保存');
+        btn.closest('.modal-mask').remove();
+        location.reload();
+      }
+    }
+
+    async function delLiuCheng(xuHao) {
+      if (!confirm('删除环节 ' + xuHao + '？在办申请会受影响，谨慎操作')) return;
+      const res = await api('/shenHe/liuCheng/delete',
+        { method: 'POST', body: { xuHao } });
+      if (res && res.ok) {
+        toast('环节已删除');
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>

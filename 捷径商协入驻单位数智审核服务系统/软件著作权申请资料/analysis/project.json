@@ -1,0 +1,132 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.5\\捷径商协入驻单位数智审核服务系统",
+  "project_name": "捷径商协入驻单位数智审核服务系统",
+  "software_name_candidate": "捷径商协入驻单位数智审核服务系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 65,
+    "line_count": 7735,
+    "total_file_count": 65,
+    "total_line_count": 7735,
+    "code_line_count": 6403,
+    "removed_line_count": 1332,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 9,
+      ".js": 1,
+      ".py": 52,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 12,
+      "model": 17,
+      "source": 35,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/auth_service.py",
+        "app/services/bianGeng_service.py",
+        "app/services/dangAn_service.py",
+        "app/services/daoru_daochu_service.py",
+        "app/services/dengji_service.py",
+        "app/services/liShi_service.py",
+        "app/services/shenHe_service.py",
+        "app/services/taiZhang_service.py",
+        "app/services/tongJi_service.py",
+        "app/services/yongHu_service.py",
+        "app/services/ziDian_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/bianGeng_dao.py",
+        "app/dao/caiLiao_qingDan_dao.py",
+        "app/dao/dangAn_dao.py",
+        "app/dao/dengji_bianGeng_dao.py",
+        "app/dao/dengji_dao.py",
+        "app/dao/riZhi_dao.py",
+        "app/dao/session_dao.py",
+        "app/dao/shenHe_dao.py",
+        "app/dao/user_dao.py",
+        "app/dao/ziDian_dao.py",
+        "app/dao/__init__.py",
+        "app/models/bianGeng.py",
+        "app/models/dangAn.py",
+        "app/models/dengji.py",
+        "app/models/user.py",
+        "app/models/ziDian.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/db.py",
+        "app/deps.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/common/bianHao.py",
+        "app/common/export.py",
+        "app/common/format_util.py",
+        "app/common/pagination.py",
+        "app/common/password.py",
+        "app/common/validate.py",
+        "app/common/zhuangTai.py",
+        "app/common/__init__.py",
+        "app/routers/auth.py",
+        "app/routers/bianGeng.py",
+        "app/routers/dangAn.py",
+        "app/routers/dengji.py",
+        "app/routers/liShi.py",
+        "app/routers/shenHe.py",
+        "app/routers/taiZhang.py",
+        "app/routers/tongJi.py",
+        "app/routers/yongHu.py",
+        "app/routers/ziDian.py",
+        "app/routers/__init__.py",
+        "app/static/bianGeng.html",
+        "app/static/dangAn.html",
+        "app/static/dengji.html",
+        "app/static/index.html",
+        "app/static/liShi.html",
+        "app/static/login.html",
+        "app/static/quanXian.html",
+        "app/static/shenHe.html",
+        "app/static/taiZhang.html",
+        "app/static/js/common.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 捷径商协入驻单位数智审核服务系统\n数字商协平台企业、机构单位入驻登记与多级审核业务系统，B/S 架构，本地单机运行。\n## 技术栈\n- 后端：Python 3.10+ / FastAPI，数据库 SQLite（内嵌，数据文件 `data/app.db` 首次启动自动生成）\n- 前端：原生 HTML/CSS/JS，由后端静态目录托管，无构建步骤\n- 打包：PyInstaller 单文件 exe，或用 `start.bat` 直接启动源码\n## 启动\n方式一（源码运行）：\n```\npip install -r requirements.txt\npython -m uvicorn app.main:app --port 8080\n```\n方式二：双击 `start.bat`（自动装依赖、端口被占用自动顺延、打开浏览器）。\n启动后访问 http://localhost:8080 ，演示账号：\n| 账号 | 密码 | 角色 |\n| --- | --- | --- |\n| admin | admin123 | 管理员 |\n| shenhe1 | 123456 | 审核员（初审） |\n| shenhe2 | 123456 | 审核员（复审/终审） |\n| wangqiang | 123456 | 申请人 |\n## 功能与接口\n| 功能 | 接口 |\n| --- | --- |\n| 登录/登出/当前用户/改密码 | /login、/logout、/userinfo、/miMa/update |\n| 入驻申请列表/提交/修改/删除/撤回 | /dengji/list、/dengji/add、/dengji/update、/dengji/delete、/dengji/chehui |\n| 差异化填报（企业/机构字段） | /dengji/ziLiao/get、/dengji/ziLiao/save |\n| 资质材料上传/列表/删除/下载 | /dengji/wenJian/upload、list、delete、download |\n| 审核待办/审核提交/流程配置 | /shenHe/daiBan、/shenHe/tiJiao、/shenHe/liuCheng |\n| 档案列表/详情/代录建档/编辑/停用/启用/删除 | /dangAn/list、xinXi、add、update、tingYong、huifu、delete |\n| 变更发起/列表/审批 | /bianGeng/add、/bianGeng/list、/bianGeng/shenHe |\n| 操作历史（只读） | /liShi/list、/liShi/leiXing |\n| 统计看板 | /tongJi/kanBan |\n| 台账导出 CSV | /taiZhang/daochu |\n| 账号管理/角色清单 | /yongHu/list、add、update、delete、/jiaoSe/list |\n| 行业/地区字典 | /ziDian/hangYe/*、/ziDian/diFang/* |\n## 说明\n- 建表脚本 `schema.sql`、初始数据 `data.sql` 在应用启动时自动执行，重启不重复插入。\n- 上传材料保存在 `data/uploads/`，属运行时数据，不进源码包。\n- 审核流程默认三级：初审 → 复审 → 终审，终审通过自动建档归档。",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "auth service",
+    "bianGeng service",
+    "dangAn service",
+    "daoru daochu service",
+    "dengji service",
+    "liShi service",
+    "shenHe service",
+    "taiZhang service",
+    "tongJi service",
+    "yongHu service",
+    "ziDian service",
+    "init"
+  ]
+}

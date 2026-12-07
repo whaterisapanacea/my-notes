@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>变更审批 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    let YONGHU = null;
+    let FILTERS = { mingCheng: '', zhuangTai: '', ye: 1, daXiao: 10 };
+    let DANGAN_LIST = [];
+    let ZI_DUAN_LIST = [];
+    let QI_ID = 0;
+
+    (async function () {
+      YONGHU = await loadUser();
+      if (!YONGHU) return;
+      buildLayout('bianGeng.html', '信息变更审批');
+      const zd = await api('/bianGeng/ziDuan');
+      ZI_DUAN_LIST = zd.list;
+      await loadList();
+    })();
+
+    async function loadList() {
+      const data = await api('/bianGeng/list?'
+        + new URLSearchParams(FILTERS));
+      const box = document.getElementById('page-content');
+      box.innerHTML =
+        '<div class="filter-bar">'
+        + '<div class="field"><label>单位名称</label>'
+        + '<input id="f-mingCheng" placeholder="名称关键字"></div>'
+        + '<div class="field"><label>变更状态</label><select id="f-zhuangTai">'
+        + '<option value="">全部</option><option value="daiShenHe">待审批</option>'
+        + '<option value="yiTongGuo">已通过</option>'
+        + '<option value="yiBoHui">已驳回</option></select></div>'
+        + '<div class="flex"><button class="btn btn-primary" onclick="doQuery()">查询</button>'
+        + '<button class="btn" onclick="resetQuery()">重置</button>'
+        + '<button class="btn btn-primary" onclick="openQi()">发起变更</button></div>'
+        + '</div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot"></span>变更单列表'
+        + '<span class="muted-inline">旧值 → 新值，审批通过后写回档案</span></span></div>'
+        + '<div id="list-box"></div></div>'
+        + '<div id="pager"></div>'
+        + '<div class="modal-mask" id="qi-modal">'
+        + '<div class="modal wide"><div class="modal-head">发起信息变更'
+        + '<span class="close" onclick="closeModal(\'qi-modal\')">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item full"><label>选择档案<i>*</i></label>'
+        + '<select id="q-dangAnId" onchange="loadJiuZhi()"><option value="">请选择</option>'
+        + '</select></div>'
+        + '<div class="form-item"><label>变更字段<i>*</i></label>'
+        + '<select id="q-ziDuan" onchange="loadJiuZhi()">'
+        + ZI_DUAN_LIST.map(z => '<option value="' + z.value + '">'
+        + z.label + '</option>').join('') + '</select></div>'
+        + '<div class="form-item"><label>旧值（由系统带出）</label>'
+        + '<input id="q-jiuZhi" readonly></div>'
+        + '<div class="form-item"><label>新值<i>*</i></label>'
+        + '<input id="q-xinZhi"></div>'
+        + '<div class="form-item full"><label>变更原因<i>*</i></label>'
+        + '<textarea id="q-yuanYin" maxlength="200"></textarea></div>'
+        + '</div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="closeModal(\'qi-modal\')">取消</button>'
+        + '<button class="btn btn-primary" onclick="submitQi()">提交变更</button></div>'
+        + '</div></div>'
+        + '<div class="modal-mask" id="shen-modal">'
+        + '<div class="modal"><div class="modal-head">变更审批'
+        + '<span class="close" onclick="closeModal(\'shen-modal\')">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item full"><label>变更单</label>'
+        + '<div class="muted" id="s-head"></div></div>'
+        + '<div class="form-item full"><label>审批意见<i>*</i></label>'
+        + '<textarea id="s-yiJian"></textarea></div>'
+        + '<div class="form-item full"><label>审批结果<i>*</i></label>'
+        + '<div class="flex"><label><input type="radio" name="jg"'
+        + ' value="tongguo" checked> 通过</label>'
+        + '<label><input type="radio" name="jg" value="bohui"> 驳回</label></div></div>'
+        + '</div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="closeModal(\'shen-modal\')">取消</button>'
+        + '<button class="btn btn-primary" onclick="submitShen()">提交审批</button></div>'
+        + '</div></div>';
+
+      renderTable(data);
+    }
+
+    function renderTable(data) {
+      const box = document.getElementById('list-box');
+      if (!data.list.length) {
+        box.innerHTML = '<div class="empty">' + ICONS.empty
+          + '<div class="empty-title">没有符合条件的变更单</div>'
+          + '<div class="empty-hint">换个查询条件试试，或点「发起变更」新建一条</div></div>';
+        document.getElementById('pager').innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr>'
+        + '<th>变更单号</th><th>单位名称</th><th>变更字段</th>'
+        + '<th>旧值</th><th>新值</th><th>变更原因</th><th>状态</th>'
+        + '<th>提交人</th><th>提交时间</th><th>操作</th></tr></thead><tbody>'
+        + data.list.map(r => '<tr>'
+        + '<td class="muted">' + esc(r.bianGengBianHao) + '</td>'
+        + '<td>' + esc(r.danWeiMingCheng) + '</td>'
+        + '<td>' + esc(r.bianGengZiDuan) + '</td>'
+        + '<td class="muted">' + esc(r.jiuZhi) + '</td>'
+        + '<td>' + esc(r.xinZhi) + '</td>'
+        + '<td class="muted">' + esc(r.bianGengYuanYin) + '</td>'
+        + '<td>' + (r.zhuangTai === 'daiShenHe'
+          ? '<span class="tag tag-amber">待审批</span>'
+          : r.zhuangTai === 'yiTongGuo'
+            ? '<span class="tag tag-green">已通过</span>'
+            : '<span class="tag tag-red">已驳回</span>') + '</td>'
+        + '<td>' + esc(r.tiJiaoRen) + '</td>'
+        + '<td class="muted">' + fmtTime(r.tiJiaoShiJian) + '</td>'
+        + '<td><div class="flex">'
+        + (r.zhuangTai === 'daiShenHe'
+          ? '<button class="btn btn-sm btn-primary" onclick="openShen('
+            + r.id + ')">审批</button>' : '')
+        + '</div></td></tr>').join('')
+        + '</tbody></table></div>';
+      const totalPage = Math.max(1, Math.ceil(data.total / data.daXiao));
+      document.getElementById('pager').innerHTML =
+        '<span>共 ' + data.total + ' 条，第 ' + data.ye + '/' + totalPage
+        + ' 页</span>'
+        + '<button ' + (data.ye <= 1 ? 'disabled' : '')
+        + ' onclick="FILTERS.ye=' + (data.ye - 1) + ';loadList()">上一页</button>'
+        + '<button ' + (data.ye >= totalPage ? 'disabled' : '')
+        + ' onclick="FILTERS.ye=' + (data.ye + 1) + ';loadList()">下一页</button>';
+    }
+
+    function doQuery() {
+      FILTERS.mingCheng = document.getElementById('f-mingCheng').value.trim();
+      FILTERS.zhuangTai = document.getElementById('f-zhuangTai').value;
+      loadList();
+    }
+
+    function resetQuery() {
+      FILTERS.mingCheng = '';
+      FILTERS.zhuangTai = '';
+      FILTERS.ye = 1;
+      loadList();
+    }
+
+    async function openQi() {
+      const data = await api('/dangAn/list?zhuangTai=yiRuCun&ye=1&daXiao=200');
+      DANGAN_LIST = data.list;
+      const sel = document.getElementById('q-dangAnId');
+      sel.innerHTML = '<option value="">请选择</option>'
+        + data.list.map(d =>
+          '<option value="' + d.id + '">' + esc(d.danWeiMingCheng)
+          + '（' + esc(d.dangAnBianHao) + '）</option>').join('');
+      document.getElementById('q-jiuZhi').value = '';
+      document.getElementById('q-xinZhi').value = '';
+      document.getElementById('q-yuanYin').value = '';
+      openModal('qi-modal');
+    }
+
+    async function loadJiuZhi() {
+      const dangAnId = document.getElementById('q-dangAnId').value;
+      const ziDuan = document.getElementById('q-ziDuan').value;
+      if (!dangAnId || !ziDuan) {
+        document.getElementById('q-jiuZhi').value = '';
+        return;
+      }
+      const dan = await api('/dangAn/xinXi?id=' + dangAnId);
+      const fieldMap = {};
+      ZI_DUAN_LIST.forEach(z => { fieldMap[z.label] = z.value; });
+      const label = ZI_DUAN_LIST.find(z => z.value === ziDuan).label;
+      document.getElementById('q-jiuZhi').value = dan[fieldMap[label]] || '';
+    }
+
+    async function submitQi() {
+      const body = {
+        dangAnId: parseInt(document.getElementById('q-dangAnId').value, 10),
+        ziDuan: document.getElementById('q-ziDuan').value,
+        xinZhi: document.getElementById('q-xinZhi').value.trim(),
+        bianGengYuanYin: document.getElementById('q-yuanYin').value.trim(),
+      };
+      if (!body.dangAnId) { toast('请选择档案', true); return; }
+      if (!body.xinZhi) { toast('新值不能为空', true); return; }
+      const res = await api('/bianGeng/add', { method: 'POST', body });
+      if (res) {
+        toast('变更单已提交，单号 ' + res.bianGengBianHao);
+        closeModal('qi-modal');
+        loadList();
+      }
+    }
+
+    let SHEN_ID = 0;
+
+    async function openShen(id) {
+      const data = await api('/bianGeng/list?ye=1&daXiao=200');
+      const row = data.list.find(r => r.id === id);
+      SHEN_ID = id;
+      document.getElementById('s-head').textContent =
+        row.bianGengBianHao + ' · ' + row.danWeiMingCheng + ' · '
+        + row.bianGengZiDuan + '：' + row.jiuZhi + ' → ' + row.xinZhi;
+      document.getElementById('s-yiJian').value = '';
+      openModal('shen-modal');
+    }
+
+    async function submitShen() {
+      const yiJian = document.getElementById('s-yiJian').value.trim();
+      if (!yiJian) { toast('审批意见必填', true); return; }
+      const jieGuo = document.querySelector('input[name="jg"]:checked').value;
+      const res = await api('/bianGeng/shenHe',
+        { method: 'POST', body: { id: SHEN_ID, jieGuo, yiJian } });
+      if (res) {
+        toast(jieGuo === 'tongguo' ? '变更已通过并写回档案'
+          : '变更已驳回');
+        closeModal('shen-modal');
+        loadList();
+      }
+    }
+  </script>
+</body>
+</html>

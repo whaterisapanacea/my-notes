@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>登录 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h1>捷径商协入驻单位数智审核服务系统</h1>
+    </div>
+    <p class="sub">企业、机构单位入驻登记与多级审核</p>
+      <form id="login-form">
+        <div class="form-item">
+          <label>账号</label>
+          <input type="text" id="account" placeholder="请输入账号" autocomplete="username">
+        </div>
+        <div class="form-item">
+          <label>密码</label>
+          <input type="password" id="miMa" placeholder="请输入密码" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">登 录</button>
+      </form>
+      <p class="login-tip">
+        演示账号：admin / admin123（管理员）<br>
+        shenhe1 / 123456（审核员）　wangqiang / 123456（申请人）
+      </p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const account = document.getElementById('account').value.trim();
+      const miMa = document.getElementById('miMa').value;
+      if (!account || !miMa) { toast('账号和密码都要填', true); return; }
+      try {
+        const data = await api('/login', {
+          method: 'POST',
+          body: { account, miMa },
+        });
+        location.href = '/static/index.html';
+      } catch (err) {
+        // 错误提示已由 api() 弹出，这里只清空密码方便重试
+        document.getElementById('miMa').value = '';
+      }
+    });
+  </script>
+  <script src="/static/js/common.js"></script>
+</body>
+</html>

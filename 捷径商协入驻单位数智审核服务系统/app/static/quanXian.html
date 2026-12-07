@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>权限管控 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    let YONGHU = null;
+    let FILTERS = { account: '', xingMing: '', jiaoSe: '',
+      zhuangTai: '', ye: 1, daXiao: 10 };
+    let USERS_DATA = [];
+
+    (async function () {
+      YONGHU = await loadUser();
+      if (!YONGHU) return;
+      if (YONGHU.jiaoSe !== 'admin') {
+        buildLayout('quanXian.html', '权限管控',
+          '账号管理仅管理员可操作');
+        document.getElementById('page-content').innerHTML =
+          '<div class="card"><div class="empty">' + ICONS.empty
+          + '<div>账号管理仅管理员可操作</div></div></div>';
+        return;
+      }
+      buildLayout('quanXian.html', '权限管控',
+        '管理员账号与审核员、申请人角色的分配管理');
+      loadList();
+    })();
+
+    async function loadList() {
+      const data = await api('/yongHu/list?'
+        + new URLSearchParams(FILTERS));
+      const box = document.getElementById('page-content');
+      box.innerHTML =
+        '<div class="filter-bar">'
+        + '<div class="field"><label>账号</label>'
+        + '<input id="f-account" placeholder="账号关键字"></div>'
+        + '<div class="field"><label>姓名</label>'
+        + '<input id="f-xingMing" placeholder="姓名关键字"></div>'
+        + '<div class="field"><label>角色</label><select id="f-jiaoSe">'
+        + '<option value="">全部</option><option value="admin">管理员</option>'
+        + '<option value="reviewer">审核员</option>'
+        + '<option value="applicant">申请人</option></select></div>'
+        + '<div class="field"><label>状态</label><select id="f-zt">'
+        + '<option value="">全部</option><option value="1">启用</option>'
+        + '<option value="0">停用</option></select></div>'
+        + '<div class="flex"><button class="btn btn-primary" onclick="doQuery()">查询</button>'
+        + '<button class="btn" onclick="resetQuery()">重置</button>'
+        + '<button class="btn btn-primary" onclick="openAdd()">新增账号</button></div>'
+        + '</div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot"></span>系统账号'
+        + '<span class="muted-inline">管理员 / 审核员 / 申请人三种角色</span></span></div>'
+        + '<div id="list-box"></div></div>'
+        + '<div id="pager"></div>'
+        + '<div class="modal-mask" id="edit-modal">'
+        + '<div class="modal"><div class="modal-head" id="edit-title">'
+        + '新增账号<span class="close" onclick="closeModal(\'edit-modal\')">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item"><label>账号<i>*</i></label>'
+        + '<input id="e-account"></div>'
+        + '<div class="form-item"><label>姓名<i>*</i></label>'
+        + '<input id="e-xingMing"></div>'
+        + '<div class="form-item"><label>角色<i>*</i></label>'
+        + '<select id="e-jiaoSe"><option value="admin">管理员</option>'
+        + '<option value="reviewer">审核员</option>'
+        + '<option value="applicant">申请人</option></select></div>'
+        + '<div class="form-item"><label>密码（至少 6 位）</label>'
+        + '<input id="e-miMa" type="password"></div>'
+        + '<div class="form-item full"><label>状态</label>'
+        + '<div class="flex"><label><input type="radio" name="zt" value="1"'
+        + ' checked> 启用</label>'
+        + '<label><input type="radio" name="zt" value="0"> 停用</label></div></div>'
+        + '</div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="closeModal(\'edit-modal\')">取消</button>'
+        + '<button class="btn btn-primary" onclick="saveEdit()">保存</button></div>'
+        + '</div></div>';
+
+      renderTable(data);
+    }
+
+    function renderTable(data) {
+      USERS_DATA = data.list;
+      const box = document.getElementById('list-box');
+      if (!data.list.length) {
+        box.innerHTML = '<div class="empty">' + ICONS.empty
+          + '<div class="empty-title">没有符合条件的账号</div>'
+          + '<div class="empty-hint">换个查询条件试试</div></div>';
+        document.getElementById('pager').innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr>'
+        + '<th>账号</th><th>姓名</th><th>角色</th><th>状态</th>'
+        + '<th>创建时间</th><th>操作</th></tr></thead><tbody>'
+        + data.list.map(r => '<tr>'
+        + '<td>' + esc(r.account) + '</td>'
+        + '<td>' + esc(r.xingMing) + '</td>'
+        + '<td>' + ({ admin: '管理员', reviewer: '审核员',
+            applicant: '申请人' }[r.jiaoSe] || r.jiaoSe) + '</td>'
+        + '<td>' + (r.zhuangTai === 1
+          ? '<span class="tag tag-green">启用</span>'
+          : '<span class="tag tag-gray">停用</span>') + '</td>'
+        + '<td class="muted">' + fmtTime(r.chuangJianShiJian) + '</td>'
+        + '<td><div class="flex">'
+        + '<button class="btn btn-sm" onclick="openEdit(' + r.id + ')">编辑</button>'
+        + (r.id === YONGHU.id ? '' :
+          '<button class="btn btn-sm btn-danger" onclick="delUser(' + r.id + ')">删除</button>')
+        + '</div></td></tr>').join('')
+        + '</tbody></table></div>';
+      const totalPage = Math.max(1, Math.ceil(data.total / data.daXiao));
+      document.getElementById('pager').innerHTML =
+        '<span>共 ' + data.total + ' 条，第 ' + data.ye + '/' + totalPage
+        + ' 页</span>'
+        + '<button ' + (data.ye <= 1 ? 'disabled' : '')
+        + ' onclick="FILTERS.ye=' + (data.ye - 1) + ';loadList()">上一页</button>'
+        + '<button ' + (data.ye >= totalPage ? 'disabled' : '')
+        + ' onclick="FILTERS.ye=' + (data.ye + 1) + ';loadList()">下一页</button>';
+    }
+
+    function doQuery() {
+      FILTERS.account = document.getElementById('f-account').value.trim();
+      FILTERS.xingMing = document.getElementById('f-xingMing').value.trim();
+      FILTERS.jiaoSe = document.getElementById('f-jiaoSe').value;
+      FILTERS.zhuangTai = document.getElementById('f-zt').value;
+      loadList();
+    }
+
+    function resetQuery() {
+      FILTERS.account = '';
+      FILTERS.xingMing = '';
+      FILTERS.jiaoSe = '';
+      FILTERS.zhuangTai = '';
+      FILTERS.ye = 1;
+      loadList();
+    }
+
+    function openAdd() {
+      ['e-account', 'e-xingMing', 'e-miMa'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('e-account').readOnly = false;
+      document.getElementById('edit-title').innerHTML =
+        '新增账号<span class="close" onclick="closeModal(\'edit-modal\')">×</span>';
+      window.__editId = 0;
+      openModal('edit-modal');
+    }
+
+    function openEdit(id) {
+      const row = USERS_DATA.find(r => r.id === id);
+      if (!row) return;
+      document.getElementById('e-account').value = row.account;
+      document.getElementById('e-account').readOnly = !!id;
+      document.getElementById('e-xingMing').value = row.xingMing;
+      document.getElementById('e-jiaoSe').value = row.jiaoSe;
+      document.getElementById('e-miMa').value = '';
+      document.querySelector(
+        'input[name="zt"][value="' + row.zhuangTai + '"]').checked = true;
+      document.getElementById('edit-title').innerHTML =
+        '编辑账号<span class="close" onclick="closeModal(\'edit-modal\')">×</span>';
+      window.__editId = id;
+      openModal('edit-modal');
+    }
+
+    async function saveEdit() {
+      const id = window.__editId || 0;
+      const body = {
+        id: id || 0,
+        account: document.getElementById('e-account').value.trim(),
+        xingMing: document.getElementById('e-xingMing').value.trim(),
+        jiaoSe: document.getElementById('e-jiaoSe').value,
+        miMa: document.getElementById('e-miMa').value,
+        zhuangTai: parseInt(
+          document.querySelector('input[name="zt"]:checked').value, 10),
+      };
+      if (!body.account || !body.xingMing) {
+        toast('账号和姓名必填', true);
+        return;
+      }
+      if (!id && !body.miMa) { toast('新账号要设密码', true); return; }
+      const res = await api(id ? '/yongHu/update' : '/yongHu/add',
+        { method: 'POST', body });
+      if (res) {
+        toast(id ? '账号已更新' : '账号创建成功');
+        closeModal('edit-modal');
+        loadList();
+      }
+    }
+
+    async function delUser(id) {
+      if (!confirm('删除后该账号立即无法登录，确定？')) return;
+      const res = await api('/yongHu/delete',
+        { method: 'POST', body: { id } });
+      if (res && res.ok) { toast('账号已删除'); loadList(); }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>入驻申请 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    let YONGHU = null;
+    let FILTERS = { mingCheng: '', daima: '', leixing: '', hangYe: '',
+      diFang: '', zhuangTai: '', kaishi: '', jieshu: '', ye: 1, daXiao: 10 };
+    let DICTS = { hangYe: [], diFang: [] };
+    let DETAIL_ID = 0;
+
+    (async function () {
+      YONGHU = await loadUser();
+      if (!YONGHU) return;
+      buildLayout('dengji.html', '入驻申请');
+      const d1 = await api('/ziDian/hangYe/list');
+      const d2 = await api('/ziDian/diFang/list');
+      DICTS.hangYe = d1.list;
+      DICTS.diFang = d2.list;
+      renderFilterBar();
+      await loadList();
+    })();
+
+    function renderFilterBar() {
+      const box = document.getElementById('page-content');
+      box.innerHTML =
+        '<div class="filter-bar">'
+        + '<div class="field"><label>单位名称</label>'
+        + '<input id="f-mingCheng" placeholder="名称关键字"></div>'
+        + '<div class="field"><label>信用代码</label>'
+        + '<input id="f-daima" placeholder="18 位"></div>'
+        + '<div class="field"><label>主体类型</label><select id="f-leixing">'
+        + '<option value="">全部</option><option value="qiYe">企业</option>'
+        + '<option value="jiGou">机构</option></select></div>'
+        + '<div class="field"><label>行业</label><select id="f-hangYe">'
+        + '<option value="">全部</option>' + DICTS.hangYe.map(h =>
+          '<option value="' + esc(h.hangYeMingCheng) + '">'
+          + esc(h.hangYeMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="field"><label>归属地</label><select id="f-diFang">'
+        + '<option value="">全部</option>' + DICTS.diFang.map(d =>
+          '<option value="' + esc(d.diFangMingCheng) + '">'
+          + esc(d.diFangMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="field"><label>申请状态</label><select id="f-zhuangTai">'
+        + '<option value="">全部</option><option value="daiShenHe">待审核</option>'
+        + '<option value="shenHeZhong">审核中</option>'
+        + '<option value="yiTongGuo">已通过</option>'
+        + '<option value="yiBoHui">已驳回</option>'
+        + '<option value="yiCheHui">已撤回</option></select></div>'
+        + datePickHTML('ks', '提交起')
+        + datePickHTML('js', '提交止')
+        + '<div class="flex"><button class="btn btn-primary" onclick="doQuery()">查询</button>'
+        + '<button class="btn" onclick="resetQuery()">重置</button></div>'
+        + '</div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot"></span>申请列表'
+        + '<span class="muted-inline">提交后按流程流转审核，全程留痕</span></span>'
+        + (YONGHU.jiaoSe === 'admin' || YONGHU.jiaoSe === 'reviewer'
+          ? '<button class="btn btn-sm" onclick="downloadMoban()">下载导入模板</button>'
+            + '<button class="btn btn-sm" onclick="document.getElementById(\'daoru-input\').click()">批量导入</button>'
+            + '<button class="btn btn-sm" onclick="exportList()">导出列表</button>'
+            + '<button class="btn btn-sm btn-primary" onclick="openAdd()">提交申请</button>'
+          : '<button class="btn btn-sm btn-primary" onclick="openAdd()">提交申请</button>')
+        + '</div><div id="list-box"><div class="loading">加载中…</div></div></div>'
+        + '<div id="pager"></div>'
+        + '<input type="file" id="daoru-input" style="display:none" accept=".csv" onchange="importList(this)">'
+        + '<div class="modal-mask" id="add-modal">'
+        + '<div class="modal wide"><div class="modal-head">提交入驻申请'
+        + '<span class="close" onclick="closeModal(\'add-modal\')">×</span></div>'
+        + '<div class="modal-body"><div class="form-grid">'
+        + '<div class="form-item"><label>单位名称<i>*</i></label>'
+        + '<input id="a-mingCheng"></div>'
+        + '<div class="form-item"><label>统一社会信用代码<i>*</i></label>'
+        + '<input id="a-daima" maxlength="18"></div>'
+        + '<div class="form-item"><label>主体类型<i>*</i></label>'
+        + '<select id="a-leixing"><option value="qiYe">企业</option>'
+        + '<option value="jiGou">机构</option></select></div>'
+        + '<div class="form-item"><label>行业<i>*</i></label>'
+        + '<select id="a-hangYe">' + DICTS.hangYe.map(h =>
+          '<option value="' + esc(h.hangYeMingCheng) + '">'
+          + esc(h.hangYeMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="form-item"><label>归属地<i>*</i></label>'
+        + '<select id="a-diFang">' + DICTS.diFang.map(d =>
+          '<option value="' + esc(d.diFangMingCheng) + '">'
+          + esc(d.diFangMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="form-item"><label>联系人<i>*</i></label>'
+        + '<input id="a-lianXiRen"></div>'
+        + '<div class="form-item"><label>联系电话<i>*</i></label>'
+        + '<input id="a-dianHua"></div>'
+        + '<div class="form-item"><label>邮箱</label>'
+        + '<input id="a-youXiang"></div>'
+        + '<div class="form-item full"><label>单位简介</label>'
+        + '<textarea id="a-jieShao" maxlength="500"></textarea></div>'
+        + '</div></div>'
+        + '<div class="modal-foot"><button class="btn" onclick="closeModal(\'add-modal\')">取消</button>'
+        + '<button class="btn btn-primary" onclick="submitAdd()">提交申请</button></div>'
+        + '</div></div>'
+        + '<div class="modal-mask" id="detail-modal">'
+        + '<div class="modal wide"><div class="modal-head">申请详情'
+        + '<span class="close" onclick="closeModal(\'detail-modal\')">×</span></div>'
+        + '<div class="modal-body" id="detail-body"></div></div></div>';
+    }
+
+    function doQuery() {
+      FILTERS.mingCheng = document.getElementById('f-mingCheng').value.trim();
+      FILTERS.daima = document.getElementById('f-daima').value.trim();
+      FILTERS.leixing = document.getElementById('f-leixing').value;
+      FILTERS.hangYe = document.getElementById('f-hangYe').value;
+      FILTERS.diFang = document.getElementById('f-diFang').value;
+      FILTERS.zhuangTai = document.getElementById('f-zhuangTai').value;
+      // 日期框里是 年/月/日，取出来后统一成 年-月-日 交给后端
+      FILTERS.kaishi = dateVal('ks');
+      FILTERS.jieshu = dateVal('js');
+      loadList();
+    }
+
+    function resetQuery() {
+      ['mingCheng', 'daima', 'leixing', 'hangYe', 'diFang',
+        'zhuangTai', 'kaishi', 'jieshu'].forEach(k => FILTERS[k] = '');
+      FILTERS.ye = 1;
+      renderFilterBar();
+      loadList();
+    }
+
+    async function loadList() {
+      const data = await api('/dengji/list?' + new URLSearchParams(FILTERS));
+      const box = document.getElementById('list-box');
+      if (!data.list.length) {
+        box.innerHTML = '<div class="empty">' + ICONS.empty
+          + '<div class="empty-title">没有符合条件的申请</div>'
+          + '<div class="empty-hint">换个查询条件试试，或点「提交申请」新建一条</div></div>';
+        document.getElementById('pager').innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr>'
+        + '<th>申请单号</th><th>单位名称</th><th>信用代码</th><th>类型</th>'
+        + '<th>行业</th><th>归属地</th><th>联系人</th><th>材料</th><th>填报</th><th>状态</th>'
+        + '<th>提交时间</th><th>操作</th></tr></thead><tbody>'
+        + data.list.map(r => '<tr>'
+        + '<td class="mono">' + esc(r.danHao) + '</td>'
+        + '<td><a onclick="openDetail(' + r.id + ')">' + esc(r.danWeiMingCheng)
+        + '</a></td>'
+        + '<td>' + esc(r.tongYiSheHuiXinYongDaiMa) + '</td>'
+        + '<td>' + leixingText(r.zhuTiLeiXing) + '</td>'
+        + '<td>' + esc(r.hangYe) + '</td>'
+        + '<td class="muted">' + esc(r.guiShuDi) + '</td>'
+        + '<td>' + esc(r.lianXiRen) + '</td>'
+        + '<td>' + (r.queShaoCaiLiao
+          ? '<span class="tag tag-red">缺：' + esc(r.queShaoCaiLiao) + '</span>'
+          : '<span class="tag tag-green">材料齐</span>') + '</td>'
+        + '<td>' + (r.tianBaoZhuangTai === 'yiTianBao'
+          ? '<span class="tag tag-green">已填报</span>'
+          : '<span class="tag tag-gray">未填报</span>') + '</td>'
+        + '<td>' + statusTag(r.zhuangTai) + '</td>'
+        + '<td class="muted">' + fmtTime(r.tiJiaoShiJian) + '</td>'
+        + '<td><div class="flex">'
+        + '<button class="btn btn-sm" onclick="openDetail(' + r.id + ')">详情</button>'
+        + (r.zhuangTai === 'daiShenHe' && r.tiJiaoRen === YONGHU.xingMing
+          ? '<button class="btn btn-sm" onclick="cheHui(' + r.id + ')">撤回</button>'
+          : '')
+        + '</div></td></tr>').join('')
+        + '</tbody></table></div>';
+      renderPager(data);
+    }
+
+    function renderPager(data) {
+      const totalPage = Math.max(1, Math.ceil(data.total / data.daXiao));
+      document.getElementById('pager').innerHTML =
+        '<span>共 ' + data.total + ' 条，第 ' + data.ye + '/' + totalPage
+        + ' 页</span>'
+        + '<button ' + (data.ye <= 1 ? 'disabled' : '')
+        + ' onclick="goPage(' + (data.ye - 1) + ')">上一页</button>'
+        + '<button ' + (data.ye >= totalPage ? 'disabled' : '')
+        + ' onclick="goPage(' + (data.ye + 1) + ')">下一页</button>';
+    }
+
+    function goPage(ye) {
+      FILTERS.ye = ye;
+      loadList();
+    }
+
+    function openAdd() {
+      ['a-mingCheng', 'a-daima', 'a-lianXiRen', 'a-dianHua',
+        'a-youXiang', 'a-jieShao'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      openModal('add-modal');
+    }
+
+    async function submitAdd() {
+      const body = {
+        danWeiMingCheng: document.getElementById('a-mingCheng').value.trim(),
+        tongYiSheHuiXinYongDaiMa: document.getElementById('a-daima').value.trim(),
+        zhuTiLeiXing: document.getElementById('a-leixing').value,
+        hangYe: document.getElementById('a-hangYe').value,
+        guiShuDi: document.getElementById('a-diFang').value,
+        lianXiRen: document.getElementById('a-lianXiRen').value.trim(),
+        lianXiDianHua: document.getElementById('a-dianHua').value.trim(),
+        youXiang: document.getElementById('a-youXiang').value.trim(),
+        danWeiJieShao: document.getElementById('a-jieShao').value.trim(),
+      };
+      const res = await api('/dengji/add', { method: 'POST', body });
+      if (res) {
+        toast('申请提交成功，单号 ' + res.danHao);
+        closeModal('add-modal');
+        loadList();
+      }
+    }
+
+    async function openDetail(id) {
+      DETAIL_ID = id;
+      const dan = await api('/dengji/xinXi?id=' + id);
+      const body = document.getElementById('detail-body');
+      const isOwner = dan.dan.tiJiaoRen === YONGHU.xingMing;
+      const editable = dan.dan.zhuangTai === 'daiShenHe'
+        && (YONGHU.jiaoSe === 'admin' || isOwner);
+
+      body.innerHTML =
+        '<div class="form-grid">'
+        + '<div class="form-item"><label>申请单号</label>'
+        + '<div class="muted">' + esc(dan.dan.danHao) + '</div></div>'
+        + '<div class="form-item"><label>申请状态</label>'
+        + '<div>' + statusTag(dan.dan.zhuangTai) + '</div></div>'
+        + '<div class="form-item"><label>单位名称</label>'
+        + '<input id="d-mingCheng" value="' + esc(dan.dan.danWeiMingCheng) + '"></div>'
+        + '<div class="form-item"><label>统一社会信用代码</label>'
+        + '<input id="d-daima" value="' + esc(dan.dan.tongYiSheHuiXinYongDaiMa) + '"></div>'
+        + '<div class="form-item"><label>主体类型</label>'
+        + '<select id="d-leixing"><option value="qiYe"'
+        + (dan.dan.zhuTiLeiXing === 'qiYe' ? ' selected' : '') + '>企业</option>'
+        + '<option value="jiGou"' + (dan.dan.zhuTiLeiXing === 'jiGou'
+          ? ' selected' : '') + '>机构</option></select></div>'
+        + '<div class="form-item"><label>行业</label>'
+        + '<select id="d-hangYe">' + DICTS.hangYe.map(h =>
+          '<option value="' + esc(h.hangYeMingCheng) + '"'
+          + (dan.dan.hangYe === h.hangYeMingCheng ? ' selected' : '') + '>'
+          + esc(h.hangYeMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="form-item"><label>归属地</label>'
+        + '<select id="d-diFang">' + DICTS.diFang.map(d =>
+          '<option value="' + esc(d.diFangMingCheng) + '"'
+          + (dan.dan.guiShuDi === d.diFangMingCheng ? ' selected' : '') + '>'
+          + esc(d.diFangMingCheng) + '</option>').join('') + '</select></div>'
+        + '<div class="form-item"><label>联系人</label>'
+        + '<input id="d-lianXiRen" value="' + esc(dan.dan.lianXiRen) + '"></div>'
+        + '<div class="form-item"><label>联系电话</label>'
+        + '<input id="d-dianHua" value="' + esc(dan.dan.lianXiDianHua) + '"></div>'
+        + '<div class="form-item"><label>邮箱</label>'
+        + '<input id="d-youXiang" value="' + esc(dan.dan.youXiang || '') + '"></div>'
+        + '<div class="form-item full"><label>单位简介</label>'
+        + '<textarea id="d-jieShao">' + esc(dan.dan.danWeiJieShao || '') + '</textarea></div>'
+        + '</div>'
+        + '<div style="margin:14px 0 6px;font-weight:600">填报资料（'
+        + (dan.dan.zhuTiLeiXing === 'qiYe' ? '企业' : '机构') + '）'
+        + (editable ? '<button class="btn btn-sm" onclick="saveZiLiao()">'
+          + '保存填报</button>' : '') + '</div>'
+        + '<div id="ziliao-box">' + renderZiLiao(dan.ziLiao, dan.dan.zhuTiLeiXing)
+        + '</div>'
+        + '<div style="margin:14px 0 6px;font-weight:600">资质材料'
+        + (editable ? '<button class="btn btn-sm btn-primary" onclick="document.getElementById(\'up-input\').click()">'
+          + '上传材料</button><input type="file" id="up-input" style="display:none"'
+          + ' onchange="uploadWenJian(this)">' : '') + '</div>'
+        + '<div id="wenjian-box">' + renderWenJian(dan.wenJian) + '</div>'
+        + '<div style="margin:14px 0 6px;font-weight:600">材料清单'
+        + '<span class="muted" id="qsd-tip"></span></div>'
+        + '<div id="qsd-box">' + renderQingDan(dan.queShaoCaiLiao, dan.wenJian) + '</div>'
+        + (dan.jieDuan && dan.jieDuan.length
+          ? '<div style="margin:16px 0 6px;font-weight:600">审核进度</div>'
+          + '<div id="timeline-box">' + renderTimeline(dan.jieDuan) + '</div>'
+          : '');
+      openModal('detail-modal');
+    }
+
+    function renderTimeline(jieDuan) {
+      const items = jieDuan.map(j => {
+        const cls = j.jieGuo === 'tongguo' ? 'pass'
+          : (j.jieGuo === 'bohui' ? 'reject' : '');
+        return '<div class="timeline-item">'
+          + '<div class="timeline-dot ' + cls + '"></div>'
+          + '<div class="timeline-body">'
+          + '<div class="tl-head"><span>' + esc(j.huanJieMingCheng)
+          + ' · ' + esc(j.shenHeRen || '待处理')
+          + (j.jieGuo === 'tonguo_hui'
+            ? ' <span class="tag tag-amber">退回重审</span>' : '')
+          + '</span><span class="tl-time">' + fmtTime(j.shenHeShiJian) + '</span></div>'
+          + '<div class="tl-note">' + esc(j.shenHeYiJian) + '</div>'
+          + '</div></div>';
+      }).join('');
+      return '<div class="timeline">' + items + '</div>';
+    }
+
+    function renderQingDan(missing, wenJian) {
+      if (!missing || !missing.length) {
+        return '<div class="muted">必传材料已齐</div>';
+      }
+      const uploaded = (wenJian.list || []).map(w => w.wenJianLeiXing);
+      const rows = missing.map(q =>
+        '<div class="dist-row"><span class="name">'
+        + esc(q.leiXingMingCheng)
+        + (uploaded.includes(q.leiXing)
+          ? '<span class="tag tag-green">已传</span>'
+          : '<span class="tag tag-red">缺</span>')
+        + '</span></div>'
+      ).join('');
+      return rows;
+    }
+
+    function renderZiLiao(ziLiao, leixing) {
+      const block = leixing === 'qiYe' ? ziLiao.qiYe : ziLiao.jiGou;
+      if (leixing === 'qiYe') {
+        return '<div class="form-grid">'
+          + '<div class="form-item"><label>注册资本<i>*</i></label>'
+          + '<input id="z-zhuCaiZiBen" value="' + esc(block.zhuCaiZiBen || '') + '"></div>'
+          + '<div class="form-item"><label>法人代表<i>*</i></label>'
+          + '<input id="z-faRen" value="' + esc(block.faRen || '') + '"></div>'
+          + '<div class="form-item full"><label>经营范围</label>'
+          + '<textarea id="z-jingYingFanWei">' + esc(block.jingYingFanWei || '')
+          + '</textarea></div></div>';
+      }
+      return '<div class="form-grid">'
+        + '<div class="form-item"><label>机构性质<i>*</i></label>'
+        + '<input id="z-jiGouXingZhi" value="' + esc(block.jiGouXingZhi || '') + '"></div>'
+        + '<div class="form-item"><label>主管单位</label>'
+        + '<input id="z-zhuGuanDanWei" value="' + esc(block.zhuGuanDanWei || '') + '"></div>'
+        + '<div class="form-item full"><label>业务范围</label>'
+        + '<textarea id="z-yewuFanWei">' + esc(block.yewuFanWei || '') + '</textarea></div></div>';
+    }
+
+    function renderWenJian(wenJian) {
+      if (!wenJian || !wenJian.list || !wenJian.list.length) {
+        return '<div class="empty">' + ICONS.empty
+          + '<div>还没有上传材料</div></div>';
+      }
+      return '<div class="table-wrap"><table><thead><tr>'
+        + '<th>材料名称</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th>'
+        + '</tr></thead><tbody>'
+        + wenJian.list.map(w => {
+          const leiText = { yyzzzz: '营业执照', zzzs: '资质证书', qt: '其他附件' };
+          return '<tr><td>' + esc(w.wenJianMingCheng) + '</td>'
+            + '<td>' + (leiText[w.wenJianLeiXing] || w.wenJianLeiXing) + '</td>'
+            + '<td class="muted">' + (w.daXiaoKB || 0) + ' KB</td>'
+            + '<td class="muted">' + fmtTime(w.daoRuShiJian) + '</td>'
+            + '<td><div class="flex">'
+            + '<button class="btn btn-sm" onclick="downloadWenJian(' + w.id + ')">下载</button>'
+            + '<button class="btn btn-sm btn-danger" onclick="deleteWenJian(' + w.id + ')">删除</button>'
+            + '</div></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    async function saveZiLiao() {
+      const leixing = document.getElementById('d-leixing').value;
+      const body = { id: DETAIL_ID };
+      if (leixing === 'qiYe') {
+        body.qiYe = {
+          zhuCaiZiBen: document.getElementById('z-zhuCaiZiBen').value.trim(),
+          faRen: document.getElementById('z-faRen').value.trim(),
+          jingYingFanWei: document.getElementById('z-jingYingFanWei').value.trim(),
+        };
+      } else {
+        body.jiGou = {
+          jiGouXingZhi: document.getElementById('z-jiGouXingZhi').value.trim(),
+          zhuGuanDanWei: document.getElementById('z-zhuGuanDanWei').value.trim(),
+          yewuFanWei: document.getElementById('z-yewuFanWei').value.trim(),
+        };
+      }
+      const res = await api('/dengji/ziLiao/save', { method: 'POST', body });
+      if (res && res.ok) toast('填报资料已保存');
+    }
+
+    async function uploadWenJian(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('id', DETAIL_ID);
+      fd.append('leiXing', 'qt');
+      fd.append('mingCheng', file.name);
+      const resp = await fetch('/dengji/wenJian/upload', {
+        method: 'POST', body: fd, credentials: 'same-origin',
+      });
+      const data = await resp.json();
+      if (!resp.ok) { toast(data.detail || '上传失败', true); return; }
+      toast('材料上传成功');
+      openDetail(DETAIL_ID);
+    }
+
+    function downloadWenJian(id) {
+      window.location.href = '/dengji/wenJian/download?id=' + id;
+    }
+
+    async function deleteWenJian(id) {
+      if (!confirm('确定删除这份材料？')) return;
+      const res = await api('/dengji/wenJian/delete',
+        { method: 'POST', body: { id } });
+      if (res && res.ok) {
+        toast('材料已删除');
+        openDetail(DETAIL_ID);
+      }
+    }
+
+    async function cheHui(id) {
+      if (!confirm('撤回后审核员就看不到这条申请了，确定撤回？')) return;
+      const res = await api('/dengji/chehui', { method: 'POST', body: { id } });
+      if (res && res.ok) {
+        toast('申请已撤回');
+        loadList();
+      }
+    }
+
+    /* 批量导入：下载模板 → 填好 → 上传导入，逐行校验结果弹提示 */
+    function downloadMoban() {
+      window.location.href = '/dengji/moban/daoru';
+    }
+
+    async function importList(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append('file', file);
+      const resp = await fetch('/dengji/daoru', {
+        method: 'POST', body: fd, credentials: 'same-origin',
+      });
+      const data = await resp.json();
+      if (!resp.ok) { toast(data.detail || '导入失败', true); return; }
+      let msg = '导入完成：成功 ' + data.success + ' 条，失败 ' + data.failed + ' 条';
+      if (data.errors && data.errors.length) {
+        msg += '。失败明细：' + data.errors.slice(0, 5).join('；');
+        if (data.errors.length > 5) msg += '（共 ' + data.errors.length + ' 条失败）';
+      }
+      toast(msg, data.failed > 0);
+      loadList();
+    }
+
+    function exportList() {
+      const p = new URLSearchParams();
+      ['mingCheng', 'daima', 'leixing', 'hangYe', 'diFang',
+        'zhuangTai', 'kaishi', 'jieshu'].forEach(k => {
+        const el = document.getElementById('f-' + k);
+        if (el) p.set(k, el.value);
+      });
+      window.location.href = '/dengji/daochu?' + p.toString();
+      toast('正在导出申请列表…');
+    }
+  </script>
+</body>
+</html>

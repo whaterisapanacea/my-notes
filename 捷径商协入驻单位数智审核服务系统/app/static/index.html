@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>统计看板 - 捷径商协入驻单位数智审核服务系统</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/static/js/common.js"></script>
+  <script>
+    (async function () {
+      const user = await loadUser();
+      if (!user) return;
+      buildLayout('index.html', '统计看板');
+
+      const data = await api('/tongJi/kanBan?qiuJi=quanBu');
+
+      const content = document.getElementById('page-content');
+      content.innerHTML =
+        '<div class="stat-grid">'
+        + '<div class="stat-card c1"><div class="num">' + data.zongShu + '</div>'
+        + '<div class="label">入驻单位总数</div></div>'
+        + '<div class="stat-card c2"><div class="num">' + data.xinZeng + '</div>'
+        + '<div class="label">入驻单位（全部）</div></div>'
+        + '<div class="stat-card c3"><div class="num">' + data.daiBan + '</div>'
+        + '<div class="label">审核待办（我的）</div></div>'
+        + '<div class="stat-card c4"><div class="num">' + data.tongGuoLv + '<small>%</small></div>'
+        + '<div class="label">审核通过率</div></div>'
+        + '<div class="stat-card c5"><div class="num">' + data.jinriRiZhi + '</div>'
+        + '<div class="label">今日操作记录</div></div>'
+        + '</div>'
+        + '<div class="card">'
+        + '<div class="card-title"><span><span class="title-dot"></span>按行业分布'
+        + '<span class="muted-inline">各行业的入驻单位占比</span></span>'
+        + '<select id="qiuJiSel" onchange="reload()">'
+        + '<option value="quanBu">全部</option>'
+        + '<option value="benyue">本月</option><option value="benji">本季</option>'
+        + '</select></div>'
+        + '<div id="hangye-box"></div></div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot" style="background:#4f8f5d"></span>按地域分布'
+        + '<span class="muted-inline">按归属地分布的入驻单位数</span></span></div>'
+        + '<div id="difang-box"></div></div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot" style="background:#b45309"></span>档案状态分布'
+        + '<span class="muted-inline">已入驻 / 已停用</span></span></div>'
+        + '<div id="zhuangtai-box"></div></div>'
+        + '<div class="card"><div class="card-title"><span>'
+        + '<span class="title-dot" style="background:#8a6bb5"></span>审核员工作量'
+        + '<span class="muted-inline">按审核员统计的审核动作数</span></span></div>'
+        + '<div id="reviewer-box"></div></div>';
+
+      renderDist('hangye-box', data.hangYe);
+      renderDist('difang-box', data.diFang);
+      renderDist('zhuangtai-box', data.zhuangTai.map(r => ({
+        name: r.name === 'yiRuCun' ? '已入驻' : '已停用', value: r.value,
+      })));
+      renderDist('reviewer-box', (data.reviewerWork || []).map(r => ({
+        name: r.name, value: r.total,
+      })));
+
+      async function reload() {
+        const q = document.getElementById('qiuJiSel').value;
+        const d = await api('/tongJi/kanBan?qiuJi=' + q);
+        renderDist('hangye-box', d.hangYe);
+        renderDist('difang-box', d.diFang);
+        renderDist('zhuangtai-box', d.zhuangTai.map(r => ({
+          name: r.name === 'yiRuCun' ? '已入驻' : '已停用', value: r.value,
+        })));
+        renderDist('reviewer-box', (d.reviewerWork || []).map(r => ({
+          name: r.name, value: r.total,
+        })));
+      }
+    })();
+
+    function renderDist(boxId, rows) {
+      const box = document.getElementById(boxId);
+      if (!rows || !rows.length) {
+        box.innerHTML = '<div class="empty">' + ICONS.empty
+          + '<div class="empty-title">该维度下还没有数据</div>'
+          + '<div class="empty-hint">先完成入驻归档后这里会出现分布</div></div>';
+        return;
+      }
+      const max = Math.max.apply(null, rows.map(r => r.value));
+      box.innerHTML = rows.map(r =>
+        '<div class="dist-row"><span class="name">' + esc(r.name)
+        + '</span><div class="bar-bg"><div class="bar" style="width:'
+        + (max ? Math.round(r.value / max * 100) : 0) + '%"></div></div>'
+        + '<span class="val">' + r.value + '</span></div>'
+      ).join('');
+    }
+  </script>
+</body>
+</html>
