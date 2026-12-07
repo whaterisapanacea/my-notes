@@ -1,0 +1,120 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.4\\界禾油站人员权限与考勤绩效管理系统",
+  "project_name": "界禾油站人员权限与考勤绩效管理系统",
+  "software_name_candidate": "界禾油站人员权限与考勤绩效管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 54,
+    "line_count": 7383,
+    "total_file_count": 54,
+    "total_line_count": 7383,
+    "code_line_count": 5996,
+    "removed_line_count": 1387,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 7,
+      ".js": 1,
+      ".py": 43,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 11,
+      "model": 9,
+      "source": 33,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/check_service.py",
+        "app/services/gangwei_service.py",
+        "app/services/home_service.py",
+        "app/services/juese_service.py",
+        "app/services/kaoqin_service.py",
+        "app/services/quanxian_service.py",
+        "app/services/shezhi_service.py",
+        "app/services/user_service.py",
+        "app/services/yeji_service.py",
+        "app/services/yuangong_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/gangwei_dao.py",
+        "app/dao/juese_dao.py",
+        "app/dao/kaoqin_dao.py",
+        "app/dao/quanxian_dao.py",
+        "app/dao/shezhi_dao.py",
+        "app/dao/user_dao.py",
+        "app/dao/yeji_dao.py",
+        "app/dao/yuangong_dao.py",
+        "app/dao/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/auth.py",
+        "app/common.py",
+        "app/db.py",
+        "app/enums.py",
+        "app/export.py",
+        "app/idcard.py",
+        "app/main.py",
+        "app/util.py",
+        "app/validators.py",
+        "app/__init__.py",
+        "app/routers/check.py",
+        "app/routers/denglu.py",
+        "app/routers/gangwei.py",
+        "app/routers/health.py",
+        "app/routers/home.py",
+        "app/routers/juese.py",
+        "app/routers/kaoqin.py",
+        "app/routers/quanxian.py",
+        "app/routers/shezhi.py",
+        "app/routers/user.py",
+        "app/routers/yeji.py",
+        "app/routers/yuangong.py",
+        "app/routers/__init__.py",
+        "app/static/gangwei.html",
+        "app/static/juese.html",
+        "app/static/kaoqin.html",
+        "app/static/login.html",
+        "app/static/quanxian.html",
+        "app/static/yeji.html",
+        "app/static/yuangong.html",
+        "app/static/js/common.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 界禾油站人员权限与考勤绩效管理系统\n面向油站内部人事管理的本地 Web 系统：员工档案、岗位设置、角色权限分配、考勤打卡、员工业绩统计（油品/非油品）与绩效数据导出。\n## 技术栈\n- 后端：Python 3.10+ / Flask + waitress（WSGI 服务），数据库 SQLite（内嵌，数据文件 `data/app.db` 首次启动自动创建）\n- 前端：原生 HTML/CSS/JS，由后端 `app/static/` 托管，零构建\n- 建表脚本 `schema.sql`，初始演示数据 `data.sql`\n## 启动\n```bat\nstart.bat\n```\n脚本自动从 8080 起寻找可用端口（被占用则顺延，不杀进程），启动后打开浏览器。\n或手动：\n```bat\npip install -r requirements.txt\npython -m app.main\n```\n浏览器访问 `http://localhost:8080`（端口被占用时顺延，以启动窗口提示为准），初始管理员 `admin` / `admin123`。\n## 关闭服务\n两种途径：\n1. 浏览器右上角「关闭服务」按钮（confirm 确认后调用 `/guanji` 接口，服务收到请求后退出，端口与数据库连接随之释放）；\n2. 直接关闭后端窗口（Ctrl+C）。\n## 功能与接口\n| 功能 | 页面 | 主要接口 |\n| --- | --- | --- |\n| 员工档案 | /yuangong.html | /yuangong/list、add、update、delete、options、detail、transfer、save-juese |\n| 岗位设置 | /gangwei.html | /gangwei/list、add、update、delete、stats |\n| 角色管理 | /juese.html | /juese/list、add、update、delete、save-quanxian、members |\n| 权限点 | /quanxian.html | /quanxian/list、add、update、delete、mokuai、mokuai-qun |\n| 考勤打卡 | /kaoqin.html | /kaoqin/daKa、daKai、update（补卡）、list、today、month、delete |\n| 业绩统计 | /yeji.html | /yeji/shangpin/*、/yeji/feishangpin/*、/yeji/huizong、/yeji/total、/yeji/daochu |\n| 系统设置 | （接口） | /shezhi、/shezhi/save（打卡判定阈值） |\n| 登录 | /login.html | /denglu、/tuichu、/user/current、/user/change-miMa |\n| 关闭服务 | （接口） | POST /guanji（需登录） |\n所有业务接口按权限点拦截（`模块:操作`），系统管理员角色全量放行。\n## 初始数据\n岗位 5 个、角色 3 个、权限点 21 个、员工 12 名（1 名离职）、员工角色分配、考勤记录 13 条、油品与非油品业绩各 10 条（2026-10、2026-11 两月）。\n## 说明\n- 打卡判定：上班晚于设置中的迟到线记迟到，下班早于早退线记早退、晚于加班线记加班；阈值在系统设置里改。\n- 员工有考勤或业绩记录时不能删除；被引用的岗位、角色、权限点不能删除。\n- 绩效导出按当前查询条件输出 CSV（带 BOM，Excel 直接打开不乱码），含环比、同比列。",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "check service",
+    "gangwei service",
+    "home service",
+    "juese service",
+    "kaoqin service",
+    "quanxian service",
+    "shezhi service",
+    "user service",
+    "yeji service",
+    "yuangong service",
+    "init"
+  ]
+}

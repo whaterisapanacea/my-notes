@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>权限点 - 界禾油站人员权限与考勤绩效管理系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="sys-name">界禾油站人员权限与考勤绩效管理系统</span>
+  <a class="tab" href="/yuangong.html">员工档案</a>
+  <a class="tab" href="/gangwei.html">岗位设置</a>
+  <a class="tab" href="/juese.html">角色管理</a>
+  <a class="tab on" href="/quanxian.html">权限点</a>
+  <a class="tab" href="/kaoqin.html">考勤打卡</a>
+  <a class="tab" href="/yeji.html">业绩统计</a>
+  <span class="who"><span id="whoName"></span><a href="#" onclick="tuichu()">退出登录</a></span>
+</div>
+<div class="page">
+  <div class="stat-bar" id="statBar"></div>
+  <div class="card">
+    <div class="query-bar">
+      <input id="qMingCheng" placeholder="权限名称模糊">
+      <select id="qMoKuai">
+        <option value="">全部模块</option>
+        <option value="yuangong">员工档案</option>
+        <option value="gangwei">岗位设置</option>
+        <option value="juese">角色管理</option>
+        <option value="quanxian">权限点</option>
+        <option value="kaoqin">考勤管理</option>
+        <option value="yeji">业绩统计</option>
+      </select>
+      <button class="btn btn-primary" onclick="search()">查询</button>
+      <button class="btn" onclick="resetQuery()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary" onclick="openAdd()">新增权限点</button>
+    </div>
+    <div id="tableBox"><div class="loading">加载中…</div></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formModal">
+  <div class="modal">
+    <div class="modal-head"><span id="formTitle">新增权限点</span><span class="close" onclick="closeModal('formModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="formErr"></div>
+      <div class="form-row"><label>权限名称 *</label><input id="fMingCheng"></div>
+      <div class="form-row"><label>所属模块 *</label>
+        <select id="fMoKuai">
+          <option value="yuangong">员工档案</option>
+          <option value="gangwei">岗位设置</option>
+          <option value="juese">角色管理</option>
+          <option value="quanxian">权限点</option>
+          <option value="kaoqin">考勤管理</option>
+          <option value="yeji">业绩统计</option>
+        </select></div>
+      <div class="form-row"><label>权限标识 *（格式 模块:操作，如 yuangong:list）</label><input id="fBiaoZhi"></div>
+      <div class="form-row"><label>说明</label><textarea id="fMiaoShu" rows="2"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveForm()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script>
+var state = {ye: 1, daXiao: 10, total: 0, editId: null};
+
+function loadStats() {
+  api('/quanxian/stats').then(function (d) {
+    var bar = document.getElementById('statBar');
+    bar.innerHTML = '';
+    function card(num, lbl) {
+      var div = document.createElement('div');
+      div.className = 'stat-card';
+      div.innerHTML = '<div class="num">' + num + '</div><div class="lbl">' + lbl + '</div>';
+      bar.appendChild(div);
+    }
+    card(d.data.total || 0, '权限点总数');
+    var names = {yuangong: '员工档案', gangwei: '岗位设置', juese: '角色管理',
+                 quanxian: '权限点', kaoqin: '考勤管理', yeji: '业绩统计'};
+    Object.keys(d.data.mokuai || {}).forEach(function (k) {
+      card(d.data.mokuai[k], names[k] + ' 模块');
+    });
+  });
+}
+
+function loadList() {
+  var box = document.getElementById('tableBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    moKuai: document.getElementById('qMoKuai').value,
+    ye: state.ye,
+    daXiao: state.daXiao
+  };
+  api('/quanxian/list?' + new URLSearchParams(p)).then(function (d) {
+    state.total = d.data.total;
+    if (!d.data.list.length) {
+      box.innerHTML = '<div class="empty">没有符合条件的权限点</div>';
+      renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+      return;
+    }
+    var html = '<table><tr><th>权限名称</th><th>权限标识</th><th>所属模块</th><th>说明</th><th>被引用</th><th>操作</th></tr>';
+    d.data.list.forEach(function (it) {
+      html += '<tr><td>' + it.ming_cheng + '</td><td><code>' + it.biao_zhi + '</code></td>' +
+        '<td>' + it.mo_kuai + '</td><td>' + (it.miao_shu || '-') + '</td>' +
+        '<td>' + it.juese_count + ' 个角色</td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm" onclick="openEdit(' + it.quanxian_id + ')">编辑</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="del(' + it.quanxian_id + ',\'' + it.ming_cheng + '\')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+  });
+}
+
+function search() { state.ye = 1; loadList(); }
+function resetQuery() {
+  document.getElementById('qMingCheng').value = '';
+  document.getElementById('qMoKuai').value = '';
+  search();
+}
+
+function openAdd() {
+  state.editId = null;
+  document.getElementById('formTitle').textContent = '新增权限点';
+  document.getElementById('fMingCheng').value = '';
+  document.getElementById('fBiaoZhi').value = '';
+  document.getElementById('fMiaoShu').value = '';
+  document.getElementById('formErr').textContent = '';
+  openModal('formModal');
+}
+
+function openEdit(id) {
+  api('/quanxian/detail/' + id).then(function (d) {
+    if (!d.data) { toast('权限点不存在', true); return; }
+    state.editId = d.data.quanxian_id;
+    document.getElementById('formTitle').textContent = '编辑权限点';
+    document.getElementById('fMingCheng').value = d.data.ming_cheng;
+    document.getElementById('fMoKuai').value = d.data.mo_kuai;
+    document.getElementById('fBiaoZhi').value = d.data.biao_zhi;
+    document.getElementById('fMiaoShu').value = d.data.miao_shu || '';
+    document.getElementById('formErr').textContent = '';
+    openModal('formModal');
+  });
+}
+
+function saveForm() {
+  var data = {
+    ming_cheng: document.getElementById('fMingCheng').value,
+    mo_kuai: document.getElementById('fMoKuai').value,
+    biao_zhi: document.getElementById('fBiaoZhi').value,
+    miao_shu: document.getElementById('fMiaoShu').value,
+    quanxian_id: state.editId
+  };
+  var url = state.editId ? '/quanxian/update' : '/quanxian/add';
+  api(url, {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast(state.editId ? '修改成功' : '新增成功');
+      closeModal('formModal');
+      loadList();
+      loadStats();
+    } else {
+      document.getElementById('formErr').textContent = d.msg;
+    }
+  });
+}
+
+function del(id, name) {
+  confirmBox('确定删除权限点「' + name + '」？被角色勾选的权限点不能删。', function () {
+    api('/quanxian/delete', {method: 'POST', body: JSON.stringify({quanxian_id: id})})
+      .then(function (d) {
+        toast(d.msg, !d.ok);
+        if (d.ok) { loadList(); loadStats(); }
+      });
+  });
+}
+
+function tuichu() {
+  api('/tuichu', {method: 'POST'}).then(function () {
+    location.href = '/login.html';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  fetch('/user/current').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.data) document.getElementById('whoName').textContent = '当前：' + d.data.userName;
+  });
+  loadStats();
+  loadList();
+});
+</script>
+</body>
+</html>

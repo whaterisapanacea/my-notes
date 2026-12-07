@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>员工档案 - 界禾油站人员权限与考勤绩效管理系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="sys-name">界禾油站人员权限与考勤绩效管理系统</span>
+  <a class="tab on" href="/yuangong.html">员工档案</a>
+  <a class="tab" href="/gangwei.html">岗位设置</a>
+  <a class="tab" href="/juese.html">角色管理</a>
+  <a class="tab" href="/quanxian.html">权限点</a>
+  <a class="tab" href="/kaoqin.html">考勤打卡</a>
+  <a class="tab" href="/yeji.html">业绩统计</a>
+  <span class="who"><span id="whoName"></span><a href="#" onclick="tuichu()">退出登录</a></span>
+</div>
+<div class="page">
+  <div class="stat-bar" id="statBar"></div>
+
+  <div class="card">
+    <div class="query-bar">
+      <input id="qMingCheng" placeholder="姓名模糊">
+      <select id="qGangwei"></select>
+      <select id="qZhuangTai">
+        <option value="">全部状态</option>
+        <option value="在职">在职</option>
+        <option value="离职">离职</option>
+      </select>
+      <input id="qRuZhiStart" type="date" title="入职起">
+      <input id="qRuZhiEnd" type="date" title="入职止">
+      <button class="btn btn-primary" onclick="search()">查询</button>
+      <button class="btn" onclick="resetQuery()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary" onclick="openAdd()">新增员工</button>
+    </div>
+    <div id="tableBox"><div class="loading">加载中…</div></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formModal">
+  <div class="modal">
+    <div class="modal-head"><span id="formTitle">新增员工</span><span class="close" onclick="closeModal('formModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="formErr"></div>
+      <div class="form-row"><label>工号 *</label><input id="fGongHao"></div>
+      <div class="form-row"><label>姓名 *</label><input id="fMingCheng"></div>
+      <div class="form-row"><label>性别</label>
+        <select id="fXingBie"><option value="">不填</option><option>男</option><option>女</option></select></div>
+      <div class="form-row"><label>手机号</label><input id="fShouJi" maxlength="11"></div>
+      <div class="form-row"><label>身份证号</label><input id="fShenFenZheng"></div>
+      <div class="form-row"><label>岗位</label><select id="fGangwei"></select></div>
+      <div class="form-row"><label>入职日期</label><input id="fRuZhiRiQi" type="date"></div>
+      <div class="form-row"><label>状态</label>
+        <select id="fZhuangTai"><option>在职</option><option>离职</option></select></div>
+      <div class="form-row"><label>紧急联系人</label><input id="fJiJiLianXi"></div>
+      <div class="form-row"><label>住址</label><input id="fJuZhu"></div>
+      <div class="form-row"><label>备注</label><textarea id="fBeiZhu" rows="2"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveForm()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="jueseModal">
+  <div class="modal">
+    <div class="modal-head"><span>分配角色</span><span class="close" onclick="closeModal('jueseModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="jueseErr"></div>
+      <div id="jueseList" class="q-list"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('jueseModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveJuese()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script>
+var state = {ye: 1, daXiao: 10, total: 0, editId: null, jueseId: null};
+
+function loadOptions() {
+  api('/yuangong/options').then(function (d) {
+    var q = document.getElementById('qGangwei');
+    q.innerHTML = '<option value="">全部岗位</option>';
+    var f = document.getElementById('fGangwei');
+    f.innerHTML = '<option value="">未分配</option>';
+    (d.data.gangwei || []).forEach(function (g) {
+      q.innerHTML += '<option value="' + g.gangwei_id + '">' + g.ming_cheng + '</option>';
+      f.innerHTML += '<option value="' + g.gangwei_id + '">' + g.ming_cheng + '</option>';
+    });
+  });
+}
+
+function loadStats() {
+  api('/yuangong/stats').then(function (d) {
+    var z = d.data.zhuang_tai || {};
+    var bar = document.getElementById('statBar');
+    bar.innerHTML = '';
+    function card(num, lbl) {
+      var div = document.createElement('div');
+      div.className = 'stat-card';
+      div.innerHTML = '<div class="num">' + num + '</div><div class="lbl">' + lbl + '</div>';
+      bar.appendChild(div);
+    }
+    card(z['在职'] || 0, '在职员工');
+    card(z['离职'] || 0, '离职员工');
+    card((d.data.gangwei || []).length, '启用岗位');
+    card((d.data.ruZhiNian || []).length, '入职年份跨度');
+  });
+}
+
+function loadList() {
+  var box = document.getElementById('tableBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    gangweiId: document.getElementById('qGangwei').value,
+    zhuangTai: document.getElementById('qZhuangTai').value,
+    ruZhiStart: document.getElementById('qRuZhiStart').value,
+    ruZhiEnd: document.getElementById('qRuZhiEnd').value,
+    ye: state.ye,
+    daXiao: state.daXiao
+  };
+  api('/yuangong/list?' + new URLSearchParams(p)).then(function (d) {
+    state.total = d.data.total;
+    if (!d.data.list.length) {
+      box.innerHTML = '<div class="empty">没有符合条件的员工，先调整查询条件或新增员工</div>';
+      renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+      return;
+    }
+    var html = '<table><tr><th>工号</th><th>姓名</th><th>性别</th><th>手机号</th>' +
+      '<th>岗位</th><th>入职日期</th><th>工龄</th><th>状态</th><th>操作</th></tr>';
+    d.data.list.forEach(function (it) {
+      html += '<tr><td>' + it.gong_hao + '</td><td>' + it.ming_cheng + '</td>' +
+        '<td>' + (it.xing_bie || '-') + '</td><td>' + (it.shou_ji || '-') + '</td>' +
+        '<td>' + it.gangwei_name + '</td><td>' + (it.ru_zhi_ri_qi || '-') + '</td>' +
+        '<td>' + (it.gong_ling || 0) + ' 年</td>' +
+        '<td><span class="tag ' + (it.zhuang_tai === '在职' ? 'tag-green' : 'tag-gray') + '">' + it.zhuang_tai + '</span></td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm" onclick="openEdit(' + it.yuangong_id + ')">编辑</button>' +
+        '<button class="btn btn-sm" onclick="openJuese(' + it.yuangong_id + ',\'' + it.ming_cheng + '\')">分配角色</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="del(' + it.yuangong_id + ',\'' + it.ming_cheng + '\')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+  });
+}
+
+function search() { state.ye = 1; loadList(); }
+function resetQuery() {
+  ['qMingCheng', 'qRuZhiStart', 'qRuZhiEnd'].forEach(function (id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('qGangwei').value = '';
+  document.getElementById('qZhuangTai').value = '';
+  search();
+}
+
+function fillForm(it) {
+  document.getElementById('fGongHao').value = it.gong_hao || '';
+  document.getElementById('fMingCheng').value = it.ming_cheng || '';
+  document.getElementById('fXingBie').value = it.xing_bie || '';
+  document.getElementById('fShouJi').value = it.shou_ji || '';
+  document.getElementById('fShenFenZheng').value = it.shen_fen_zheng || '';
+  document.getElementById('fGangwei').value = it.gangwei_id || '';
+  document.getElementById('fRuZhiRiQi').value = it.ru_zhi_ri_qi || '';
+  document.getElementById('fZhuangTai').value = it.zhuang_tai || '在职';
+  document.getElementById('fJiJiLianXi').value = it.ji_ji_lian_xi || '';
+  document.getElementById('fJuZhu').value = it.ju_zhu || '';
+  document.getElementById('fBeiZhu').value = it.bei_zhu || '';
+  document.getElementById('formErr').textContent = '';
+}
+
+function openAdd() {
+  state.editId = null;
+  document.getElementById('formTitle').textContent = '新增员工';
+  ['fGongHao','fMingCheng','fXingBie','fShouJi','fShenFenZheng',
+   'fRuZhiRiQi','fJiJiLianXi','fJuZhu','fBeiZhu'].forEach(function (id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('fGangwei').value = '';
+  document.getElementById('fZhuangTai').value = '在职';
+  openModal('formModal');
+}
+
+function openEdit(id) {
+  api('/yuangong/detail/' + id).then(function (d) {
+    state.editId = d.data.yuangong_id;
+    document.getElementById('formTitle').textContent = '编辑员工';
+    fillForm(d.data);
+    openModal('formModal');
+  });
+}
+
+function saveForm() {
+  var data = {
+    gong_hao: document.getElementById('fGongHao').value,
+    ming_cheng: document.getElementById('fMingCheng').value,
+    xing_bie: document.getElementById('fXingBie').value,
+    shou_ji: document.getElementById('fShouJi').value,
+    shen_fen_zheng: document.getElementById('fShenFenZheng').value,
+    gangwei_id: document.getElementById('fGangwei').value,
+    ru_zhi_ri_qi: document.getElementById('fRuZhiRiQi').value,
+    zhuang_tai: document.getElementById('fZhuangTai').value,
+    ji_ji_lian_xi: document.getElementById('fJiJiLianXi').value,
+    ju_zhu: document.getElementById('fJuZhu').value,
+    bei_zhu: document.getElementById('fBeiZhu').value
+  };
+  var url = state.editId ? '/yuangong/update' : '/yuangong/add';
+  api(url, {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast(state.editId ? '修改成功' : '新增成功');
+      closeModal('formModal');
+      loadList();
+      loadStats();
+    } else {
+      document.getElementById('formErr').textContent = d.msg;
+    }
+  });
+}
+
+function del(id, name) {
+  confirmBox('确定删除员工「' + name + '」？已有考勤或业绩记录的员工不能删。', function () {
+    api('/yuangong/delete', {method: 'POST', body: JSON.stringify({yuangong_id: id})})
+      .then(function (d) {
+        toast(d.msg, !d.ok);
+        if (d.ok) { loadList(); loadStats(); }
+      });
+  });
+}
+
+function openJuese(id, name) {
+  state.jueseId = id;
+  document.getElementById('jueseErr').textContent = '';
+  api('/juese/options').then(function (d1) {
+    api('/yuangong/juese/' + id).then(function (d2) {
+      var picked = {};
+      d2.data.forEach(function (j) { picked[j.juese_id] = true; });
+      var html = '';
+      d1.data.forEach(function (j) {
+        html += '<label><input type="checkbox" name="juese_cb" value="' +
+          j.juese_id + '"' + (picked[j.juese_id] ? ' checked' : '') + '> ' +
+          j.ming_cheng + '</label>';
+      });
+      document.getElementById('jueseList').innerHTML = html;
+      openModal('jueseModal');
+    });
+  });
+}
+
+function saveJuese() {
+  var ids = [];
+  document.querySelectorAll('input[name="juese_cb"]:checked').forEach(function (cb) {
+    ids.push(parseInt(cb.value));
+  });
+  api('/yuangong/save-juese', {
+    method: 'POST',
+    body: JSON.stringify({yuangong_id: state.jueseId, juese_ids: ids})
+  }).then(function (d) {
+    if (d.ok) {
+      toast('角色保存成功');
+      closeModal('jueseModal');
+    } else {
+      document.getElementById('jueseErr').textContent = d.msg;
+    }
+  });
+}
+
+function tuichu() {
+  api('/tuichu', {method: 'POST'}).then(function () {
+    location.href = '/login.html';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  fetch('/user/current').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.data) {
+      document.getElementById('whoName').textContent = '当前：' + d.data.userName;
+    }
+  });
+  loadOptions();
+  loadStats();
+  loadList();
+});
+</script>
+</body>
+</html>

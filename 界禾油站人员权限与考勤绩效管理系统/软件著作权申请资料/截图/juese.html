@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>角色管理 - 界禾油站人员权限与考勤绩效管理系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="sys-name">界禾油站人员权限与考勤绩效管理系统</span>
+  <a class="tab" href="/yuangong.html">员工档案</a>
+  <a class="tab" href="/gangwei.html">岗位设置</a>
+  <a class="tab on" href="/juese.html">角色管理</a>
+  <a class="tab" href="/quanxian.html">权限点</a>
+  <a class="tab" href="/kaoqin.html">考勤打卡</a>
+  <a class="tab" href="/yeji.html">业绩统计</a>
+  <span class="who"><span id="whoName"></span><a href="#" onclick="tuichu()">退出登录</a></span>
+</div>
+<div class="page">
+  <div class="card">
+    <div class="query-bar">
+      <input id="qMingCheng" placeholder="角色名称模糊">
+      <button class="btn btn-primary" onclick="search()">查询</button>
+      <button class="btn" onclick="resetQuery()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary" onclick="openAdd()">新增角色</button>
+    </div>
+    <div id="tableBox"><div class="loading">加载中…</div></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formModal">
+  <div class="modal">
+    <div class="modal-head"><span id="formTitle">新增角色</span><span class="close" onclick="closeModal('formModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="formErr"></div>
+      <div class="form-row"><label>角色名称 *</label><input id="fMingCheng"></div>
+      <div class="form-row"><label>描述</label><textarea id="fMiaoShu" rows="2"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveForm()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="quanxianModal">
+  <div class="modal">
+    <div class="modal-head"><span>分配权限点</span><span class="close" onclick="closeModal('quanxianModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="qxErr"></div>
+      <div id="qxList" class="q-list"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('quanxianModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveQx()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script>
+var state = {ye: 1, daXiao: 10, total: 0, editId: null, qxId: null};
+
+function loadList() {
+  var box = document.getElementById('tableBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    ye: state.ye,
+    daXiao: state.daXiao
+  };
+  api('/juese/list?' + new URLSearchParams(p)).then(function (d) {
+    state.total = d.data.total;
+    if (!d.data.list.length) {
+      box.innerHTML = '<div class="empty">没有符合条件的角色</div>';
+      renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+      return;
+    }
+    var html = '<table><tr><th>角色名称</th><th>描述</th><th>权限点数</th><th>挂人</th><th>操作</th></tr>';
+    d.data.list.forEach(function (it) {
+      html += '<tr><td>' + it.ming_cheng + '</td><td>' + (it.miao_shu || '-') + '</td>' +
+        '<td>' + it.quanxian_count + ' 个</td><td>' + it.yuangong_count + ' 人</td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm" onclick="openQx(' + it.juese_id + ',\'' + it.ming_cheng + '\')">分配权限</button>' +
+        '<button class="btn btn-sm" onclick="openEdit(' + it.juese_id + ')">编辑</button>' +
+        '<button class="btn btn-sm" onclick="members(' + it.juese_id + ',\'' + it.ming_cheng + '\')">挂载员工</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="del(' + it.juese_id + ',\'' + it.ming_cheng + '\')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+  });
+}
+
+function search() { state.ye = 1; loadList(); }
+function resetQuery() {
+  document.getElementById('qMingCheng').value = '';
+  search();
+}
+
+function openAdd() {
+  state.editId = null;
+  document.getElementById('formTitle').textContent = '新增角色';
+  document.getElementById('fMingCheng').value = '';
+  document.getElementById('fMiaoShu').value = '';
+  document.getElementById('formErr').textContent = '';
+  openModal('formModal');
+}
+
+function openEdit(id) {
+  api('/juese/detail/' + id).then(function (d) {
+    if (!d.data) { toast('角色不存在', true); return; }
+    state.editId = d.data.juese_id;
+    document.getElementById('formTitle').textContent = '编辑角色';
+    document.getElementById('fMingCheng').value = d.data.ming_cheng;
+    document.getElementById('fMiaoShu').value = d.data.miao_shu || '';
+    document.getElementById('formErr').textContent = '';
+    openModal('formModal');
+  });
+}
+
+function saveForm() {
+  var data = {
+    ming_cheng: document.getElementById('fMingCheng').value,
+    miao_shu: document.getElementById('fMiaoShu').value,
+    juese_id: state.editId
+  };
+  var url = state.editId ? '/juese/update' : '/juese/add';
+  api(url, {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast(state.editId ? '修改成功' : '新增成功');
+      closeModal('formModal');
+      loadList();
+    } else {
+      document.getElementById('formErr').textContent = d.msg;
+    }
+  });
+}
+
+function del(id, name) {
+  confirmBox('确定删除角色「' + name + '」？已挂员工的角色不能删。', function () {
+    api('/juese/delete', {method: 'POST', body: JSON.stringify({juese_id: id})})
+      .then(function (d) {
+        toast(d.msg, !d.ok);
+        if (d.ok) loadList();
+      });
+  });
+}
+
+function openQx(id, name) {
+  state.qxId = id;
+  document.getElementById('qxErr').textContent = '';
+  api('/quanxian/mokuai-qun').then(function (d1) {
+    api('/juese/quanxian/' + id).then(function (d2) {
+      var picked = {};
+      d2.data.forEach(function (i) { picked[i] = true; });
+      var html = '';
+      d1.data.forEach(function (g) {
+        html += '<div class="q-group"><div class="q-title">' + g.moKuai + '</div>';
+        g.list.forEach(function (q) {
+          html += '<label><input type="checkbox" name="qx_cb" value="' +
+            q.quanxian_id + '"' + (picked[q.quanxian_id] ? ' checked' : '') + '> ' +
+            q.ming_cheng + '（' + q.biao_zhi + '）</label>';
+        });
+        html += '</div>';
+      });
+      document.getElementById('qxList').innerHTML = html;
+      openModal('quanxianModal');
+    });
+  });
+}
+
+function saveQx() {
+  var ids = [];
+  document.querySelectorAll('input[name="qx_cb"]:checked').forEach(function (cb) {
+    ids.push(parseInt(cb.value));
+  });
+  api('/juese/save-quanxian', {
+    method: 'POST',
+    body: JSON.stringify({juese_id: state.qxId, quanxian_ids: ids})
+  }).then(function (d) {
+    if (d.ok) {
+      toast('权限保存成功');
+      closeModal('quanxianModal');
+    } else {
+      document.getElementById('qxErr').textContent = d.msg;
+    }
+  });
+}
+
+function members(id, name) {
+  api('/juese/members/' + id).then(function (d) {
+    var html = name + ' 挂了 ' + d.data.length + ' 名员工：<br>' +
+      (d.data.length
+        ? d.data.map(function (m) {
+            return '· ' + m.ming_cheng + '（' + m.gong_hao + '）';
+          }).join('<br>')
+        : '（没有员工挂这个角色）');
+    alert(html);
+  });
+}
+
+function tuichu() {
+  api('/tuichu', {method: 'POST'}).then(function () {
+    location.href = '/login.html';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  fetch('/user/current').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.data) document.getElementById('whoName').textContent = '当前：' + d.data.userName;
+  });
+  loadList();
+});
+</script>
+</body>
+</html>

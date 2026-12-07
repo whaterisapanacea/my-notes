@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者自行启动Flask服务并使用Edge headless浏览器截图，截取了登录页、员工档案、岗位设置、角色管理、权限点、考勤打卡、业绩统计共7张功能块界面截图，保存至截图/目录并生成截图清单.json。",
+  "confirmed_at": "2026-12-04T14:54:36+00:00"
+}

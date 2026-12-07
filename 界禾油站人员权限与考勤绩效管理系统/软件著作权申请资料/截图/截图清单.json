@@ -1,0 +1,17 @@
+{
+  "method": "browser-automation",
+  "screenshots": [
+    {"file": "登录页.png", "module": "登录", "description": "登录页输入账号密码并点击登录后的界面"},
+    {"file": "员工档案.png", "module": "员工档案", "description": "员工档案列表查询与展示"},
+    {"file": "员工档案-分配角色弹窗.png", "module": "员工档案", "description": "员工档案分配角色弹窗"},
+    {"file": "岗位设置.png", "module": "岗位设置", "description": "岗位设置列表与新增岗位表单"},
+    {"file": "角色管理.png", "module": "角色管理", "description": "角色管理列表与分配权限点入口"},
+    {"file": "角色管理-挂载员工名单.png", "module": "角色管理", "description": "角色挂载员工名单"},
+    {"file": "权限点.png", "module": "权限点", "description": "权限点列表与按模块统计"},
+    {"file": "考勤打卡.png", "module": "考勤打卡", "description": "考勤打卡页今日打卡一览与打卡进度"},
+    {"file": "考勤打卡-月度汇总.png", "module": "考勤打卡", "description": "考勤打卡月度汇总表格与合计行"},
+    {"file": "考勤打卡-补卡修正弹窗.png", "module": "考勤打卡", "description": "考勤打卡补卡修正弹窗"},
+    {"file": "业绩统计.png", "module": "业绩统计", "description": "业绩统计油品业绩页签列表与录入入口"},
+    {"file": "业绩统计-绩效汇总页签.png", "module": "业绩统计", "description": "业绩统计绩效汇总页签合并结果"}
+  ]
+}

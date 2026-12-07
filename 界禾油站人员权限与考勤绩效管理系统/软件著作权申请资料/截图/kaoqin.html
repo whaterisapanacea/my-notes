@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>考勤打卡 - 界禾油站人员权限与考勤绩效管理系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="sys-name">界禾油站人员权限与考勤绩效管理系统</span>
+  <a class="tab" href="/yuangong.html">员工档案</a>
+  <a class="tab" href="/gangwei.html">岗位设置</a>
+  <a class="tab" href="/juese.html">角色管理</a>
+  <a class="tab" href="/quanxian.html">权限点</a>
+  <a class="tab on" href="/kaoqin.html">考勤打卡</a>
+  <a class="tab" href="/yeji.html">业绩统计</a>
+  <span class="who"><span id="whoName"></span><a href="#" onclick="tuichu()">退出登录</a></span>
+</div>
+<div class="page">
+  <div class="stat-bar" id="statBar"></div>
+
+  <div class="card">
+    <div class="query-bar">
+      <button class="btn btn-primary" onclick="loadToday()">今日打卡一览</button>
+      <button class="btn" onclick="openDaka('shang')">上班打卡</button>
+      <button class="btn" onclick="openDaka('xia')">下班打卡</button>
+      <button class="btn" onclick="openWeiDaka()">今日未打卡名单</button>
+      <span style="flex:1"></span>
+      <span id="todayInfo" style="color:#888;font-size:13px;"></span>
+    </div>
+    <div id="todayBox"><div class="loading">加载中…</div></div>
+  </div>
+
+  <div class="card">
+    <div class="query-bar">
+      <input id="qMingCheng" placeholder="姓名模糊">
+      <select id="qMoKuai">
+        <option value="">全部状态</option>
+        <option value="正常">正常</option>
+        <option value="迟到">迟到</option>
+        <option value="早退">早退</option>
+        <option value="加班">加班</option>
+        <option value="缺上班卡">缺上班卡</option>
+        <option value="缺下班卡">缺下班卡</option>
+      </select>
+      <input id="qRiQiStart" type="date">
+      <input id="qRiQiEnd" type="date">
+      <button class="btn btn-primary" onclick="search()">查询</button>
+      <button class="btn" onclick="resetQuery()">重置</button>
+    </div>
+    <div id="listBox"><div class="loading">加载中…</div></div>
+    <div class="pager" id="pager"></div>
+  </div>
+
+  <div class="card">
+    <div class="query-bar">
+      <input id="qYMingCheng" placeholder="汇总：姓名模糊">
+      <input id="qYueFen" type="month" value="2026-11">
+      <button class="btn btn-primary" onclick="loadMonth()">月度汇总</button>
+    </div>
+    <div id="monthBox"><div class="loading">输入月份后点「月度汇总」</div></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="dakaModal">
+  <div class="modal" style="width:380px">
+    <div class="modal-head"><span id="dakaTitle">打卡</span><span class="close" onclick="closeModal('dakaModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="dakaErr"></div>
+      <div class="form-row"><label>员工</label>
+        <select id="dYuangong"></select></div>
+      <div class="form-row"><label id="dakaTimeLabel">打卡时间 *</label><input id="dakaTime" placeholder="HH:MM，留空取当前时间"></div>
+      <div class="form-row"><label>补卡日期（可选）</label><input id="dRiQi" type="date"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('dakaModal')">取消</button>
+      <button class="btn btn-primary" onclick="doDaka()">打卡</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="buKaModal">
+  <div class="modal" style="width:380px">
+    <div class="modal-head"><span>补卡修正</span><span class="close" onclick="closeModal('buKaModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="buErr"></div>
+      <div class="form-row"><label>上班时间 *</label><input id="bShang" placeholder="HH:MM"></div>
+      <div class="form-row"><label>下班时间 *</label><input id="bXia" placeholder="HH:MM"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('buKaModal')">取消</button>
+      <button class="btn btn-primary" onclick="doBuKa()">修正</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script>
+var state = {ye: 1, daXiao: 10, total: 0, dakaType: 'shang', buKaId: null};
+var optionsCache = null;
+
+function loadOptions() {
+  api('/yuangong/options').then(function (d) {
+    optionsCache = d.data.yuangong || [];
+    var sel = document.getElementById('dYuangong');
+    sel.innerHTML = '';
+    optionsCache.forEach(function (y) {
+      sel.innerHTML += '<option value="' + y.yuangong_id + '">' +
+        y.ming_cheng + '（' + y.gong_hao + '）</option>';
+    });
+  });
+}
+
+function loadJindu() {
+  api('/kaoqin/jindu').then(function (d) {
+    document.getElementById('todayInfo').textContent =
+      d.data.riQi + ' 应打卡 ' + d.data.yingDaka +
+      ' 人，已打上班 ' + d.data.shangBan + '，已打下班 ' + d.data.xiaBan;
+  });
+}
+
+function loadStats() {
+  api('/kaoqin/stats?yueFen=2026-11').then(function (d) {
+    var bar = document.getElementById('statBar');
+    bar.innerHTML = '';
+    function card(num, lbl) {
+      var div = document.createElement('div');
+      div.className = 'stat-card';
+      div.innerHTML = '<div class="num">' + num + '</div><div class="lbl">' + lbl + '</div>';
+      bar.appendChild(div);
+    }
+    card(d.data.length, '2026-11 状态种类');
+    api('/kaoqin/month-qun').then(function (d2) {
+      card(d2.data.length, '有记录的月份');
+    });
+  });
+}
+
+function loadToday() {
+  var box = document.getElementById('todayBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  api('/kaoqin/today').then(function (d) {
+    if (!d.data.length) {
+      box.innerHTML = '<div class="empty">今天还没有人打卡</div>';
+      return;
+    }
+    var html = '<table><tr><th>工号</th><th>姓名</th><th>上班</th><th>下班</th><th>状态</th><th>备注</th><th>操作</th></tr>';
+    d.data.forEach(function (it) {
+      html += '<tr><td>' + it.gong_hao + '</td><td>' + it.ming_cheng + '</td>' +
+        '<td>' + (it.shang_ban || '-') + '</td><td>' + (it.xia_ban || '-') + '</td>' +
+        '<td><span class="tag ' + tagOf(it.zhuang_tai) + '">' + it.zhuang_tai + '</span></td>' +
+        '<td>' + (it.bei_zhu || '-') + '</td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm" onclick="openBuKa(' + it.kaoqin_id + ',\'' +
+          it.shang_ban + '\',\'' + (it.xia_ban || '') + '\')">补卡修正</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="delRec(' + it.kaoqin_id + ')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+  });
+}
+
+function tagOf(s) {
+  if (s === '正常') return 'tag-green';
+  if (s === '迟到') return 'tag-orange';
+  if (s === '早退') return 'tag-orange';
+  if (s === '加班') return 'tag-blue';
+  return 'tag-red';
+}
+
+function loadList() {
+  var box = document.getElementById('listBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    zhuangTai: document.getElementById('qMoKuai').value,
+    riQiStart: document.getElementById('qRiQiStart').value,
+    riQiEnd: document.getElementById('qRiQiEnd').value,
+    ye: state.ye,
+    daXiao: state.daXiao
+  };
+  api('/kaoqin/list?' + new URLSearchParams(p)).then(function (d) {
+    state.total = d.data.total;
+    if (!d.data.list.length) {
+      box.innerHTML = '<div class="empty">没有符合条件的打卡记录</div>';
+      renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+      return;
+    }
+    var html = '<table><tr><th>日期</th><th>工号</th><th>姓名</th><th>上班</th><th>下班</th><th>状态</th><th>操作</th></tr>';
+    d.data.list.forEach(function (it) {
+      html += '<tr><td>' + it.ka_qi_ri_qi + '</td><td>' + it.gong_hao + '</td>' +
+        '<td>' + it.ming_cheng + '</td>' +
+        '<td>' + (it.shang_ban || '-') + '</td><td>' + (it.xia_ban || '-') + '</td>' +
+        '<td><span class="tag ' + tagOf(it.zhuang_tai) + '">' + it.zhuang_tai + '</span></td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm btn-danger" onclick="delRec(' + it.kaoqin_id + ')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; loadList(); });
+  });
+}
+
+function loadMonth() {
+  var box = document.getElementById('monthBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qYMingCheng').value.trim(),
+    yueFen: document.getElementById('qYueFen').value
+  };
+  api('/kaoqin/month?' + new URLSearchParams(p)).then(function (d) {
+    if (!d.data.length) {
+      box.innerHTML = '<div class="empty">这个月没有打卡记录</div>';
+      return;
+    }
+    var html = '<table><tr><th>姓名</th><th>记录天数</th><th>出勤天数</th><th>出勤率</th>' +
+      '<th>迟到</th><th>早退</th><th>缺卡</th></tr>';
+    d.data.forEach(function (it) {
+      html += '<tr><td>' + it.ming_cheng + '</td><td>' + it.kao_qin_shu + '</td>' +
+        '<td>' + it.chu_qin_days + '</td><td>' + it.chu_qin_lv + '</td>' +
+        '<td>' + it.chi_dao_count + '</td><td>' + it.zao_tui_count + '</td>' +
+        '<td>' + it.que_ka_count + '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+  });
+}
+
+function search() { state.ye = 1; loadList(); }
+function resetQuery() {
+  ['qMingCheng', 'qRiQiStart', 'qRiQiEnd'].forEach(function (id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('qMoKuai').value = '';
+  search();
+}
+
+function openDaka(type) {
+  state.dakaType = type;
+  document.getElementById('dakaTitle').textContent = type === 'shang' ? '上班打卡' : '下班打卡';
+  document.getElementById('dakaTimeLabel').textContent = type === 'shang' ? '上班时间（留空取当前）' : '下班时间（留空取当前）';
+  document.getElementById('dakaTime').value = '';
+  document.getElementById('dRiQi').value = '';
+  document.getElementById('dakaErr').textContent = '';
+  openModal('dakaModal');
+}
+
+function doDaka() {
+  var data = {
+    yuangong_id: document.getElementById('dYuangong').value,
+    shang_ban: state.dakaType === 'shang' ? document.getElementById('dakaTime').value : '',
+    xia_ban: state.dakaType === 'xia' ? document.getElementById('dakaTime').value : '',
+    ri_qi: document.getElementById('dRiQi').value
+  };
+  var url = state.dakaType === 'shang' ? '/kaoqin/daKa' : '/kaoqin/daKai';
+  api(url, {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast(d.msg + '（' + d.data.zhuang_tai + '）');
+      closeModal('dakaModal');
+      loadToday();
+      loadJindu();
+    } else {
+      document.getElementById('dakaErr').textContent = d.msg;
+    }
+  });
+}
+
+function openBuKa(id, shang, xia) {
+  state.buKaId = id;
+  document.getElementById('bShang').value = shang || '';
+  document.getElementById('bXia').value = xia || '';
+  document.getElementById('buErr').textContent = '';
+  openModal('buKaModal');
+}
+
+function doBuKa() {
+  var data = {
+    kaoqin_id: state.buKaId,
+    shang_ban: document.getElementById('bShang').value,
+    xia_ban: document.getElementById('bXia').value
+  };
+  api('/kaoqin/update', {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast('补卡成功（' + d.data.zhuang_tai + '）');
+      closeModal('buKaModal');
+      loadToday();
+    } else {
+      document.getElementById('buErr').textContent = d.msg;
+    }
+  });
+}
+
+function openWeiDaka() {
+  api('/kaoqin/weidaka').then(function (d) {
+    if (!d.data.length) {
+      alert('今天全员都打过卡了');
+      return;
+    }
+    alert('今日还没打卡（' + d.data.length + ' 人）：\n' +
+      d.data.map(function (m) { return '· ' + m.ming_cheng + '（' + m.gong_hao + '）'; }).join('\n'));
+  });
+}
+
+function delRec(id) {
+  confirmBox('确定删除这条打卡记录？补卡修正用。', function () {
+    api('/kaoqin/delete', {method: 'POST', body: JSON.stringify({kaoqin_id: id})})
+      .then(function (d) {
+        toast(d.msg, !d.ok);
+        if (d.ok) { loadToday(); loadList(); loadJindu(); }
+      });
+  });
+}
+
+function tuichu() {
+  api('/tuichu', {method: 'POST'}).then(function () {
+    location.href = '/login.html';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  fetch('/user/current').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.data) document.getElementById('whoName').textContent = '当前：' + d.data.userName;
+  });
+  loadOptions();
+  loadJindu();
+  loadStats();
+  loadToday();
+  loadList();
+});
+</script>
+</body>
+</html>

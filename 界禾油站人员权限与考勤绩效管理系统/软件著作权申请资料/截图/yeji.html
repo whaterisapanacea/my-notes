@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>业绩统计 - 界禾油站人员权限与考勤绩效管理系统</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="sys-name">界禾油站人员权限与考勤绩效管理系统</span>
+  <a class="tab" href="/yuangong.html">员工档案</a>
+  <a class="tab" href="/gangwei.html">岗位设置</a>
+  <a class="tab" href="/juese.html">角色管理</a>
+  <a class="tab" href="/quanxian.html">权限点</a>
+  <a class="tab" href="/kaoqin.html">考勤打卡</a>
+  <a class="tab on" href="/yeji.html">业绩统计</a>
+  <span class="who"><span id="whoName"></span><a href="#" onclick="tuichu()">退出登录</a></span>
+</div>
+<div class="page">
+  <div class="stat-bar" id="statBar"></div>
+
+  <div class="card">
+    <div class="query-bar">
+      <button class="btn btn-primary" id="tabSp" onclick="switchTab('sp')">油品业绩</button>
+      <button class="btn" id="tabFsp" onclick="switchTab('fsp')">非油品业绩</button>
+      <button class="btn" id="tabHz" onclick="switchTab('hz')">绩效汇总</button>
+      <span style="flex:1"></span>
+      <button class="btn" id="exportBtn" onclick="doExport()">导出 CSV</button>
+    </div>
+
+    <div class="query-bar" id="queryBar">
+      <input id="qMingCheng" placeholder="姓名模糊">
+      <select id="qGangwei">
+        <option value="">全部岗位</option>
+        <option value="1">站长</option>
+        <option value="2">副站长</option>
+        <option value="3">加油员</option>
+        <option value="4">收银员</option>
+        <option value="5">仓管员</option>
+      </select>
+      <input id="qYueFenStart" type="month" value="2026-10">
+      <input id="qYueFenEnd" type="month" value="2026-11">
+      <button class="btn btn-primary" onclick="search()">查询</button>
+      <button class="btn" onclick="resetQuery()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary" id="addBtn" onclick="openAdd()">录入业绩</button>
+    </div>
+
+    <div id="tableBox"><div class="loading">加载中…</div></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formModal">
+  <div class="modal">
+    <div class="modal-head"><span id="formTitle">录入业绩</span><span class="close" onclick="closeModal('formModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-err" id="formErr"></div>
+      <div class="form-row"><label>员工 *</label><select id="fYuangong"></select></div>
+      <div class="form-row"><label>统计月份 *</label><input id="fYueFen" type="month" value="2026-11"></div>
+      <div class="form-row"><label>销售额（元）*</label><input id="fShouE" type="number" min="0" step="0.01"></div>
+      <div class="form-row" id="liangRow"><label id="liangLabel">销量 *</label><input id="fXiaoLiang" type="number" min="0" step="0.01"></div>
+      <div class="form-row"><label>毛利（元）*</label><input id="fMaoLi" type="number" min="0" step="0.01"></div>
+      <div class="form-row"><label>备注</label><input id="fBeiZhu"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveForm()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script>
+var state = {ye: 1, daXiao: 10, total: 0, tab: 'sp', editId: null};
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.getElementById('tabSp').className = 'btn' + (tab === 'sp' ? ' btn-primary' : '');
+  document.getElementById('tabFsp').className = 'btn' + (tab === 'fsp' ? ' btn-primary' : '');
+  document.getElementById('tabHz').className = 'btn' + (tab === 'hz' ? ' btn-primary' : '');
+  document.getElementById('addBtn').style.display = (tab === 'hz') ? 'none' : '';
+  document.getElementById('exportBtn').style.display = (tab === 'hz') ? '' : 'none';
+  document.getElementById('liangLabel').textContent = (tab === 'sp') ? '销量（升）*' : '销量（件）*';
+  search();
+}
+
+function loadOptions() {
+  api('/yuangong/options').then(function (d) {
+    var sel = document.getElementById('fYuangong');
+    sel.innerHTML = '';
+    d.data.yuangong.forEach(function (y) {
+      sel.innerHTML += '<option value="' + y.yuangong_id + '">' +
+        y.ming_cheng + '（' + y.gong_hao + '）</option>';
+    });
+  });
+}
+
+function loadStats() {
+  api('/yeji/total?yueFenStart=2026-10&yueFenEnd=2026-11').then(function (d) {
+    var bar = document.getElementById('statBar');
+    bar.innerHTML = '';
+    function card(num, lbl) {
+      var div = document.createElement('div');
+      div.className = 'stat-card';
+      div.innerHTML = '<div class="num">' + money(num) + '</div><div class="lbl">' + lbl + '</div>';
+      bar.appendChild(div);
+    }
+    var sp = 0, fsp = 0;
+    d.data.forEach(function (m) { sp += m.sp_xiao_shou_e; fsp += m.fsp_xiao_shou_e; });
+    card(sp, '区间油品销售额');
+    card(fsp, '区间非油品销售额');
+    card(sp + fsp, '区间合计销售额');
+  });
+}
+
+function search() {
+  state.ye = 1;
+  var box = document.getElementById('tableBox');
+  box.innerHTML = '<div class="loading">加载中…</div>';
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    gangweiId: document.getElementById('qGangwei').value,
+    yueFenStart: document.getElementById('qYueFenStart').value,
+    yueFenEnd: document.getElementById('qYueFenEnd').value,
+    ye: state.ye,
+    daXiao: state.daXiao
+  };
+  if (state.tab === 'hz') {
+    api('/yeji/huizong?' + new URLSearchParams(p)).then(function (d) {
+      renderHz(d.data);
+    });
+    return;
+  }
+  var lei = state.tab === 'sp' ? 'shangpin' : 'feishangpin';
+  api('/yeji/' + varlei + '/list?' + new URLSearchParams(p)).then(function (d) {
+    state.total = d.data.total;
+    if (!d.data.list.length) {
+      box.innerHTML = '<div class="empty">没有符合条件的业绩记录</div>';
+      renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; search(); });
+      return;
+    }
+    var isSp = state.tab === 'sp';
+    var html = '<table><tr><th>月份</th><th>姓名</th><th>工号</th><th>岗位</th>' +
+      '<th>销售额</th><th>销量</th><th>毛利</th><th>备注</th><th>操作</th></tr>';
+    d.data.list.forEach(function (it) {
+      html += '<tr><td>' + it.yue_fen + '</td><td>' + it.ming_cheng + '</td>' +
+        '<td>' + it.gong_hao + '</td><td>' + it.gangwei_name + '</td>' +
+        '<td>' + money(it.xiao_shou_e) + '</td><td>' + it.xiao_liang + '</td>' +
+        '<td>' + money(it.mao_li) + '</td><td>' + (it.bei_zhu || '-') + '</td>' +
+        '<td class="op">' +
+        '<button class="btn btn-sm" onclick="openEdit(' + it.record_id + ')">编辑</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="delRec(' + it.record_id + ')">删除</button>' +
+        '</td></tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    renderPager(state.total, state.ye, state.daXiao, function (p) { state.ye = p; search(); });
+  });
+}
+
+function renderHz(items) {
+  var box = document.getElementById('tableBox');
+  document.getElementById('pager').innerHTML = '';
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">该条件下没有业绩数据</div>';
+    return;
+  }
+  var html = '<table><tr><th>姓名</th><th>工号</th><th>月份</th>' +
+    '<th>油品销售额</th><th>非油品销售额</th><th>合计销售额</th><th>环比</th><th>同比</th></tr>';
+  items.forEach(function (it) {
+    html += '<tr><td>' + it.ming_cheng + '</td><td>' + it.gong_hao + '</td><td>' +
+      it.yue_fen + '</td>' +
+      '<td>' + money(it.sp_xiao_shou_e) + '</td>' +
+      '<td>' + money(it.fsp_xiao_shou_e) + '</td>' +
+      '<td>' + money(it.he_ji) + '</td>' +
+      '<td>' + (it.huBi === null ? '-' : money(it.huBi)) + '</td>' +
+      '<td>' + (it.tongBi === null ? '-' : money(it.tongBi)) + '</td></tr>';
+  });
+  html += '</table>';
+  box.innerHTML = html;
+}
+
+function resetQuery() {
+  ['qMingCheng', 'qYueFenStart', 'qYueFenEnd'].forEach(function (id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('qGangwei').value = '';
+  search();
+}
+
+function openAdd() {
+  state.editId = null;
+  document.getElementById('formTitle').textContent = '录入业绩';
+  document.getElementById('fYueFen').value = document.getElementById('qYueFenEnd').value || '2026-11';
+  document.getElementById('fShouE').value = '';
+  document.getElementById('fXiaoLiang').value = '';
+  document.getElementById('fMaoLi').value = '';
+  document.getElementById('fBeiZhu').value = '';
+  document.getElementById('formErr').textContent = '';
+  openModal('formModal');
+}
+
+function openEdit(id) {
+  var lei = state.tab === 'sp' ? 'shangpin' : 'feishangpin';
+  api('/yeji/' + lei + '/list?ye=1&daXiao=100').then(function (d) {
+    var rec = d.data.list.find(function (r) { return r.record_id === id; });
+    if (!rec) { toast('记录不存在', true); return; }
+    state.editId = rec.record_id;
+    document.getElementById('formTitle').textContent = '编辑业绩';
+    document.getElementById('fYueFen').value = rec.yue_fen;
+    document.getElementById('fShouE').value = rec.xiao_shou_e;
+    document.getElementById('fXiaoLiang').value = rec.xiao_liang;
+    document.getElementById('fMaoLi').value = rec.mao_li;
+    document.getElementById('fBeiZhu').value = rec.bei_zhu || '';
+    document.getElementById('formErr').textContent = '';
+    openModal('formModal');
+  });
+}
+
+function saveForm() {
+  var lei = state.tab === 'sp' ? 'shangpin' : 'feishangpin';
+  var data = {
+    yuangong_id: document.getElementById('fYuangong').value,
+    yue_fen: document.getElementById('fYueFen').value,
+    xiao_shou_e: document.getElementById('fShouE').value,
+    xiao_liang: document.getElementById('fXiaoLiang').value,
+    mao_li: document.getElementById('fMaoLi').value,
+    bei_zhu: document.getElementById('fBeiZhu').value,
+    record_id: state.editId
+  };
+  var url = state.editId ? '/yeji/' + lei + '/update' : '/yeji/' + lei + '/add';
+  api(url, {method: 'POST', body: JSON.stringify(data)}).then(function (d) {
+    if (d.ok) {
+      toast(state.editId ? '修改成功' : '录入成功');
+      closeModal('formModal');
+      search();
+      loadStats();
+    } else {
+      document.getElementById('formErr').textContent = d.msg;
+    }
+  });
+}
+
+function delRec(id) {
+  var lei = state.tab === 'sp' ? 'shangpin' : 'feishangpin';
+  confirmBox('确定删除这条业绩记录？', function () {
+    api('/yeji/' + lei + '/delete', {method: 'POST', body: JSON.stringify({record_id: id})})
+      .then(function (d) {
+        toast(d.msg, !d.ok);
+        if (d.ok) { search(); loadStats(); }
+      });
+  });
+}
+
+function doExport() {
+  var p = {
+    mingCheng: document.getElementById('qMingCheng').value.trim(),
+    gangweiId: document.getElementById('qGangwei').value,
+    yueFenStart: document.getElementById('qYueFenStart').value,
+    yueFenEnd: document.getElementById('qYueFenEnd').value
+  };
+  var qs = new URLSearchParams(p).toString();
+  var a = document.createElement('a');
+  a.href = '/yeji/daochu?' + qs;
+  a.download = '绩效数据.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function tuichu() {
+  api('/tuichu', {method: 'POST'}).then(function () {
+    location.href = '/login.html';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  fetch('/user/current').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.data) document.getElementById('whoName').textContent = '当前：' + d.data.userName;
+  });
+  loadOptions();
+  loadStats();
+  search();
+});
+</script>
+</body>
+</html>

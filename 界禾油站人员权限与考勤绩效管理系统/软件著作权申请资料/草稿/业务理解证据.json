@@ -1,0 +1,60 @@
+{
+  "software_name": "界禾油站人员权限与考勤绩效管理系统",
+  "project_root": "D:\\Desktop\\软著\\12.4\\界禾油站人员权限与考勤绩效管理系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 11,
+      "headings": [],
+      "opening": "flask =3.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "界禾油站人员权限与考勤绩效管理系统",
+    "software_name_candidate": "界禾油站人员权限与考勤绩效管理系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "check service",
+      "gangwei service",
+      "home service",
+      "juese service",
+      "kaoqin service",
+      "quanxian service",
+      "shezhi service",
+      "user service",
+      "yeji service",
+      "yuangong service",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/check_service.py",
+      "app/services/gangwei_service.py",
+      "app/services/home_service.py",
+      "app/services/juese_service.py",
+      "app/services/kaoqin_service.py",
+      "app/services/quanxian_service.py",
+      "app/services/shezhi_service.py",
+      "app/services/user_service.py",
+      "app/services/yeji_service.py",
+      "app/services/yuangong_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

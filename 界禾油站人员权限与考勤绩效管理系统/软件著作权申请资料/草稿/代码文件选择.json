@@ -1,0 +1,562 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.4\\界禾油站人员权限与考勤绩效管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 0,
+  "estimated_selected_pages": 0,
+  "estimated_all_candidate_lines": 5946,
+  "estimated_all_candidate_pages": 119,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 13,
+      "material_line_count": 7,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "程序入口，创建应用并以 waitress 启动、端口顺延"
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/check.py",
+      "selected": true,
+      "line_count": 14,
+      "material_line_count": 9,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "档案核查路由，实现完整性核查与离职遗留事项查询"
+    },
+    {
+      "path": "app/routers/denglu.py",
+      "selected": true,
+      "line_count": 75,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录路由，实现账号密码校验、会话写入与连错锁定"
+    },
+    {
+      "path": "app/routers/gangwei.py",
+      "selected": true,
+      "line_count": 84,
+      "material_line_count": 65,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "岗位路由，实现岗位增删改查与统计"
+    },
+    {
+      "path": "app/routers/health.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 11,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "健康检查路由，返回数据库连通状态"
+    },
+    {
+      "path": "app/routers/home.py",
+      "selected": true,
+      "line_count": 14,
+      "material_line_count": 9,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "首页路由，返回系统概况统计"
+    },
+    {
+      "path": "app/routers/juese.py",
+      "selected": true,
+      "line_count": 130,
+      "material_line_count": 97,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "角色路由，实现角色增删改查、权限点分配与员工挂载"
+    },
+    {
+      "path": "app/routers/kaoqin.py",
+      "selected": true,
+      "line_count": 170,
+      "material_line_count": 122,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "考勤路由，实现上下班打卡、补卡、查询与月度汇总"
+    },
+    {
+      "path": "app/routers/quanxian.py",
+      "selected": true,
+      "line_count": 106,
+      "material_line_count": 78,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "权限点路由，实现权限点增删改查与按模块统计"
+    },
+    {
+      "path": "app/routers/shezhi.py",
+      "selected": true,
+      "line_count": 36,
+      "material_line_count": 26,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "系统设置路由，实现打卡阈值与系统名称维护"
+    },
+    {
+      "path": "app/routers/user.py",
+      "selected": true,
+      "line_count": 51,
+      "material_line_count": 37,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "用户路由，实现当前用户信息、改密与会话管理"
+    },
+    {
+      "path": "app/routers/yeji.py",
+      "selected": true,
+      "line_count": 257,
+      "material_line_count": 208,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "业绩路由，实现油品与非油品业绩录入、汇总与CSV导出"
+    },
+    {
+      "path": "app/routers/yuangong.py",
+      "selected": true,
+      "line_count": 194,
+      "material_line_count": 149,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "员工档案路由，实现档案增删改查、角色分配与详情"
+    },
+    {
+      "path": "app/services/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/services/check_service.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 77,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "档案核查服务，实现档案完整性与离职遗留事项"
+    },
+    {
+      "path": "app/services/gangwei_service.py",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 85,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "岗位服务，实现岗位校验与增删改查"
+    },
+    {
+      "path": "app/services/home_service.py",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 54,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/services/juese_service.py",
+      "selected": true,
+      "line_count": 139,
+      "material_line_count": 101,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "角色服务，实现角色校验、权限点覆盖式保存与生效权限查询"
+    },
+    {
+      "path": "app/services/kaoqin_service.py",
+      "selected": true,
+      "line_count": 245,
+      "material_line_count": 181,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "考勤服务，实现打卡状态判定、补卡重算与月度汇总"
+    },
+    {
+      "path": "app/services/quanxian_service.py",
+      "selected": true,
+      "line_count": 128,
+      "material_line_count": 94,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "权限点服务，实现权限点校验与按模块分组"
+    },
+    {
+      "path": "app/services/shezhi_service.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 25,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "设置服务，实现阈值与系统名称保存"
+    },
+    {
+      "path": "app/services/user_service.py",
+      "selected": true,
+      "line_count": 51,
+      "material_line_count": 39,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "用户服务，实现登录记录与会话辅助"
+    },
+    {
+      "path": "app/services/yeji_service.py",
+      "selected": true,
+      "line_count": 238,
+      "material_line_count": 184,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "业绩服务，实现业绩校验、绩效汇总与环比同比计算"
+    },
+    {
+      "path": "app/services/yuangong_service.py",
+      "selected": true,
+      "line_count": 332,
+      "material_line_count": 253,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "员工服务，实现档案校验、详情与角色分配"
+    },
+    {
+      "path": "app/dao/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/gangwei_dao.py",
+      "selected": true,
+      "line_count": 136,
+      "material_line_count": 106,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "岗位数据访问，实现岗位查询与引用计数"
+    },
+    {
+      "path": "app/dao/juese_dao.py",
+      "selected": true,
+      "line_count": 169,
+      "material_line_count": 129,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "角色数据访问，实现角色、权限点与员工挂载查询"
+    },
+    {
+      "path": "app/dao/kaoqin_dao.py",
+      "selected": true,
+      "line_count": 205,
+      "material_line_count": 160,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "考勤数据访问，实现打卡记录查询与月度汇总"
+    },
+    {
+      "path": "app/dao/quanxian_dao.py",
+      "selected": true,
+      "line_count": 165,
+      "material_line_count": 128,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "权限点数据访问，实现权限点查询与引用计数"
+    },
+    {
+      "path": "app/dao/shezhi_dao.py",
+      "selected": true,
+      "line_count": 63,
+      "material_line_count": 50,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "设置数据访问，实现设置项读写"
+    },
+    {
+      "path": "app/dao/user_dao.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 37,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "用户数据访问，实现账号查询与登录记录"
+    },
+    {
+      "path": "app/dao/yeji_dao.py",
+      "selected": true,
+      "line_count": 377,
+      "material_line_count": 325,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "业绩数据访问，实现油品与非油品业绩查询与汇总"
+    },
+    {
+      "path": "app/dao/yuangong_dao.py",
+      "selected": true,
+      "line_count": 352,
+      "material_line_count": 283,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "员工数据访问，实现档案查询、角色分配与统计"
+    },
+    {
+      "path": "app/static/gangwei.html",
+      "selected": false,
+      "line_count": 197,
+      "material_line_count": 186,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": false,
+      "line_count": 78,
+      "material_line_count": 65,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/juese.html",
+      "selected": false,
+      "line_count": 220,
+      "material_line_count": 206,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/kaoqin.html",
+      "selected": true,
+      "line_count": 334,
+      "material_line_count": 312,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "考勤打卡页，实现上下班打卡、补卡与月度汇总"
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 47,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录页，实现账号密码输入与登录交互"
+    },
+    {
+      "path": "app/static/quanxian.html",
+      "selected": false,
+      "line_count": 200,
+      "material_line_count": 189,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/yeji.html",
+      "selected": true,
+      "line_count": 288,
+      "material_line_count": 270,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "业绩统计页，实现油品非油品录入、汇总与导出"
+    },
+    {
+      "path": "app/static/yuangong.html",
+      "selected": true,
+      "line_count": 295,
+      "material_line_count": 278,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "员工档案页，实现档案查询、新增编辑与角色分配"
+    },
+    {
+      "path": "app/static/css/app.css",
+      "selected": false,
+      "line_count": 315,
+      "material_line_count": 288,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/__init__.py",
+      "selected": true,
+      "line_count": 106,
+      "material_line_count": 85,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "应用工厂，注册蓝图、页面白名单与登录拦截"
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 49,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "权限鉴权，实现会话校验、权限点判断与系统管理员放行"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 115,
+      "material_line_count": 79,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "通用工具，实现分页、日期、金额等共用函数"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 68,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库模块，实现建库、迁移与连接管理"
+    },
+    {
+      "path": "app/enums.py",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 47,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "枚举映射，实现状态、模块等到中文标签"
+    },
+    {
+      "path": "app/export.py",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 33,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "导出模块，实现带BOM的CSV生成与百分比计算"
+    },
+    {
+      "path": "app/idcard.py",
+      "selected": true,
+      "line_count": 61,
+      "material_line_count": 46,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "身份证解析，实现校验位与出生日期提取"
+    },
+    {
+      "path": "app/util.py",
+      "selected": true,
+      "line_count": 225,
+      "material_line_count": 155,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "通用工具，实现时间解析与月份推算"
+    },
+    {
+      "path": "app/validators.py",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 107,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "校验器，实现手机号、身份证、金额等校验"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 131,
+      "material_line_count": 102,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库脚本（建表与初始数据），按用户要求从代码鉴别材料去除"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 95,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库脚本（建表与初始数据），按用户要求从代码鉴别材料去除"
+    }
+  ],
+  "confirmation_note": "用户确认代码文件选择：41个文件、4865行、约97页，取前30页+后30页=60页，覆盖全部8项功能，无需修改。",
+  "confirmed_at": "2026-12-04T14:23:21+00:00"
+}
