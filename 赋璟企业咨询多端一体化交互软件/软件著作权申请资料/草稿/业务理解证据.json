@@ -1,0 +1,74 @@
+{
+  "software_name": "赋璟企业咨询多端一体化交互软件",
+  "project_root": "D:\\Desktop\\软著\\12.7\\赋璟 企业咨询多端一体化交互软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "all_out.txt",
+      "size": 17966,
+      "headings": [],
+      "opening": "ÿþp\u0000y\u0000t\u0000h\u0000o\u0000n\u0000 \u0000:\u0000 \u0000E\u0000R\u0000R\u0000O\u0000R\u0000:\u0000 \u0000 \u0000 \u0000 \u0000E\u0000x\u0000c\u0000e\u0000p\u0000t\u0000i\u0000o\u0000n\u0000 \u0000i\u0000n\u0000 \u0000A\u0000S\u0000G\u0000I\u0000 \u0000a\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000@b(WMOn \u0000L:\u00001\u0000 \u0000W[&{:\u0000 \u00001\u0000 \u0000 \u0000+\u0000 \u0000p\u0000y\u0000t\u0000h\u0000o\u0000n\u0000 \u0000-\u0000u\u0000 \u0000t\u0000e\u0000s\u0000t\u0000 \u0000a\u0000p\u0000i\u0000.\u0000p\u0000y\u0000 \u0000 \u0000 \u0000 \u0000a\u0000l\u0000l\u0000 \u0000o\u0000u\u0000t\u0000.\u0000t\u0000x\u0000t\u0000;\u0000 \u0000(\u0000G\u0000e\u0000t\u0000-\u0000I\u0000t\u0000e\u0000m\u0000 \u0000a\u0000l\u0000l\u0000 \u0000o\u0000u\u0000t\u0000.\u0000t\u0000x\u0000t\u0000)\u0000.\u0000L\u0000e\u0000n\u0000g\u0000t\u0000h\u0000;\u0000 \u0000 \u0000.\u0000.\u0000.\u0000 \u0000 \u0000+\u0000 \u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000~\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000+\u0000 \u0000C\u0000a\u0000t\u0000e\u0000g\u0000o\u0000r\u0000y\u0000I\u0000n\u0000f\u0000o\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000:\u0000 \u0000N\u0000o\u0000t\u0000S\u0000p\u0000e\u0000c\u0000i\u0000f\u0000i\u0000e\u0000d\u0000:\u0000 \u0000(\u0000E\u0000R\u0000R\u0000O\u0000R\u0000:\u0000 \u0000 \u0000 \u0000 \u0000E\u0000x\u0000c\u0000e\u0000p\u0000t\u0000i\u0000o\u0000n\u0000 \u0000i\u0000n\u0000 \u0000A\u0000S\u0000G\u0000I\u0000 \u0000a\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000:\u0000S\u0000t\u0000r\u0000i\u0000n\u0000g\u0000)\u0000 \u0000[\u0000]\u0000,\u0000 \u0000R\u0000e\u0000m\u0000o\u0000t\u0000e\u0000E\u0000x\u0000c\u0000e\u0000p\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000+\u0000 \u0000F\u0000u\u0000l\u0000l\u0000y\u0000Q\u0000u\u0000a\u0000l\u0000i\u0000f\u0000i\u0000e\u0000d\u0000E\u0000r\u0000r\u0000o\u0000r\u0000I\u0000d\u0000 \u0000:\u0000 \u0000N\u0000a\u0000t\u0000i\u0000v\u0000e\u0000C\u0000o\u0000m\u0000m\u0000a\u0000n\u0000d\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000 \u0000 \u0000 \u0000 \u0000T\u0000r\u0000a\u0000c\u0000e\u0000b\u0000a\u0000c\u0000k\u0000 \u0000(\u0000m\u0000o\u0000s\u0000t\u0000 \u0000r\u0000e\u0000c\u0000e\u0000n\u0000t\u0000 \u0000c\u0000a\u0000l\u0000l\u0000 \u0000l\u0000a\u0000s\u0000t\u0000)\u0000:\u0000 \u0000 \u0000 \u0000 \u0000F\u0000i\u0000l\u0000e\u0000 \u0000\"\u0000D\u0000:\u0000\\\u0000d\u0000e\u0000v\u0000e\u0000l\u0000o\u0000p\u0000\\\u0000P\u0000y\u0000t\u0000h\u0000o\u0000n\u00003\u00001\u00002\u0000\\\u0000L\u0000i\u0000b\u0000\\\u0000s\u0000i\u0000t\u0000e\u0000-\u0000p\u0000a\u0000c\u0000k\u0000a\u0000g\u0000e\u0000s\u0000\\\u0000u\u0000v\u0000i\u0000c\u0000o\u0000r\u0000n\u0000\\\u0000p\u0000r\u0000o\u0000t\u0000o\u0000c\u0000o\u0000l\u0000"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 16,
+      "headings": [],
+      "opening": "fastapi uvicorn"
+    },
+    {
+      "path": "test_result.txt",
+      "size": 9501,
+      "headings": [],
+      "opening": "PASS 登录-正常 {\"ok\": true, \"msg\": \"登录成功\", \"token\": \"tk 1 1\", \"user\": {\"id\": 1, \"username\": \"qiye admin\", \"qiye\": \"杭州赋璟科技有限公司\"}} PASS 登录-密码错误 {\"ok\": false, \"msg\": \"密码不对，再试一次\"} PASS 登录-账号不存在 {\"ok\": false, \"msg\": \"这个账号不存在，请先注册或联系管理员\"} PASS 当前用户 {\"ok\": true, \"user\": {\"id\": 1, \"username\": \"qiye admin\", \"phone\": \"13800000001\", \"password\": \"123456\", \"qiye\": \"杭州赋璟科技有限公司\", \"zhuangtai\": 1, \"shebei\": \"网页端\", \"l PASS 用户列表 {\"list\": [{\"id\": 5, \"username\": \"zhangsan test\", \"phone\": \"13800000005\", \"password\": \"123456\", \"qiye\": \"杭州赋璟科技有限公司\", \"zhuangtai\": 0, \"shebei\": \"H5\", \"last login PASS 新增用户-手机号重复 {\"ok\": false, \"msg\": \"这个手机号已经注册过了\"} PASS 新增用户-正常 {\"ok\": true, \"msg\": \"用户添加成功\", \"id\": 17} PASS 新增用户-手机号格式错 {\"ok\": false, \"msg\": \"手机号必须是 11 位数字\"} PASS 编辑用户 {\"ok\": true, \"msg\": \"用户已更新\"} PASS 停用用户 {\"ok\": true, \"msg\": \"用户已停用\"} PASS 停用后再停 {\"ok\": false, \"msg\": \"这个用户已经是停用状态了\"} PASS 重置密码校验 {\"ok\": false, \"msg\": \"用户已停用，重置了"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "赋璟 企业咨询多端一体化交互软件",
+    "software_name_candidate": "赋璟 企业咨询多端一体化交互软件",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "dangan service",
+      "denglu service",
+      "duan service",
+      "guwen service",
+      "huihua service",
+      "jilu service",
+      "jindu service",
+      "overview service",
+      "tongji service",
+      "tuisong service",
+      "xiaoxi service",
+      "yonghu service"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/dangan_service.py",
+      "app/services/denglu_service.py",
+      "app/services/duan_service.py",
+      "app/services/guwen_service.py",
+      "app/services/huihua_service.py",
+      "app/services/jilu_service.py",
+      "app/services/jindu_service.py",
+      "app/services/overview_service.py",
+      "app/services/tongji_service.py",
+      "app/services/tuisong_service.py",
+      "app/services/xiaoxi_service.py",
+      "app/services/yonghu_service.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

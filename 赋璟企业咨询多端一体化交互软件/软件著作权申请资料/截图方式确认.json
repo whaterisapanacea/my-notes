@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "浏览器自动化截图：由主会话代为执行（子会话环境无浏览器工具），12 张功能块截图已提供至 用户截图/，按模块整理后嵌入操作手册",
+  "confirmed_at": "2026-12-07T09:41:48+00:00"
+}

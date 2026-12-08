@@ -1,0 +1,692 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.7\\赋璟 企业咨询多端一体化交互软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 5504,
+  "estimated_selected_pages": 111,
+  "estimated_all_candidate_lines": 6157,
+  "estimated_all_candidate_pages": 124,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 36,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "FastAPI 入口：路由注册、静态托管与启动建库，是理解软件运行逻辑的第一份源码"
+    },
+    {
+      "path": "app/routers/dangan.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 42,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/denglu.py",
+      "selected": true,
+      "line_count": 54,
+      "material_line_count": 31,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/duan.py",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/guwen.py",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 35,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/huihua.py",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 63,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/jilu.py",
+      "selected": true,
+      "line_count": 53,
+      "material_line_count": 32,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/jindu.py",
+      "selected": true,
+      "line_count": 87,
+      "material_line_count": 51,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/overview.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 9,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/tongji.py",
+      "selected": true,
+      "line_count": 75,
+      "material_line_count": 40,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/tuisong.py",
+      "selected": true,
+      "line_count": 73,
+      "material_line_count": 41,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/xiaoxi.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 54,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/routers/yonghu.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 43,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由层：把页面请求分发到对应服务，是各功能模块的接口入口"
+    },
+    {
+      "path": "app/services/dangan_service.py",
+      "selected": true,
+      "line_count": 123,
+      "material_line_count": 94,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/denglu_service.py",
+      "selected": true,
+      "line_count": 132,
+      "material_line_count": 102,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/duan_service.py",
+      "selected": true,
+      "line_count": 70,
+      "material_line_count": 47,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/guwen_service.py",
+      "selected": true,
+      "line_count": 108,
+      "material_line_count": 88,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/huihua_service.py",
+      "selected": true,
+      "line_count": 276,
+      "material_line_count": 222,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/jilu_service.py",
+      "selected": true,
+      "line_count": 159,
+      "material_line_count": 130,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/jindu_service.py",
+      "selected": true,
+      "line_count": 240,
+      "material_line_count": 197,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/overview_service.py",
+      "selected": true,
+      "line_count": 61,
+      "material_line_count": 55,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/tongji_service.py",
+      "selected": true,
+      "line_count": 214,
+      "material_line_count": 173,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/tuisong_service.py",
+      "selected": true,
+      "line_count": 173,
+      "material_line_count": 139,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/xiaoxi_service.py",
+      "selected": true,
+      "line_count": 246,
+      "material_line_count": 201,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/services/yonghu_service.py",
+      "selected": true,
+      "line_count": 123,
+      "material_line_count": 94,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "服务层：承担业务校验、状态机流转与规则判断，功能实现的核心"
+    },
+    {
+      "path": "app/dao/dangan_dao.py",
+      "selected": true,
+      "line_count": 145,
+      "material_line_count": 128,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/duan_dao.py",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 106,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/guwen_dao.py",
+      "selected": true,
+      "line_count": 161,
+      "material_line_count": 139,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/huihua_dao.py",
+      "selected": true,
+      "line_count": 271,
+      "material_line_count": 235,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/jilu_dao.py",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 95,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/jindu_dao.py",
+      "selected": true,
+      "line_count": 200,
+      "material_line_count": 174,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/tongji_dao.py",
+      "selected": true,
+      "line_count": 225,
+      "material_line_count": 180,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/tuisong_dao.py",
+      "selected": true,
+      "line_count": 161,
+      "material_line_count": 136,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/xiaoxi_dao.py",
+      "selected": true,
+      "line_count": 226,
+      "material_line_count": 192,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/dao/yonghu_dao.py",
+      "selected": true,
+      "line_count": 157,
+      "material_line_count": 134,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层：统一封装 SQLite 查询与写入，保证数据口径一致"
+    },
+    {
+      "path": "app/models/dangan.py",
+      "selected": true,
+      "line_count": 13,
+      "material_line_count": 11,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/denglu.py",
+      "selected": true,
+      "line_count": 12,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/duan.py",
+      "selected": true,
+      "line_count": 11,
+      "material_line_count": 9,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/guwen.py",
+      "selected": true,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/huihua.py",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 17,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/jilu.py",
+      "selected": true,
+      "line_count": 5,
+      "material_line_count": 3,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/jindu.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 13,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/tuisong.py",
+      "selected": true,
+      "line_count": 11,
+      "material_line_count": 9,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/xiaoxi.py",
+      "selected": true,
+      "line_count": 15,
+      "material_line_count": 11,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/models/yonghu.py",
+      "selected": true,
+      "line_count": 15,
+      "material_line_count": 11,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "请求体模型：定义各功能接口的输入结构"
+    },
+    {
+      "path": "app/static/dangan.html",
+      "selected": true,
+      "line_count": 197,
+      "material_line_count": 183,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/guwen.html",
+      "selected": true,
+      "line_count": 178,
+      "material_line_count": 164,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/huihua.html",
+      "selected": true,
+      "line_count": 414,
+      "material_line_count": 375,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": true,
+      "line_count": 138,
+      "material_line_count": 116,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/jilu.html",
+      "selected": true,
+      "line_count": 136,
+      "material_line_count": 124,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/jindu.html",
+      "selected": true,
+      "line_count": 182,
+      "material_line_count": 167,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 76,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端公共脚本：接口调用、提示与分页，各页面交互的基础"
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": true,
+      "line_count": 51,
+      "material_line_count": 51,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/tuisong.html",
+      "selected": true,
+      "line_count": 192,
+      "material_line_count": 177,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/yonghu.html",
+      "selected": true,
+      "line_count": 213,
+      "material_line_count": 195,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "功能页面源码：呈现该模块的界面、控件与交互流程，与操作手册对应"
+    },
+    {
+      "path": "app/static/css/style.css",
+      "selected": false,
+      "line_count": 334,
+      "material_line_count": 302,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "纯样式文件，不承载业务逻辑，鉴别价值低于页面与后端源码"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 106,
+      "material_line_count": 72,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "分页、校验与通用工具，服务层与路由共用的基础逻辑"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 34,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "SQLite 连接、建库与数据文件定位，数据库层入口"
+    },
+    {
+      "path": "app/util.py",
+      "selected": true,
+      "line_count": 152,
+      "material_line_count": 99,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "枚举、校验、状态机与完成率等核心业务规则集中地"
+    },
+    {
+      "path": "check_db.py",
+      "selected": false,
+      "line_count": 30,
+      "material_line_count": 22,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "测试辅助脚本，不属于登记软件功能实现"
+    },
+    {
+      "path": "clean_test_data.py",
+      "selected": false,
+      "line_count": 12,
+      "material_line_count": 11,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "测试数据清理脚本，不属于登记软件功能实现"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 66,
+      "material_line_count": 57,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "初始演示数据插入脚本，属数据而非功能实现"
+    },
+    {
+      "path": "probe_bugs.py",
+      "selected": false,
+      "line_count": 36,
+      "material_line_count": 29,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "缺陷探针脚本，测试遗留，不属于功能实现"
+    },
+    {
+      "path": "probe_server.py",
+      "selected": false,
+      "line_count": 22,
+      "material_line_count": 20,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "服务探针脚本，测试遗留，不属于功能实现"
+    },
+    {
+      "path": "probe_topic.py",
+      "selected": false,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "主题探针脚本，测试遗留，不属于功能实现"
+    },
+    {
+      "path": "probe_topic2.py",
+      "selected": false,
+      "line_count": 17,
+      "material_line_count": 13,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "主题探针脚本，测试遗留，不属于功能实现"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 148,
+      "material_line_count": 120,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户指定去掉建表脚本，不进入代码鉴别材料"
+    }
+  ],
+  "confirmation_note": "用户确认代码抽取清单：58 个入选文件（后端路由/服务/数据访问/模型 + 前端页面与公共脚本），schema.sql 按用户要求移出入选，其余排除项（style.css、data.sql、测试与探针脚本）不变",
+  "confirmed_at": "2026-12-07T09:25:35+00:00"
+}
