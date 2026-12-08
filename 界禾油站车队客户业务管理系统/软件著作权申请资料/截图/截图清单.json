@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "screenshots": [
+    {
+      "route": "/",
+      "url": "http://localhost:8090/",
+      "path": "软件著作权申请资料\\截图\\home.png",
+      "capture": "element:body"
+    }
+  ],
+  "errors": []
+}

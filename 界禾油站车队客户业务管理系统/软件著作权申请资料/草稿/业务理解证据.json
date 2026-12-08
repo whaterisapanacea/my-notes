@@ -1,0 +1,113 @@
+{
+  "software_name": "界禾油站车队客户业务管理系统",
+  "project_root": "D:\\Desktop\\软著\\12.8\\界禾油站车队客户业务管理系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "README.md",
+      "size": 2708,
+      "headings": [
+        "界禾油站车队客户业务管理系统",
+        "运行要求",
+        "启动",
+        "演示账号",
+        "数据说明",
+        "功能与接口",
+        "业务规则要点"
+      ],
+      "opening": "界禾油站车队客户业务管理系统 面向车队企业客户的加油业务管控系统：车队档案、车辆与加油权限、加油记录、账单生成、开票管理、额度管理与消费统计。 运行要求 - Python 3.10 及以上（本机 3.12 验证通过） - 依赖见 requirements.txt （FastAPI + uvicorn，仅此两个） 启动 方式一：双击 start.bat （自动装依赖、端口被占用自动顺延、打开浏览器） 方式二：命令行 浏览器访问 http://localhost:8080 演示账号 - admin / admin123（管理员） - operator / 123456（操作员） 数据说明 - SQLite 数据文件首次启动自动生成在 data/app.db ，无需安装数据库服务 - 建表脚本 schema.sql 、初始数据 data.sql ，重启不重复建表插入 - 删除 data/ 目录即可重置全部数据 功能与接口 模块 页面 主要接口 --- --- --- 登录 login.html /denglu/login、/denglu/logout、/denglu/me、/denglu/check 车队档案 chedui.html /chedui/list、/add、/update、/delete、/detail、/export.csv 车辆管理 cheliang.html /cheliang/list、/add、/update、/delete、/detail、/batch quanxian、/diaoBo 加油记录 jiayou.html /jiayou/list、/add、/delete、/export.csv 账单管理 zhangdan.html /zhangdan/list、/generate、/yugou、/confirm、/zuofei、/delete、/detail 开票管理 fapiao.html /fapiao/list、/add、/update、/chonghong、/delete、/export.csv 额度管理 eduo.html /eduo/lis"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 33,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0"
+    },
+    {
+      "path": "测试报告.md",
+      "size": 8181,
+      "headings": [
+        "测试报告 - 界禾油站车队客户业务管理系统",
+        "一、测试环境",
+        "二、接口测试结果",
+        "登录与会话（3/3 通过）",
+        "车队档案（10/10 通过）",
+        "车辆管理（9/9 通过）",
+        "加油记录（7/7 通过）",
+        "账单管理（12/12 通过）",
+        "开票管理（4/4 通过）",
+        "额度管理（3/3 通过）",
+        "消费统计（5/5 通过）",
+        "首页与通用（9/9 通过）",
+        "浏览器页面渲染验证（7/7 通过）",
+        "浏览器表单交互验证（通过 API 验证）",
+        "三、修复的问题",
+        "四、结论"
+      ],
+      "opening": "测试报告 - 界禾油站车队客户业务管理系统 一、测试环境 项目 内容 --- --- 项目路径 D:\\Desktop\\软著\\12.8\\界禾油站车队客户业务管理系统 技术栈 Python 3.12 + FastAPI + SQLite，原生 HTML/CSS/JS 前端 测试时间 2026-12-08 测试方式 接口测试（test api.py，62 个用例）+ 浏览器页面渲染验证 + 表单交互 API 验证 服务端口 8081（8080 被系统占用） 二、接口测试结果 共 62 个用例，全部通过，0 失败。覆盖登录鉴权、全部 CRUD、业务规则校验、边界拦截、统计查询、CSV 导出。 登录与会话（3/3 通过） 用例 请求 期望 实际 --- --- --- --- 登录成功 POST /denglu/login admin/admin123 ok=true, token 通过 错误密码被拒 POST /denglu/login admin/wrong ok=false 通过 未登录被拒 GET /chedui/list 无 token HTTP 401 通过 车队档案（10/10 通过） 用例 请求 期望 实际 --- --- --- --- 车队列表 GET /chedui/list total =3 通过 列表带关联计数 列表行 cheliang cnt/jiayou cnt/zhangdan cnt 有值 通过 按名称查询 ming cheng=顺达 total=1 通过 重复名称被拒 add 顺达物流车队 ok=false 通过 手机号格式校验 dian hua=12345 ok=false 通过 新增车队成功 add 测试车队甲 ok=true 通过 编辑车队成功 update 改等级为钻石 ok=true 通过 车队详情带额度 detail 返回 eduo 字段 有值 通过 有关联车队删除被拒 delete id=1 ok=false 通过 CSV 导出 GET /chedui/export.csv 200, 含表头 通过 车辆管理（9/9 通过） 用例"
+    },
+    {
+      "path": "需求确认.md",
+      "size": 4778,
+      "headings": [
+        "需求确认 - 界禾油站车队客户业务管理系统",
+        "一、功能清单",
+        "二、选型方案",
+        "三、校验与业务规则要点",
+        "四、代码量目标"
+      ],
+      "opening": "需求确认 - 界禾油站车队客户业务管理系统 一、功能清单 功能点 列表字段 查询条件 新增/编辑字段 删除规则 对应接口 对应页面 --- --- --- --- --- --- --- 登录 用户名、姓名、角色 用户名 用户名、密码、姓名、角色 不允许删除 /denglu/login、/denglu/logout、/denglu/check login.html 车队档案管理 车队名称、联系人、联系电话、信用代码、客户等级、开户行、状态、创建时间 车队名称、客户等级、状态 车队名称、联系人、电话、信用代码、地址、开户行、银行账号、客户等级、备注 有关联账单或消费记录时禁止删除 /chedui/list、/chedui/add、/chedui/update、/chedui/delete chedui.html 车辆管理 车牌号、车辆类型、司机姓名、司机电话、所属车队、加油权限状态 车牌号、所属车队、加油权限状态 车牌号、车辆类型、司机姓名、司机电话、所属车队、加油权限开关 有关联加油记录时禁止删除 /cheliang/list、/cheliang/add、/cheliang/update、/cheliang/delete cheliang.html 加油记录 车牌号、司机、加油时间、油品类型、金额、加油量、单价、网点、经办人 车牌号、所属车队、日期区间、油品类型 车牌号、加油时间、油品类型、金额、加油量、单价、网点、经办人 已计入账单的记录禁止删除 /jiayou/list、/jiayou/add、/jiayou/delete jiayou.html 账单生成 账单编号、所属车队、账单周期、应收金额、已开票金额、状态、生成时间 所属车队、账单周期、状态 按车队+周期自动汇总生成，可确认/作废 已开票的账单禁止删除 /zhangdan/list、/zhangdan/generate、/zhangdan/confirm、/zhangdan/delete、/zhangdan/detail zhangdan.html 开票管理 发票号码、所属车队、关联账单、发票类型、金额、开票"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "界禾油站车队客户业务管理系统",
+    "software_name_candidate": "界禾油站车队客户业务管理系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "caozuo service",
+      "chedui service",
+      "cheliang service",
+      "cross service",
+      "denglu service",
+      "eduo service",
+      "fapiao extra service",
+      "fapiao service",
+      "home service",
+      "jiayou service",
+      "tongji service",
+      "work service",
+      "zhangdan service"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/caozuo_service.py",
+      "app/services/chedui_service.py",
+      "app/services/cheliang_service.py",
+      "app/services/cross_service.py",
+      "app/services/denglu_service.py",
+      "app/services/eduo_service.py",
+      "app/services/fapiao_extra_service.py",
+      "app/services/fapiao_service.py",
+      "app/services/home_service.py",
+      "app/services/jiayou_service.py",
+      "app/services/tongji_service.py",
+      "app/services/work_service.py",
+      "app/services/zhangdan_service.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}
