@@ -1,0 +1,137 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.6\\茶人圈茶叶供应链管理系统",
+  "project_name": "茶人圈茶叶供应链管理系统",
+  "software_name_candidate": "茶人圈茶叶供应链管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 69,
+    "line_count": 7708,
+    "total_file_count": 69,
+    "total_line_count": 7708,
+    "code_line_count": 5941,
+    "removed_line_count": 1767,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 10,
+      ".js": 9,
+      ".py": 47,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 10,
+      "model": 17,
+      "source": 34,
+      "style": 1,
+      "utility": 7
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/chuku_service.py",
+        "app/services/diaobo_service.py",
+        "app/services/gongyingshang_service.py",
+        "app/services/kucun_service.py",
+        "app/services/login_service.py",
+        "app/services/ruku_service.py",
+        "app/services/taizhang_service.py",
+        "app/services/tongji_service.py",
+        "app/services/yujing_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/chuku_dao.py",
+        "app/dao/diaobo_dao.py",
+        "app/dao/gongyingshang_dao.py",
+        "app/dao/kucun_dao.py",
+        "app/dao/login_dao.py",
+        "app/dao/ruku_dao.py",
+        "app/dao/taizhang_dao.py",
+        "app/dao/tongji_dao.py",
+        "app/dao/yujing_dao.py",
+        "app/dao/__init__.py",
+        "app/models/chuku.py",
+        "app/models/common.py",
+        "app/models/diaobo.py",
+        "app/models/gongyingshang.py",
+        "app/models/kucun.py",
+        "app/models/ruku.py",
+        "app/models/__init__.py"
+      ],
+      "utility": [
+        "app/utils/formatters.py",
+        "app/utils/id_gen.py",
+        "app/utils/logger.py",
+        "app/utils/pagination.py",
+        "app/utils/response.py",
+        "app/utils/validators.py",
+        "app/utils/__init__.py"
+      ],
+      "style": [
+        "app/static/css/style.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/db.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/routers/chuku.py",
+        "app/routers/diaobo.py",
+        "app/routers/gongyingshang.py",
+        "app/routers/kucun.py",
+        "app/routers/login.py",
+        "app/routers/ruku.py",
+        "app/routers/taizhang.py",
+        "app/routers/tongji.py",
+        "app/routers/yujing.py",
+        "app/routers/__init__.py",
+        "app/static/chuku.html",
+        "app/static/diaobo.html",
+        "app/static/gongyingshang.html",
+        "app/static/index.html",
+        "app/static/kucun.html",
+        "app/static/login.html",
+        "app/static/ruku.html",
+        "app/static/taizhang.html",
+        "app/static/tongji.html",
+        "app/static/yujing.html",
+        "app/static/js/chuku.js",
+        "app/static/js/common.js",
+        "app/static/js/diaobo.js",
+        "app/static/js/gongyingshang.js",
+        "app/static/js/kucun.js",
+        "app/static/js/ruku.js",
+        "app/static/js/taizhang.js",
+        "app/static/js/tongji.js",
+        "app/static/js/yujing.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 茶人圈茶叶供应链管理系统\n## 运行时要求\n- Python 3.10+\n- 依赖见 `requirements.txt`（fastapi, uvicorn, pydantic）\n## 启动方式\n```bash\n# 安装依赖\npip install -r requirements.txt\n# 启动服务\npython -m uvicorn app.main:app --host 0.0.0.0 --port 8080\n```\n或直接双击 `start.bat`。\n## 访问地址\n- 系统首页：http://localhost:8080\n- 登录页：http://localhost:8080/static/login.html\n- 默认账号：admin / admin123\n## 接口清单\n| 模块 | 接口 | 说明 |\n| --- | --- | --- |\n| 登录 | POST /login/do | 登录 |\n| 登录 | GET /login/check | 检查登录状态 |\n| 供应商 | GET /gongyingshang/list | 供应商列表 |\n| 供应商 | GET /gongyingshang/detail | 供应商详情 |\n| 供应商 | POST /gongyingshang/add | 新增供应商 |\n| 供应商 | POST /gongyingshang/update | 编辑供应商 |\n| 供应商 | POST /gongyingshang/delete | 删除供应商 |\n| 供应商 | GET /gongyingshang/select | 下拉选 |\n| 入库 | GET /ruku/list | 入库列表 |\n| 入库 | GET /ruku/detail | 入库详情 |\n| 入库 | POST /ruku/add | 新增入库 |\n| 入库 | POST /ruku/update | 编辑入库 |\n| 入库 | POST /ruku/delete | 删除入库 |\n| 出库 | GET /chuku/list | 出库列表 |\n| 出库 | POST /chuku/add | 新增出库 |\n| 库存 | GET /kucun/list | 库存列表 |\n| 库存 | POST /kucun/update | 修改阈值 |\n| 调拨 | GET /diaobo/list | 调拨列表 |\n| 调拨 | POST /diaobo/add | 新增调拨 |\n| 调拨 | POST /diaobo/update | 编辑调拨 |\n| 调拨 | POST /diaobo/delete | 删除调拨 |\n| 台账 | GET /taizhang/list | 台账列表 |\n| 预警 | GET /yujing/list | 预警列表 |\n| 统计 | GET /tongji/summary | 汇总统计 |\n| 统计 | GET /tongji/by-supplier | 按供应商统计 |\n| 统计 | GET /tongji/by-pin-lei | 按品类统计 |\n| 统计 | GET /tongji/by-month | 按月份统计 |\n## 初始数据\n系统首次启动自动建库（`data/app.db`），并灌入演示数据：",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "chuku service",
+    "diaobo service",
+    "gongyingshang service",
+    "kucun service",
+    "login service",
+    "ruku service",
+    "taizhang service",
+    "tongji service",
+    "yujing service",
+    "init"
+  ]
+}
