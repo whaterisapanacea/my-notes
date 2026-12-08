@@ -1,0 +1,9 @@
+{
+  "screenshot_method_confirmed": true,
+  "stage": "screenshot-method",
+  "method": "浏览器自动化截图能力（主会话 Playwright Chromium headless）",
+  "status": "completed",
+  "screenshot_count": 28,
+  "note": "操作手册 28 张截图：17 模块主界面 + 11 张点击后弹窗交互态，已回填 docx/PDF",
+  "updated_at": "2026-12-08"
+}

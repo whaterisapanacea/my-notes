@@ -1,0 +1,802 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.8\\立梦服饰赛事展会运营管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 3431,
+  "estimated_selected_pages": 69,
+  "estimated_all_candidate_lines": 7408,
+  "estimated_all_candidate_pages": 149,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 69,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "系统入口，FastAPI应用创建、登录守卫中间件、路由挂载与静态资源托管"
+    },
+    {
+      "path": "app/routers/baoming.py",
+      "selected": true,
+      "line_count": 83,
+      "material_line_count": 61,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "报名管理接口控制器"
+    },
+    {
+      "path": "app/routers/dafen.py",
+      "selected": true,
+      "line_count": 82,
+      "material_line_count": 57,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "评委打分接口控制器"
+    },
+    {
+      "path": "app/routers/dangan.py",
+      "selected": true,
+      "line_count": 57,
+      "material_line_count": 41,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "作品归档接口控制器"
+    },
+    {
+      "path": "app/routers/daochu.py",
+      "selected": true,
+      "line_count": 96,
+      "material_line_count": 81,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "结果导出接口控制器，CSV下载"
+    },
+    {
+      "path": "app/routers/denglu.py",
+      "selected": true,
+      "line_count": 34,
+      "material_line_count": 22,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录接口控制器，令牌校验与改密"
+    },
+    {
+      "path": "app/routers/gongshi.py",
+      "selected": true,
+      "line_count": 74,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "获奖公示接口控制器"
+    },
+    {
+      "path": "app/routers/guize.py",
+      "selected": true,
+      "line_count": 71,
+      "material_line_count": 50,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "评分规则接口控制器，维度权重校验"
+    },
+    {
+      "path": "app/routers/huizong.py",
+      "selected": true,
+      "line_count": 75,
+      "material_line_count": 56,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "加权汇总接口控制器"
+    },
+    {
+      "path": "app/routers/huodong.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 49,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "活动管理接口控制器，状态流转"
+    },
+    {
+      "path": "app/routers/jiangxiang.py",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 48,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "奖项配置接口控制器"
+    },
+    {
+      "path": "app/routers/kanban.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 21,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "数据看板接口控制器"
+    },
+    {
+      "path": "app/routers/paiming.py",
+      "selected": true,
+      "line_count": 24,
+      "material_line_count": 16,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "实时排名接口控制器"
+    },
+    {
+      "path": "app/routers/pingwei.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 55,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "评委库接口控制器"
+    },
+    {
+      "path": "app/routers/saizhi.py",
+      "selected": true,
+      "line_count": 65,
+      "material_line_count": 46,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "赛制配置接口控制器"
+    },
+    {
+      "path": "app/routers/shenhe.py",
+      "selected": true,
+      "line_count": 87,
+      "material_line_count": 64,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "资格审核接口控制器，审核留痕"
+    },
+    {
+      "path": "app/routers/toupiao.py",
+      "selected": true,
+      "line_count": 57,
+      "material_line_count": 39,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "投票互动接口控制器"
+    },
+    {
+      "path": "app/routers/zuopin.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 69,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "作品管理接口控制器，图片上传"
+    },
+    {
+      "path": "app/services/baoming.py",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 96,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "报名业务校验，同活动手机号重复拦截"
+    },
+    {
+      "path": "app/services/dafen.py",
+      "selected": true,
+      "line_count": 163,
+      "material_line_count": 133,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "打分业务校验，超满分拦截与修改留痕"
+    },
+    {
+      "path": "app/services/dangan.py",
+      "selected": true,
+      "line_count": 58,
+      "material_line_count": 46,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "归档业务校验，台账记录"
+    },
+    {
+      "path": "app/services/denglu.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 42,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "登录业务校验，失败锁定"
+    },
+    {
+      "path": "app/services/gongshi.py",
+      "selected": true,
+      "line_count": 130,
+      "material_line_count": 107,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "公示业务校验，公示中不可编辑"
+    },
+    {
+      "path": "app/services/guize.py",
+      "selected": true,
+      "line_count": 115,
+      "material_line_count": 98,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "评分规则校验，权重合计必须等于1"
+    },
+    {
+      "path": "app/services/huizong.py",
+      "selected": true,
+      "line_count": 208,
+      "material_line_count": 173,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "加权汇总核心算法，维度均分按权重加权到百分制"
+    },
+    {
+      "path": "app/services/huodong.py",
+      "selected": true,
+      "line_count": 115,
+      "material_line_count": 92,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "活动业务校验，起止时间与状态流转"
+    },
+    {
+      "path": "app/services/jiangxiang.py",
+      "selected": true,
+      "line_count": 101,
+      "material_line_count": 83,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "奖项业务校验，名额范围"
+    },
+    {
+      "path": "app/services/kanban.py",
+      "selected": true,
+      "line_count": 40,
+      "material_line_count": 32,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "看板聚合统计"
+    },
+    {
+      "path": "app/services/paiming.py",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 31,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "排名生成，奖项按名次对齐"
+    },
+    {
+      "path": "app/services/pingwei.py",
+      "selected": true,
+      "line_count": 88,
+      "material_line_count": 67,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "评委业务校验，手机号唯一"
+    },
+    {
+      "path": "app/services/saizhi.py",
+      "selected": true,
+      "line_count": 98,
+      "material_line_count": 78,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "赛制业务校验，轮次范围"
+    },
+    {
+      "path": "app/services/shenhe.py",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 101,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "审核业务校验，审核意见必填留痕"
+    },
+    {
+      "path": "app/services/toupiao.py",
+      "selected": true,
+      "line_count": 64,
+      "material_line_count": 49,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "投票业务校验，一人一票"
+    },
+    {
+      "path": "app/services/zuopin.py",
+      "selected": true,
+      "line_count": 164,
+      "material_line_count": 137,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "作品上传业务校验，图片格式与大小限制"
+    },
+    {
+      "path": "app/dao/baoming.py",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 118,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "报名数据访问，同活动手机号查重"
+    },
+    {
+      "path": "app/dao/dafen.py",
+      "selected": true,
+      "line_count": 187,
+      "material_line_count": 160,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "打分数据访问，打分记录与修改历史"
+    },
+    {
+      "path": "app/dao/dangan.py",
+      "selected": false,
+      "line_count": 89,
+      "material_line_count": 73,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/denglu.py",
+      "selected": false,
+      "line_count": 44,
+      "material_line_count": 34,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/gongshi.py",
+      "selected": false,
+      "line_count": 111,
+      "material_line_count": 95,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/guize.py",
+      "selected": false,
+      "line_count": 131,
+      "material_line_count": 112,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/huizong.py",
+      "selected": true,
+      "line_count": 130,
+      "material_line_count": 107,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "汇总数据访问，加权总分查询"
+    },
+    {
+      "path": "app/dao/huodong.py",
+      "selected": false,
+      "line_count": 116,
+      "material_line_count": 96,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/jiangxiang.py",
+      "selected": false,
+      "line_count": 94,
+      "material_line_count": 81,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/kanban.py",
+      "selected": false,
+      "line_count": 80,
+      "material_line_count": 66,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/paiming.py",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 50,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/pingwei.py",
+      "selected": false,
+      "line_count": 127,
+      "material_line_count": 105,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/saizhi.py",
+      "selected": false,
+      "line_count": 80,
+      "material_line_count": 66,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/shenhe.py",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 81,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/toupiao.py",
+      "selected": false,
+      "line_count": 118,
+      "material_line_count": 97,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/zuopin.py",
+      "selected": true,
+      "line_count": 178,
+      "material_line_count": 145,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "作品数据访问，图片存储与展示列表"
+    },
+    {
+      "path": "app/static/baoming.html",
+      "selected": false,
+      "line_count": 147,
+      "material_line_count": 140,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/dafen.html",
+      "selected": true,
+      "line_count": 190,
+      "material_line_count": 184,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "评委打分页面，按维度打分表单与修改历史"
+    },
+    {
+      "path": "app/static/dangan.html",
+      "selected": false,
+      "line_count": 158,
+      "material_line_count": 150,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/daochu.html",
+      "selected": false,
+      "line_count": 120,
+      "material_line_count": 116,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/denglu.html",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 48,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/gongshi.html",
+      "selected": false,
+      "line_count": 209,
+      "material_line_count": 199,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/guize.html",
+      "selected": false,
+      "line_count": 184,
+      "material_line_count": 173,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/huizong.html",
+      "selected": false,
+      "line_count": 120,
+      "material_line_count": 115,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/huodong.html",
+      "selected": true,
+      "line_count": 163,
+      "material_line_count": 156,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "活动管理页面，新增编辑表单与状态标签"
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": false,
+      "line_count": 102,
+      "material_line_count": 97,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/jiangxiang.html",
+      "selected": false,
+      "line_count": 137,
+      "material_line_count": 130,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 125,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端公共脚本，侧边栏注入、fetch封装、提示与弹窗"
+    },
+    {
+      "path": "app/static/kanban.html",
+      "selected": false,
+      "line_count": 105,
+      "material_line_count": 99,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/paiming.html",
+      "selected": false,
+      "line_count": 111,
+      "material_line_count": 108,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pingwei.html",
+      "selected": false,
+      "line_count": 127,
+      "material_line_count": 121,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/saizhi.html",
+      "selected": false,
+      "line_count": 131,
+      "material_line_count": 124,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/shenhe.html",
+      "selected": false,
+      "line_count": 134,
+      "material_line_count": 128,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/toupiao.html",
+      "selected": false,
+      "line_count": 139,
+      "material_line_count": 132,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/zuopin.html",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 178,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/css/common.css",
+      "selected": false,
+      "line_count": 302,
+      "material_line_count": 269,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "_patch_gongshi.py",
+      "selected": false,
+      "line_count": 29,
+      "material_line_count": 25,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "_test_api.py",
+      "selected": false,
+      "line_count": 399,
+      "material_line_count": 341,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 34,
+      "material_line_count": 27,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "SQLite连接与首次启动建库"
+    },
+    {
+      "path": "app/exportcsv.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 35,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "CSV导出公共构建器，带BOM"
+    },
+    {
+      "path": "app/util.py",
+      "selected": true,
+      "line_count": 85,
+      "material_line_count": 55,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "令牌管理、手机号邮箱正则校验、响应封装、登录失败锁定"
+    },
+    {
+      "path": "app/validators.py",
+      "selected": true,
+      "line_count": 81,
+      "material_line_count": 57,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "通用校验器"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 169,
+      "material_line_count": 150,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认代码文件选择：44个后端文件（main、17个routers、16个services、4个核心工具、4个关键dao）与3个前端文件（common.js、dafen.html、huodong.html），合计约69页。",
+  "confirmed_at": "2026-12-08T04:07:57+00:00"
+}
