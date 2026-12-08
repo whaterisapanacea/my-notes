@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>签到管理 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html">报名管理</a>
+    <a href="/fenZu.html">人员分组</a>
+    <a href="/paiQi.html">场次排期</a>
+    <a href="/qianDao.html" class="on">签到管理</a>
+    <a href="/tongJi.html">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="card">
+    <h2>签到登记</h2>
+    <div class="toolbar">
+      <input id="qName" placeholder="姓名">
+      <select id="qHd">
+        <option value="">全部活动</option>
+      </select>
+      <select id="qStatus">
+        <option value="">全部状态</option>
+        <option value="yi_qiandao">已签到</option>
+      </select>
+      <button class="btn" onclick="search(1)">查询</button>
+      <button class="btn ghost" onclick="resetForm()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openManual()">手动签到</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>姓名</th><th>性别</th><th>手机号</th><th>签到编号</th>
+            <th>签到时间</th><th>方式</th><th>状态</th><th>操作</th></tr>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" onclick="search(curPage-1)">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" onclick="search(curPage+1)">下一页</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="scanModal">
+  <div class="modal">
+    <h3>扫码签到</h3>
+    <div class="form-grid">
+      <div class="full"><label>扫描到的签到编号</label>
+        <input id="scanNo" placeholder="例如 QD20261214001"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeScan()">取消</button>
+      <button class="btn" onclick="scanSave()">核销签到</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="manualModal">
+  <div class="modal">
+    <h3>手动签到</h3>
+    <div class="form-grid">
+      <div class="full"><label>报名人手机号</label>
+        <input id="manualPhone" maxlength="11"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeManual()">取消</button>
+      <button class="btn" onclick="manualSave()">登记签到</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+let curPage = 1, total = 0;
+
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function loadStat() {
+  const r = await call('/qianDao/daoChangLv');
+  if (r.ok) {
+    document.getElementById('statRow').innerHTML =
+      '<div class="stat"><div class="num">' + r.data.dao_chang_lv
+      + '%</div><div class="label">整体到场率</div></div>'
+      + '<div class="stat"><div class="num">' + r.data.tong_guo_shu
+      + '</div><div class="label">已通过报名</div></div>'
+      + '<div class="stat"><div class="num" id="jinRiShu">-</div>'
+      + '<div class="label">今日已签到</div></div>'
+      + '<div class="stat"><div class="num" id="daiShou">0</div>'
+      + '<div class="label">待签到人数</div></div>';
+    const jr = await call('/dashboard/jinTianGongZuoLiangBiao');
+    if (jr.ok) {
+      document.getElementById('jinRiShu').textContent = jr.data.qian_dao_shu;
+    }
+    const dq = await call('/qianDao/daiQianDao');
+    if (dq.ok) {
+      document.getElementById('daiShou').textContent = dq.data.lie_biao.length;
+    }
+  }
+}
+
+async function loadHdOptions() {
+  const r = await call('/huoDong/list?ye=1&da_xiao=100');
+  if (r.ok) {
+    document.getElementById('qHd').innerHTML = ['<option value="">全部活动</option>']
+      .concat(r.data.lie_biao.map(function (a) {
+        return '<option value="' + a.id + '">' + esc(a.ming_cheng) + '</option>';
+      })).join('');
+  }
+}
+
+async function search(page) {
+  curPage = page || 1;
+  const name = document.getElementById('qName').value.trim();
+  const hd = document.getElementById('qHd').value;
+  const status = document.getElementById('qStatus').value;
+  const r = await call('/qianDao/list?ming_zi=' + encodeURIComponent(name)
+    + '&huo_dong_id=' + hd + '&zhuang_tai=' + status
+    + '&ye=' + curPage + '&da_xiao=10');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  total = r.data.zong;
+  const rows = r.data.lie_biao;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="8" class="empty">没有符合条件的签到记录</td></tr>';
+  }
+  rows.forEach(function (q) {
+    html += '<tr><td>' + esc(q.xing_ming) + '</td>'
+      + '<td>' + (q.xing_bie === 'nan' ? '男' : '女') + '</td>'
+      + '<td>' + esc(q.dian_hua) + '</td><td>' + esc(q.bian_hao)
+      + '</td><td>' + esc(q.qian_dao_shijian) + '</td>'
+      + '<td>' + (q.fang_shi === 'saoma' ? '扫码' : '手动') + '</td>'
+      + '<td>' + zhuangTaiTag(q.zhuang_tai) + '</td>'
+      + '<td><button class="btn small danger" onclick="del(' + q.id
+      + ')">撤销</button></td></tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  const moYe = Math.ceil(total / 10) || 1;
+  document.getElementById('pageInfo').textContent = '第 ' + curPage + ' / ' + moYe + ' 页，共 ' + total + ' 条';
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= moYe;
+}
+
+function resetForm() {
+  document.getElementById('qName').value = '';
+  document.getElementById('qHd').value = '';
+  document.getElementById('qStatus').value = '';
+  search(1);
+}
+
+function openManual() {
+  document.getElementById('manualPhone').value = '';
+  document.getElementById('manualModal').classList.add('show');
+}
+
+function closeManual() {
+  document.getElementById('manualModal').classList.remove('show');
+}
+
+async function manualSave() {
+  const phone = document.getElementById('manualPhone').value.trim();
+  if (!phone) { showMsg('要先填手机号', false); return; }
+  const r = await call('/qianDao/shouDongQianDao', {
+    method: 'POST',
+    body: { dian_hua: phone },
+  });
+  if (r.ok) { showMsg(r.msg, true); closeManual(); search(curPage); loadStat(); }
+  else showMsg(r.msg, false);
+}
+
+function closeScan() {
+  document.getElementById('scanModal').classList.remove('show');
+}
+
+async function scanSave() {
+  const no = document.getElementById('scanNo').value.trim();
+  if (!no) { showMsg('要先扫出编号', false); return; }
+  const r = await call('/qianDao/saomaQianDao', {
+    method: 'POST',
+    body: { bian_hao: no },
+  });
+  if (r.ok) { showMsg(r.msg, true); closeScan(); search(curPage); loadStat(); }
+  else showMsg(r.msg, false);
+}
+
+async function del(id) {
+  if (!confirm('撤销这条签到？到场率统计会同步更新。')) return;
+  const r = await call('/qianDao/delete?qd_id=' + id, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); loadStat(); }
+  else showMsg(r.msg, false);
+}
+
+loadHdOptions();
+loadStat();
+search(1);
+</script>
+</body>
+</html>

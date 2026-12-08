@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线上专场 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html" class="on">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html">报名管理</a>
+    <a href="/fenZu.html">人员分组</a>
+    <a href="/paiQi.html">场次排期</a>
+    <a href="/qianDao.html">签到管理</a>
+    <a href="/tongJi.html">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>线上相亲专场</h2>
+    <div class="toolbar">
+      <input id="qName" placeholder="专场名称">
+      <select id="qStatus">
+        <option value="">全部状态</option>
+        <option value="weikaishi">未开始</option>
+        <option value="baoming">报名中</option>
+        <option value="jinxingzhong">进行中</option>
+        <option value="yijieshu">已结束</option>
+      </select>
+      <button class="btn" onclick="search(1)">查询</button>
+      <button class="btn ghost" onclick="resetForm()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openAdd()">新建专场</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>名称</th><th>主题</th><th>报名截止</th><th>活动开始</th>
+            <th>上限</th><th>已报名</th><th>待审核</th><th>状态</th><th>操作</th></tr>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" onclick="search(curPage-1)">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" onclick="search(curPage+1)">下一页</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">新建专场</h3>
+    <div class="form-grid">
+      <div><label>专场名称 *</label><input id="f_name"></div>
+      <div><label>活动主题 *</label><input id="f_theme"></div>
+      <div><label>报名截止时间 *</label><input id="f_jiezhi"
+        placeholder="2026-12-10 22:00:00"></div>
+      <div><label>活动开始时间 *</label><input id="f_kaishi"
+        placeholder="2026-12-12 19:30:00"></div>
+      <div><label>人数上限 *</label><input id="f_cap" type="number" min="1"></div>
+      <div><label>状态</label>
+        <select id="f_status">
+          <option value="weikaishi">未开始</option>
+          <option value="baoming">报名中</option>
+          <option value="jinxingzhong">进行中</option>
+          <option value="yijieshu">已结束</option>
+        </select>
+      </div>
+      <div class="full"><label>专场简介</label>
+        <textarea id="f_note" placeholder="面向什么人群、聊什么"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="save()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+let curPage = 1, total = 0, editId = null;
+
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function search(page) {
+  curPage = page || 1;
+  const name = document.getElementById('qName').value.trim();
+  const status = document.getElementById('qStatus').value;
+  const r = await call('/zhuanChang/list?ming_cheng=' + encodeURIComponent(name)
+    + '&zhuang_tai=' + status + '&ye=' + curPage + '&da_xiao=10');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  total = r.data.zong;
+  const rows = r.data.lie_biao;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="9" class="empty">没有符合条件的专场，点右上角新建一个</td></tr>';
+  }
+  rows.forEach(function (z) {
+    html += '<tr><td>' + esc(z.ming_cheng) + '</td><td>' + esc(z.zhu_ti)
+      + '</td><td>' + esc(z.bao_ming_jiezhi_shijian) + '</td>'
+      + '<td>' + esc(z.huo_dong_kaishi_shijian) + '</td>'
+      + '<td>' + z.ren_shang_xian_e + '</td>'
+      + '<td>' + z.yi_bao_ming + '</td><td>' + z.dai_shen_he + '</td>'
+      + '<td>' + zhuangTaiTag(z.zhuang_tai) + '</td>'
+      + '<td><button class="btn small ghost" onclick="openEdit(' + z.id
+      + ')">编辑</button> '
+      + '<button class="btn small" onclick="changeStatus(' + z.id
+      + ', \'' + (z.zhuang_tai === 'weikaishi' ? 'baoming' : 'jinxingzhong')
+      + '\')">流转</button> '
+      + '<button class="btn small danger" onclick="del(' + z.id
+      + ')">删除</button></td></tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  const moYe = Math.ceil(total / 10) || 1;
+  document.getElementById('pageInfo').textContent = '第 ' + curPage + ' / ' + moYe + ' 页，共 ' + total + ' 条';
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= moYe;
+}
+
+function resetForm() {
+  document.getElementById('qName').value = '';
+  document.getElementById('qStatus').value = '';
+  search(1);
+}
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modalTitle').textContent = '新建专场';
+  ['f_name', 'f_theme', 'f_jiezhi', 'f_kaishi', 'f_cap', 'f_note']
+    .forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f_status').value = 'weikaishi';
+  document.getElementById('modal').classList.add('show');
+}
+
+async function openEdit(id) {
+  const r = await call('/zhuanChang/detail?zt_id=' + id);
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  const z = r.data;
+  editId = id;
+  document.getElementById('modalTitle').textContent = '编辑专场';
+  document.getElementById('f_name').value = z.ming_cheng;
+  document.getElementById('f_theme').value = z.zhu_ti;
+  document.getElementById('f_jiezhi').value = z.bao_ming_jiezhi_shijian;
+  document.getElementById('f_kaishi').value = z.huo_dong_kaishi_shijian;
+  document.getElementById('f_cap').value = z.ren_shang_xian_e;
+  document.getElementById('f_status').value = z.zhuang_tai;
+  document.getElementById('f_note').value = z.jian_jie;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+async function save() {
+  const body = {
+    ming_cheng: document.getElementById('f_name').value.trim(),
+    zhu_ti: document.getElementById('f_theme').value.trim(),
+    bao_ming_jiezhi_shijian: document.getElementById('f_jiezhi').value.trim(),
+    huo_dong_kaishi_shijian: document.getElementById('f_kaishi').value.trim(),
+    ren_shang_xian_e: parseInt(document.getElementById('f_cap').value) || 0,
+    jian_jie: document.getElementById('f_note').value.trim(),
+    zhuang_tai: document.getElementById('f_status').value,
+  };
+  if (!body.ming_cheng || !body.zhu_ti) { showMsg('名称和主题不能为空', false); return; }
+  const r = editId
+    ? await call('/zhuanChang/update?zt_id=' + editId, { method: 'POST', body: body })
+    : await call('/zhuanChang/add', { method: 'POST', body: body });
+  if (r.ok) { showMsg(r.msg, true); closeModal(); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function del(id) {
+  if (!confirm('删除这个专场？下面的报名记录会受影响。')) return;
+  const r = await call('/zhuanChang/delete?zt_id=' + id, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function changeStatus(id, next) {
+  const r = await call('/zhuanChang/changeStatus?zt_id=' + id
+    + '&zhuang_tai=' + next, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+search(1);
+</script>
+</body>
+</html>

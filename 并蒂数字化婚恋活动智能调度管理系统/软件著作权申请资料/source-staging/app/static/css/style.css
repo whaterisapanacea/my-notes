@@ -1,0 +1,253 @@
+/* 并蒂数字化婚恋活动智能调度管理系统 全站样式 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #c96a5b;
+  --primary-dark: #a9543f;
+  --primary-light: #f7ece9;
+  --ink: #3a3236;
+  --ink-light: #7d7378;
+  --line: #eadfe0;
+  --bg: #faf7f6;
+  --card: #ffffff;
+  --ok: #4e8d6e;
+  --warn: #c98a3d;
+  --danger: #b85c5c;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+/* 顶栏 */
+.topbar {
+  height: 52px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar .logo {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: 1px;
+}
+.topbar nav { flex: 1; }
+.topbar nav a {
+  color: var(--ink-light);
+  text-decoration: none;
+  margin-right: 18px;
+  font-size: 14px;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+.topbar nav a.on, .topbar nav a:hover {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+}
+.topbar .who { color: var(--ink-light); font-size: 13px; }
+.topbar .who button {
+  margin-left: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-light);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* 布局 */
+.wrap { max-width: 1180px; margin: 18px auto; padding: 0 20px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.card h2 .sub { font-size: 12px; color: var(--ink-light); font-weight: 400; margin-left: 10px; }
+
+/* 统计卡片 */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.stat .num { font-size: 26px; font-weight: 700; color: var(--primary-dark); }
+.stat .label { font-size: 12px; color: var(--ink-light); margin-top: 4px; }
+.stat.warn .num { color: var(--warn); }
+
+/* 工具条：查询 + 按钮 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.toolbar input, .toolbar select {
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+}
+.toolbar input { min-width: 150px; }
+
+/* 按钮 */
+.btn {
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn.ghost {
+  background: var(--card);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+}
+.btn.small { height: 26px; padding: 0 10px; font-size: 12px; }
+.btn.danger { background: var(--danger); }
+.btn.ok { background: var(--ok); }
+
+/* 表格 */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th { color: var(--ink-light); font-weight: 600; background: #fbf8f8; }
+tr:hover td { background: #fdfaf9; }
+.tbl-wrap { overflow-x: auto; }
+
+/* 状态标签 */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.tag.green { background: #e9f4ee; color: var(--ok); }
+.tag.orange { background: #faf0e3; color: var(--warn); }
+.tag.gray { background: #f0eeef; color: var(--ink-light); }
+.tag.red { background: #f9e9e9; color: var(--danger); }
+.tag.pink { background: var(--primary-light); color: var(--primary-dark); }
+
+/* 分页 */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+  color: var(--ink-light);
+  font-size: 13px;
+}
+.pager button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.pager button:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 50, 54, .45);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 16px;
+  z-index: 20;
+  overflow-y: auto;
+}
+.modal-mask.show { display: flex; }
+.modal {
+  background: var(--card);
+  border-radius: 10px;
+  width: 560px;
+  max-width: 100%;
+  padding: 22px;
+}
+.modal h3 { font-size: 16px; margin-bottom: 16px; }
+.modal .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.modal .form-grid .full { grid-column: 1 / -1; }
+.modal label { font-size: 12px; color: var(--ink-light); display: block; margin-bottom: 4px; }
+.modal input, .modal select, .modal textarea {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--card);
+}
+.modal textarea { height: 64px; padding: 6px 10px; resize: vertical; }
+.modal .actions { text-align: right; margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
+
+/* 提示条 */
+.msg-bar {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 22px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  z-index: 30;
+  display: none;
+}
+.msg-bar.show { display: block; }
+.msg-bar.good { background: var(--ok); }
+.msg-bar.bad { background: var(--danger); }
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  color: var(--ink-light);
+  padding: 36px 0;
+  font-size: 13px;
+}
+
+/* 网格两列（详情/复盘） */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+  .modal .form-grid { grid-template-columns: 1fr; }
+}

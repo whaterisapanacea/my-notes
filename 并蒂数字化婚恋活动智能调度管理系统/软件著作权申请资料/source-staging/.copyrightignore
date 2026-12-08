@@ -1,0 +1,15 @@
+# 快捷启动脚本与分发辅助，不计入源程序量
+start.bat
+start.py
+software_copyright_materials/
+软件著作权申请资料/
+测试报告.md
+需求确认.md
+README.md
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+__pycache__/
+*.pyc
+build/
+dist/

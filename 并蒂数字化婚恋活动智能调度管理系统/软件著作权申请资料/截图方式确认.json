@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "主会话使用浏览器自动化能力完成截图：9张功能块截图（登录页、首页工作台、线上专场、线下活动、报名管理、人员分组、场次排期、签到管理、数据复盘）已放入用户截图目录，内容互不相同。",
+  "confirmed_at": "2026-12-07T13:59:52+00:00"
+}

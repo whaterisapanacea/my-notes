@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场次排期 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html">报名管理</a>
+    <a href="/fenZu.html">人员分组</a>
+    <a href="/paiQi.html" class="on">场次排期</a>
+    <a href="/qianDao.html">签到管理</a>
+    <a href="/tongJi.html">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>场次排期</h2>
+    <div class="toolbar">
+      <select id="qHd">
+        <option value="">全部活动</option>
+      </select>
+      <select id="qType">
+        <option value="">全部类型</option>
+        <option value="chu_shi_jian_mian">初识见面</option>
+        <option value="cha_hua_hu_dong">茶话互动</option>
+        <option value="zi_you_jiao_liu">自由交流</option>
+      </select>
+      <button class="btn" onclick="search(1)">查询</button>
+      <button class="btn ghost" onclick="resetForm()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openAdd()">新增场次</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>场次主题</th><th>所属活动</th><th>开始</th><th>结束</th>
+            <th>类型</th><th>场地</th><th>容量</th><th>已签到</th>
+            <th>状态</th><th>操作</th></tr>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" onclick="search(curPage-1)">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" onclick="search(curPage+1)">下一页</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">新增场次</h3>
+    <div class="form-grid">
+      <div><label>所属活动 *</label>
+        <select id="f_hd"><option value="">请选择活动</option></select></div>
+      <div><label>场次主题 *</label><input id="f_theme"></div>
+      <div><label>开始时间 *</label><input id="f_start"
+        placeholder="2026-12-14 09:10:00"></div>
+      <div><label>结束时间 *</label><input id="f_end"
+        placeholder="2026-12-14 10:00:00"></div>
+      <div><label>场次类型 *</label>
+        <select id="f_type">
+          <option value="chu_shi_jian_mian">初识见面</option>
+          <option value="cha_hua_hu_dong">茶话互动</option>
+          <option value="zi_you_jiao_liu">自由交流</option>
+        </select>
+      </div>
+      <div><label>场地 *</label><input id="f_place"></div>
+      <div><label>容量 *</label><input id="f_cap" type="number" min="1"></div>
+      <div><label>主持人</label><input id="f_host"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="save()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+let curPage = 1, total = 0, editId = null;
+
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const LEI = { 'chu_shi_jian_mian': '初识见面',
+  'cha_hua_hu_dong': '茶话互动', 'zi_you_jiao_liu': '自由交流' };
+
+async function loadHdOptions(keep) {
+  const sel = document.getElementById('qHd');
+  const opts = ['<option value="">全部活动</option>'];
+  const r = await call('/huoDong/list?ye=1&da_xiao=100');
+  if (r.ok) {
+    r.data.lie_biao.forEach(function (a) {
+      opts.push('<option value="' + a.id + '"' + (a.id === keep
+        ? ' selected' : '') + '>' + esc(a.ming_cheng) + '</option>');
+    });
+  }
+  sel.innerHTML = opts.join('');
+}
+
+async function search(page) {
+  curPage = page || 1;
+  const hd = document.getElementById('qHd').value;
+  const type = document.getElementById('qType').value;
+  const r = await call('/paiQi/list?huo_dong_id=' + hd + '&lei_xing='
+    + type + '&ye=' + curPage + '&da_xiao=10');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  total = r.data.zong;
+  const rows = r.data.lie_biao;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="10" class="empty">还没有排期，给活动排第一个场次吧</td></tr>';
+  }
+  rows.forEach(function (p) {
+    html += '<tr><td>' + esc(p.zhu_ti) + '</td><td>'
+      + esc(p.huo_dong_ming_cheng || '-') + '</td><td>'
+      + esc(p.kaishi_shijian) + '</td><td>' + esc(p.jieshu_shijian)
+      + '</td><td>' + (LEI[p.lei_xing] || p.lei_xing) + '</td><td>'
+      + esc(p.chang_di) + '</td><td>' + p.rong_e + '</td><td>'
+      + p.yi_pai_ren_shu + '</td><td>' + zhuangTaiTag(p.zhuang_tai)
+      + '</td><td><button class="btn small ghost" onclick="openEdit('
+      + p.id + ')">编辑</button> '
+      + '<button class="btn small danger" onclick="del(' + p.id
+      + ')">删除</button></td></tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  const moYe = Math.ceil(total / 10) || 1;
+  document.getElementById('pageInfo').textContent = '第 ' + curPage + ' / ' + moYe + ' 页，共 ' + total + ' 条';
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= moYe;
+}
+
+function resetForm() {
+  document.getElementById('qHd').value = '';
+  document.getElementById('qType').value = '';
+  search(1);
+}
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modalTitle').textContent = '新增场次';
+  ['f_theme', 'f_start', 'f_end', 'f_place', 'f_cap', 'f_host']
+    .forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f_hd').innerHTML = '<option value="">请选择活动</option>';
+  document.getElementById('modal').classList.add('show');
+}
+
+async function openEdit(id) {
+  const r = await call('/paiQi/detail?pq_id=' + id);
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  const p = r.data;
+  editId = id;
+  document.getElementById('modalTitle').textContent = '编辑场次';
+  document.getElementById('f_theme').value = p.zhu_ti;
+  document.getElementById('f_start').value = p.kaishi_shijian;
+  document.getElementById('f_end').value = p.jieshu_shijian;
+  document.getElementById('f_type').value = p.lei_xing;
+  document.getElementById('f_place').value = p.chang_di;
+  document.getElementById('f_cap').value = p.rong_e;
+  document.getElementById('f_host').value = p.zhu_ren || '';
+  const hdSel = document.getElementById('f_hd');
+  hdSel.innerHTML = '<option value="' + p.huo_dong_id + '">'
+    + esc(p.huo_dong_id) + '</option>';
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+async function save() {
+  const body = {
+    huo_dong_id: parseInt(document.getElementById('f_hd').value) || 0,
+    zhu_ti: document.getElementById('f_theme').value.trim(),
+    kaishi_shijian: document.getElementById('f_start').value.trim(),
+    jieshu_shijian: document.getElementById('f_end').value.trim(),
+    lei_xing: document.getElementById('f_type').value,
+    chang_di: document.getElementById('f_place').value.trim(),
+    rong_e: parseInt(document.getElementById('f_cap').value) || 0,
+    zhu_ren: document.getElementById('f_host').value.trim(),
+  };
+  if (!body.huo_dong_id || !body.zhu_ti || !body.chang_di) {
+    showMsg('活动、主题、场地都要填', false);
+    return;
+  }
+  let r;
+  if (editId) {
+    r = await call('/paiQi/update?pq_id=' + editId, { method: 'POST', body: body });
+  } else {
+    // 先问一句撞没撞车，撞了直接提示，不进库
+    const ck = await call('/paiQi/conflictCheck', {
+      method: 'POST',
+      body: {
+        huo_dong_id: body.huo_dong_id, chang_di: body.chang_di,
+        kaishi_shijian: body.kaishi_shijian,
+        jieshu_shijian: body.jieshu_shijian,
+      },
+    });
+    if (!ck.ok) { showMsg(ck.msg, false); return; }
+    r = await call('/paiQi/add', { method: 'POST', body: body });
+  }
+  if (r.ok) { showMsg(r.msg, true); closeModal(); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function del(id) {
+  if (!confirm('删除这个场次？')) return;
+  const r = await call('/paiQi/delete?pq_id=' + id, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+const params = new URLSearchParams(location.search);
+loadHdOptions(params.get('hd') ? parseInt(params.get('hd')) : null);
+search(1);
+</script>
+</body>
+</html>

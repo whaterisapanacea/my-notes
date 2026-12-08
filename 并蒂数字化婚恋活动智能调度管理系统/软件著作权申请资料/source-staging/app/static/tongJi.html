@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据复盘 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html">报名管理</a>
+    <a href="/fenZu.html">人员分组</a>
+    <a href="/paiQi.html">场次排期</a>
+    <a href="/qianDao.html">签到管理</a>
+    <a href="/tongJi.html" class="on">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="stat-row" id="overviewRow"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>按活动明细</h2>
+      <div class="tbl-wrap" id="hdBox"></div>
+    </div>
+    <div class="card">
+      <h2>按场次复盘</h2>
+      <div class="tbl-wrap" id="pqBox"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>报名对象构成</h2>
+      <div class="tbl-wrap" id="fbBox"></div>
+    </div>
+    <div class="card">
+      <h2>男女比例与年龄分布</h2>
+      <div id="peopleBox"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>按月报名趋势</h2>
+      <div class="tbl-wrap" id="yueBox"></div>
+    </div>
+    <div class="card">
+      <h2>标杆与待改进</h2>
+      <div id="topBox"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function bar(label, value, max, color) {
+  const w = max ? Math.round(value * 100 / max) : 0;
+  return '<div style="margin-bottom:10px">'
+    + '<div style="display:flex;justify-content:space-between;font-size:12px;'
+    + 'color:#7d7378;margin-bottom:4px"><span>' + esc(label)
+    + '</span><span>' + value + '</span></div>'
+    + '<div style="background:#f0eeef;border-radius:6px;height:10px">'
+    + '<div style="background:' + (color || '#c96a5b')
+    + ';height:10px;border-radius:6px;width:' + w + '%"></div></div></div>';
+}
+
+async function loadAll() {
+  const rz = await call('/tongJi/shiFuHuiZong');
+  if (rz.ok) {
+    const d = rz.data;
+    document.getElementById('overviewRow').innerHTML = [
+      ['整体到场率', d.zong_dao_chang_lv + '%', ''],
+      ['专场到场率', d.zhuan_chao_dao_chang_lv + '%', ''],
+      ['活动到场率', d.huo_dong_dao_chang_lv + '%', ''],
+      ['已通过报名', d.zong_tong_guo + ' 人', ''],
+    ].map(function (s) {
+      return '<div class="stat ' + (s[2] ? 'warn' : '') + '">'
+        + '<div class="num">' + s[1] + '</div>'
+        + '<div class="label">' + s[0] + '</div></div>';
+    }).join('');
+  }
+
+  const hd = await call('/tongJi/byHuoDong');
+  if (hd.ok) {
+    let h = '<table><tr><th>活动</th><th>类型</th><th>报名</th>'
+      + '<th>通过</th><th>到场</th><th>到场率</th></tr>';
+    if (!hd.data.lie_biao.length) {
+      h += '<tr><td colspan="6" class="empty">还没有活动数据</td></tr>';
+    }
+    const LEI = { 'huwai tuozhan': '户外拓展', 'zhuoyou ju': '桌游局',
+      'dushuhui': '读书会', 'guanyinghui': '观影会', 'chahuahui': '茶话会' };
+    hd.data.lie_biao.forEach(function (a) {
+      h += '<tr><td>' + esc(a.ming_cheng) + '</td><td>'
+        + (LEI[a.lei_xing] || a.lei_xing) + '</td><td>'
+        + a.bao_ming_shu + '</td><td>' + a.tong_guo + '</td><td>'
+        + a.dao_chang + '</td><td>' + a.dao_chang_lv + '%</td></tr>';
+    });
+    h += '</table>';
+    document.getElementById('hdBox').innerHTML = h;
+  }
+
+  const pq = await call('/tongJi/byPaiQi');
+  if (pq.ok) {
+    let h2 = '<table><tr><th>场次</th><th>开始</th><th>报名</th>'
+      + '<th>到场</th><th>到场率</th></tr>';
+    if (!pq.data.lie_biao.length) {
+      h2 += '<tr><td colspan="5" class="empty">还没有场次数据</td></tr>';
+    }
+    pq.data.lie_biao.forEach(function (p) {
+      h2 += '<tr><td>' + esc(p.zhu_ti) + '</td><td>' + esc(p.kaishi_shijian)
+        + '</td><td>' + p.bao_ming_shu + '</td><td>' + p.yi_qian_dao
+        + '</td><td>' + p.dao_chang_lv + '%</td></tr>';
+    });
+    h2 += '</table>';
+    document.getElementById('pqBox').innerHTML = h2;
+  }
+
+  const fb = await call('/tongJi/fenBu');
+  if (fb.ok) {
+    let h3 = '<table><tr><th>专场</th><th>报名数</th></tr>';
+    if (!fb.data.zhuan_chao.length && !fb.data.huo_dong.length) {
+      h3 += '<tr><td colspan="2" class="empty">还没有报名数据</td></tr>';
+    }
+    fb.data.zhuan_chao.forEach(function (z) {
+      h3 += '<tr><td>' + esc(z.ming_cheng) + '</td><td>' + z.shu + '</td></tr>';
+    });
+    h3 += '<tr><td colspan="2" class="empty" style="padding:6px">—— 以下为线下活动 ——</td></tr>';
+    fb.data.huo_dong.forEach(function (z) {
+      h3 += '<tr><td>' + esc(z.ming_cheng) + '</td><td>' + z.shu + '</td></tr>';
+    });
+    h3 += '</table>';
+    document.getElementById('fbBox').innerHTML = h3;
+  }
+
+  const zx = await call('/baoMing/nianLingFenBu');
+  const nanNv = await call('/tongJi/huiZong');
+  if (zx.ok && nanNv.ok) {
+    const d = nanNv.data;
+    let h4 = '';
+    const nan = d.nan_nv.nan || 0;
+    const nv = d.nan_nv.nv || 0;
+    h4 += bar('男生', nan, Math.max(nan, nv), '#5b8cc9');
+    h4 += bar('女生', nv, Math.max(nan, nv), '#c96a5b');
+    const maxNian = Math.max.apply(null, d.nian_ling.map(function (n) {
+      return n.ren_shu;
+    }).concat([1]));
+    d.nian_ling.forEach(function (n) {
+      h4 += bar(n.nian_ling + ' 岁', n.ren_shu, maxNian, '#a9543f');
+    });
+    h4 += '<div style="margin-top:14px;font-size:13px;color:#7d7378">'
+      + '男生 ' + nan + ' 人（' + d.nan_bi + '%）· 女生 ' + nv
+      + ' 人（' + d.nv_bi + '%）</div>';
+    document.getElementById('peopleBox').innerHTML = h4;
+  }
+
+  const yue = await call('/tongJi/byYue');
+  if (yue.ok) {
+    let h5 = '<table><tr><th>月份</th><th>报名数</th><th>已通过</th><th>通过率</th></tr>';
+    if (!yue.data.lie_biao.length) {
+      h5 += '<tr><td colspan="4" class="empty">还没有按月数据</td></tr>';
+    }
+    yue.data.lie_biao.forEach(function (m) {
+      h5 += '<tr><td>' + esc(m.yue) + '</td><td>' + m.bao_ming_shu
+        + '</td><td>' + m.tong_guo + '</td><td>' + m.tong_guo_lv + '%</td></tr>';
+    });
+    h5 += '</table>';
+    document.getElementById('yueBox').innerHTML = h5;
+  }
+
+  const top = await call('/baoMing/topHuoDong?dao_chang=true');
+  const bottom = await call('/baoMing/topHuoDong?dao_chang=false');
+  if (top.ok && bottom.ok) {
+    let h6 = '<table><tr><th>到场率前 5</th><th>到场率</th></tr>';
+    top.data.lie_biao.forEach(function (t) {
+      h6 += '<tr><td>' + esc(t.ming_cheng) + '</td><td>'
+        + (t.dao_chang || 0) + ' 人到场</td></tr>';
+    });
+    h6 += '</table><table style="margin-top:14px">'
+      + '<tr><th>到场率后 5</th><th>到场率</th></tr>';
+    bottom.data.lie_biao.forEach(function (t) {
+      h6 += '<tr><td>' + esc(t.ming_cheng) + '</td><td>'
+        + (t.dao_chang || 0) + ' 人到场</td></tr>';
+    });
+    h6 += '</table>';
+    document.getElementById('topBox').innerHTML = h6;
+  }
+}
+
+loadAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报名管理 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html" class="on">报名管理</a>
+    <a href="/fenZu.html">人员分组</a>
+    <a href="/paiQi.html">场次排期</a>
+    <a href="/qianDao.html">签到管理</a>
+    <a href="/tongJi.html">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>报名登记与审核</h2>
+    <div class="toolbar">
+      <input id="qName" placeholder="姓名">
+      <input id="qPhone" placeholder="手机号">
+      <select id="qType">
+        <option value="">全部对象</option>
+        <option value="zhuanChang">线上专场</option>
+        <option value="huoDong">线下活动</option>
+      </select>
+      <select id="qAudit">
+        <option value="">全部审核</option>
+        <option value="daishenhe">待审核</option>
+        <option value="tongguo">已通过</option>
+        <option value="jujue">已拒绝</option>
+      </select>
+      <button class="btn" onclick="search(1)">查询</button>
+      <button class="btn ghost" onclick="resetForm()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openAdd()">报名登记</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>姓名</th><th>性别</th><th>年龄</th><th>手机号</th><th>职业</th>
+            <th>城市</th><th>报名对象</th><th>报名时间</th><th>审核</th><th>分组</th><th>操作</th></tr>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" onclick="search(curPage-1)">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" onclick="search(curPage+1)">下一页</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">报名登记</h3>
+    <div class="form-grid">
+      <div><label>姓名 *</label><input id="f_name"></div>
+      <div><label>性别 *</label>
+        <select id="f_sex">
+          <option value="nan">男</option>
+          <option value="nv">女</option>
+        </select>
+      </div>
+      <div><label>年龄 *</label><input id="f_age" type="number" min="18" max="80"></div>
+      <div><label>手机号 *</label><input id="f_phone" maxlength="11"></div>
+      <div><label>职业</label><input id="f_job"></div>
+      <div><label>所在城市</label><input id="f_city"></div>
+      <div><label>报名对象 *</label>
+        <select id="f_target" onchange="loadTargets()">
+          <option value="">请先选类型</option>
+          <option value="zhuanChang">线上专场</option>
+          <option value="huoDong">线下活动</option>
+        </select>
+      </div>
+      <div><label>具体专场/活动 *</label>
+        <select id="f_targetId"><option value="">先选对象类型</option></select>
+      </div>
+      <div class="full"><label>征婚要求</label>
+        <textarea id="f_wish" placeholder="希望对方是什么样的人"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="save()">提交报名</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+let curPage = 1, total = 0, editId = null, targetType = '';
+
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function search(page) {
+  curPage = page || 1;
+  const name = document.getElementById('qName').value.trim();
+  const phone = document.getElementById('qPhone').value.trim();
+  const type = document.getElementById('qType').value;
+  const audit = document.getElementById('qAudit').value;
+  const r = await call('/baoMing/list?xing_ming=' + encodeURIComponent(name)
+    + '&dian_hua=' + encodeURIComponent(phone) + '&lei_xing=' + type
+    + '&shen_he=' + audit + '&ye=' + curPage + '&da_xiao=10');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  total = r.data.zong;
+  const rows = r.data.lie_biao;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="11" class="empty">没有符合条件的报名记录</td></tr>';
+  }
+  rows.forEach(function (b) {
+    const objName = b.zhuan_chao_ming_cheng || b.huo_dong_ming_cheng || '-';
+    html += '<tr><td>' + esc(b.xing_ming) + '</td>'
+      + '<td>' + (b.xing_bie === 'nan' ? '男' : '女') + '</td><td>' + b.nian_ling
+      + '</td><td>' + esc(b.dian_hua) + '</td><td>' + esc(b.zhi_ye || '-')
+      + '</td><td>' + esc(b.cheng_shi || '-') + '</td><td>' + esc(objName)
+      + '</td><td>' + esc(b.bao_ming_shijian) + '</td>'
+      + '<td>' + shenHeTag(b.shen_he) + '</td><td>'
+      + esc(b.fen_zu_ming_cheng || '-') + '</td>'
+      + '<td>'
+      + (b.shen_he === 'daishenhe'
+        ? '<button class="btn small ok" onclick="auditOne(' + b.id
+          + ', \'tongguo\')">通过</button> '
+          + '<button class="btn small danger" onclick="auditOne(' + b.id
+          + ', \'jujue\')">拒绝</button> '
+        : '')
+      + '<button class="btn small ghost" onclick="openEdit(' + b.id + ')">编辑</button> '
+      + '<button class="btn small danger" onclick="del(' + b.id + ')">删除</button>'
+      + '</td></tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  const moYe = Math.ceil(total / 10) || 1;
+  document.getElementById('pageInfo').textContent = '第 ' + curPage + ' / ' + moYe + ' 页，共 ' + total + ' 条';
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= moYe;
+}
+
+function resetForm() {
+  document.getElementById('qName').value = '';
+  document.getElementById('qPhone').value = '';
+  document.getElementById('qType').value = '';
+  document.getElementById('qAudit').value = '';
+  search(1);
+}
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modalTitle').textContent = '报名登记';
+  ['f_name', 'f_age', 'f_phone', 'f_job', 'f_city', 'f_wish']
+    .forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f_sex').value = 'nan';
+  targetType = '';
+  document.getElementById('f_target').value = '';
+  document.getElementById('f_targetId').innerHTML =
+    '<option value="">先选对象类型</option>';
+  document.getElementById('modal').classList.add('show');
+}
+
+async function openEdit(id) {
+  const r = await call('/baoMing/detail?bm_id=' + id);
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  const b = r.data;
+  editId = id;
+  document.getElementById('modalTitle').textContent = '编辑报名';
+  document.getElementById('f_name').value = b.xing_ming;
+  document.getElementById('f_sex').value = b.xing_bie;
+  document.getElementById('f_age').value = b.nian_ling;
+  document.getElementById('f_phone').value = b.dian_hua;
+  document.getElementById('f_job').value = b.zhi_ye || '';
+  document.getElementById('f_city').value = b.cheng_shi || '';
+  document.getElementById('f_wish').value = b.yao_qiu || '';
+  if (b.zhuan_chao_id) {
+    targetType = 'zhuanChang';
+    document.getElementById('f_target').value = 'zhuanChang';
+    await loadTargets();
+    document.getElementById('f_targetId').value = b.zhuan_chao_id;
+  } else if (b.huo_dong_id) {
+    targetType = 'huoDong';
+    document.getElementById('f_target').value = 'huoDong';
+    await loadTargets();
+    document.getElementById('f_targetId').value = b.huo_dong_id;
+  }
+  document.getElementById('modal').classList.add('show');
+}
+
+async function loadTargets() {
+  targetType = document.getElementById('f_target').value;
+  const sel = document.getElementById('f_targetId');
+  sel.innerHTML = '<option value="">加载中…</option>';
+  if (!targetType) {
+    sel.innerHTML = '<option value="">先选对象类型</option>';
+    return;
+  }
+  let r;
+  if (targetType === 'zhuanChang') {
+    r = await call('/zhuanChang/list?ye=1&da_xiao=100');
+  } else {
+    r = await call('/huoDong/list?ye=1&da_xiao=100');
+  }
+  if (!r.ok) { sel.innerHTML = '<option value="">加载失败</option>'; return; }
+  const rows = r.data.lie_biao;
+  sel.innerHTML = rows.map(function (t) {
+    return '<option value="' + t.id + '">' + esc(t.ming_cheng) + '</option>';
+  }).join('');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+async function save() {
+  const body = {
+    xing_ming: document.getElementById('f_name').value.trim(),
+    xing_bie: document.getElementById('f_sex').value,
+    nian_ling: parseInt(document.getElementById('f_age').value) || 0,
+    dian_hua: document.getElementById('f_phone').value.trim(),
+    zhi_ye: document.getElementById('f_job').value.trim(),
+    cheng_shi: document.getElementById('f_city').value.trim(),
+    yao_qiu: document.getElementById('f_wish').value.trim(),
+    zhuan_chao_id: targetType === 'zhuanChang'
+      ? parseInt(document.getElementById('f_targetId').value) || null : null,
+    huo_dong_id: targetType === 'huoDong'
+      ? parseInt(document.getElementById('f_targetId').value) || null : null,
+    shen_he: editId ? undefined : 'daishenhe',
+  };
+  if (!body.xing_ming || !body.dian_hua || !body.nian_ling) {
+    showMsg('姓名、年龄、手机号都要填', false);
+    return;
+  }
+  const r = editId
+    ? await call('/baoMing/update?bm_id=' + editId, { method: 'POST', body: body })
+    : await call('/baoMing/add', { method: 'POST', body: body });
+  if (r.ok) { showMsg(r.msg, true); closeModal(); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function auditOne(id, result) {
+  const r = await call('/baoMing/shenHe', {
+    method: 'POST',
+    body: { id: id, shen_he: result },
+  });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function del(id) {
+  if (!confirm('删除这条报名记录？关联的签到会同步失效。')) return;
+  const r = await call('/baoMing/delete?bm_id=' + id, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+search(1);
+</script>
+</body>
+</html>

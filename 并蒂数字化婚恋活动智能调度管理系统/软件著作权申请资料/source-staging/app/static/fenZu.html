@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人员分组 - 并蒂数字化婚恋活动智能调度管理系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span class="logo">并蒂数字化婚恋活动智能调度管理系统</span>
+  <nav>
+    <a href="/dashboard.html">首页</a>
+    <a href="/zhuanChang.html">线上专场</a>
+    <a href="/huoDong.html">线下活动</a>
+    <a href="/baoMing.html">报名管理</a>
+    <a href="/fenZu.html" class="on">人员分组</a>
+    <a href="/paiQi.html">场次排期</a>
+    <a href="/qianDao.html">签到管理</a>
+    <a href="/tongJi.html">数据复盘</a>
+  </nav>
+  <span class="who">管理员 <button onclick="tuiChu()">退出登录</button></span>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>人员分组</h2>
+    <div class="toolbar">
+      <input id="qName" placeholder="分组名称">
+      <select id="qType">
+        <option value="">全部类型</option>
+        <option value="an_nian_dao">按年龄</option>
+        <option value="an_xing_qu">按兴趣</option>
+      </select>
+      <button class="btn" onclick="search(1)">查询</button>
+      <button class="btn ghost" onclick="resetForm()">重置</button>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openAdd()">新建分组</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>分组名称</th><th>所属对象</th><th>类型</th><th>组长</th>
+            <th>容量</th><th>组内人数</th><th>操作</th></tr>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" onclick="search(curPage-1)">上一页</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" onclick="search(curPage+1)">下一页</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="memberModal">
+  <div class="modal">
+    <h3 id="memberTitle">组员名单</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>姓名</th><th>性别</th><th>年龄</th><th>手机号</th>
+            <th>审核</th><th>签到</th><th>操作</th></tr>
+        <tbody id="memberBody"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeMember()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="assignModal">
+  <div class="modal">
+    <h3>分配人员入组</h3>
+    <div class="form-grid">
+      <div class="full"><label>选择报名人员（可多选）</label>
+        <select id="assignList" multiple size="8"></select></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeAssign()">取消</button>
+      <button class="btn" onclick="assignSave()">分入本组</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">新建分组</h3>
+    <div class="form-grid">
+      <div><label>分组名称 *</label><input id="f_name"></div>
+      <div><label>所属对象类型 *</label>
+        <select id="f_ownerType">
+          <option value="zhuanChang">线上专场</option>
+          <option value="huoDong">线下活动</option>
+        </select>
+      </div>
+      <div><label>所属专场/活动 *</label>
+        <select id="f_ownerId"><option value="">先选类型</option></select></div>
+      <div><label>分组类型 *</label>
+        <select id="f_type">
+          <option value="an_nian_dao">按年龄</option>
+          <option value="an_xing_qu">按兴趣</option>
+        </select>
+      </div>
+      <div><label>组长</label><input id="f_leader"></div>
+      <div><label>容量上限</label><input id="f_cap" type="number" min="0" value="0"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="save()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+let curPage = 1, total = 0, editId = null, memberFzId = null;
+
+async function tuiChu() {
+  await call('/denglu/tuiChu', { method: 'POST' });
+  clearToken();
+  location.href = '/';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function search(page) {
+  curPage = page || 1;
+  const name = document.getElementById('qName').value.trim();
+  const type = document.getElementById('qType').value;
+  const r = await call('/fenZu/list?ming_cheng=' + encodeURIComponent(name)
+    + '&lei_xing=' + type + '&ye=' + curPage + '&da_xiao=10');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  total = r.data.zong;
+  const rows = r.data.lie_biao;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="7" class="empty">还没有分组，新建一个吧</td></tr>';
+  }
+  rows.forEach(function (f) {
+    html += '<tr><td>' + esc(f.ming_cheng) + '</td><td>'
+      + esc(f.shu_ying_ming_cheng || '-') + '</td><td>'
+      + (f.lei_xing === 'an_nian_dao' ? '按年龄' : '按兴趣')
+      + '</td><td>' + esc(f.zu_zhang || '-') + '</td><td>' + f.rong_e
+      + '</td><td>' + f.nei_cheng_zhang + '</td>'
+      + '<td><button class="btn small ghost" onclick="openMember(' + f.id
+      + ')">组员</button> '
+      + '<button class="btn small" onclick="openAssign(' + f.id
+      + ')">分配</button> '
+      + '<button class="btn small ghost" onclick="openEdit(' + f.id
+      + ')">编辑</button> '
+      + '<button class="btn small danger" onclick="del(' + f.id
+      + ')">删除</button></td></tr>';
+  });
+  document.getElementById('tbody').innerHTML = html;
+  const moYe = Math.ceil(total / 10) || 1;
+  document.getElementById('pageInfo').textContent = '第 ' + curPage + ' / ' + moYe + ' 页，共 ' + total + ' 条';
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= moYe;
+}
+
+function resetForm() {
+  document.getElementById('qName').value = '';
+  document.getElementById('qType').value = '';
+  search(1);
+}
+
+async function loadOwners(type, keepId) {
+  const sel = document.getElementById('f_ownerId');
+  sel.innerHTML = '<option value="">加载中…</option>';
+  const r = type === 'zhuanChang'
+    ? await call('/zhuanChang/list?ye=1&da_xiao=100')
+    : await call('/huoDong/list?ye=1&da_xiao=100');
+  if (!r.ok) { sel.innerHTML = '<option value="">加载失败</option>'; return; }
+  sel.innerHTML = r.data.lie_biao.map(function (t) {
+    return '<option value="' + t.id + '"' + (t.id === keepId ? ' selected' : '')
+      + '>' + esc(t.ming_cheng) + '</option>';
+  }).join('');
+}
+
+document.getElementById('f_ownerType').onchange = function () {
+  loadOwners(this.value);
+};
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modalTitle').textContent = '新建分组';
+  document.getElementById('f_name').value = '';
+  document.getElementById('f_leader').value = '';
+  document.getElementById('f_cap').value = 0;
+  document.getElementById('f_type').value = 'an_nian_dao';
+  document.getElementById('f_ownerType').value = 'zhuanChang';
+  loadOwners('zhuanChang');
+  document.getElementById('modal').classList.add('show');
+}
+
+async function openEdit(id) {
+  const r = await call('/fenZu/detail?fz_id=' + id);
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  const f = r.data;
+  editId = id;
+  document.getElementById('modalTitle').textContent = '编辑分组';
+  document.getElementById('f_name').value = f.ming_cheng;
+  document.getElementById('f_leader').value = f.zu_zhang;
+  document.getElementById('f_cap').value = f.rong_e;
+  document.getElementById('f_type').value = f.lei_xing;
+  document.getElementById('f_ownerType').value = f.shu_ying_lei_xing;
+  await loadOwners(f.shu_ying_lei_xing, f.shu_ying_id);
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+async function save() {
+  const body = {
+    ming_cheng: document.getElementById('f_name').value.trim(),
+    shu_ying_id: parseInt(document.getElementById('f_ownerId').value) || 0,
+    shu_ying_lei_xing: document.getElementById('f_ownerType').value,
+    lei_xing: document.getElementById('f_type').value,
+    zu_zhang: document.getElementById('f_leader').value.trim(),
+    rong_e: parseInt(document.getElementById('f_cap').value) || 0,
+  };
+  if (!body.ming_cheng || !body.shu_ying_id) {
+    showMsg('名称和所属对象都要填', false);
+    return;
+  }
+  const r = editId
+    ? await call('/fenZu/update?fz_id=' + editId, { method: 'POST', body: body })
+    : await call('/fenZu/add', { method: 'POST', body: body });
+  if (r.ok) { showMsg(r.msg, true); closeModal(); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function del(id) {
+  if (!confirm('删除这个分组？组里的人会一起移出。')) return;
+  const r = await call('/fenZu/delete?fz_id=' + id, { method: 'POST' });
+  if (r.ok) { showMsg(r.msg, true); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function openMember(id) {
+  memberFzId = id;
+  const r = await call('/fenZu/member?fz_id=' + id);
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  document.getElementById('memberTitle').textContent =
+    r.data.fen_zu.ming_cheng + ' · 组员名单';
+  const rows = r.data.cheng_yuan;
+  let html = '';
+  if (!rows.length) {
+    html = '<tr><td colspan="7" class="empty">组里还没有人，点「分配」把人分进来</td></tr>';
+  }
+  rows.forEach(function (m) {
+    html += '<tr><td>' + esc(m.xing_ming) + '</td>'
+      + '<td>' + (m.xing_bie === 'nan' ? '男' : '女') + '</td><td>' + m.nian_ling
+      + '</td><td>' + esc(m.dian_hua) + '</td><td>' + shenHeTag(m.shen_he)
+      + '</td><td>' + (m.qd_zhuang_tai === 'yi_qiandao'
+        ? tag('green', '已签到') : tag('gray', '未签到'))
+      + '</td><td><button class="btn small danger" onclick="removeMember('
+      + m.id + ')">移出</button></td></tr>';
+  });
+  document.getElementById('memberBody').innerHTML = html;
+  document.getElementById('memberModal').classList.add('show');
+}
+
+function closeMember() {
+  document.getElementById('memberModal').classList.remove('show');
+}
+
+async function openAssign(fzId) {
+  memberFzId = fzId;
+  const r = await call('/baoMing/list?ye=1&da_xiao=200');
+  if (!r.ok) { showMsg(r.msg, false); return; }
+  const opts = r.data.lie_biao.map(function (b) {
+    const obj = b.zhuan_chao_ming_cheng || b.huo_dong_ming_cheng || '未选对象';
+    return '<option value="' + b.id + '">' + esc(b.xing_ming)
+      + '（' + esc(obj) + '，' + (b.shen_he === 'tongguo'
+      ? '已通过' : '待审核') + '）</option>';
+  }).join('');
+  document.getElementById('assignList').innerHTML = opts;
+  document.getElementById('assignModal').classList.add('show');
+}
+
+function closeAssign() {
+  document.getElementById('assignModal').classList.remove('show');
+}
+
+async function assignSave() {
+  const sel = document.getElementById('assignList');
+  const ids = Array.from(sel.selectedOptions).map(function (o) {
+    return parseInt(o.value);
+  });
+  if (!ids.length) { showMsg('要先勾选人员', false); return; }
+  const r = await call('/fenZu/addMember', {
+    method: 'POST',
+    body: { id: memberFzId, bao_ming_ids: ids },
+  });
+  if (r.ok) { showMsg(r.msg, true); closeAssign(); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+async function removeMember(bmId) {
+  if (!confirm('把这个人移出本组？')) return;
+  const r = await call('/fenZu/removeMember', {
+    method: 'POST',
+    body: { fz_id: memberFzId, bao_ming_ids: [bmId] },
+  });
+  if (r.ok) { showMsg(r.msg, true); openMember(memberFzId); search(curPage); }
+  else showMsg(r.msg, false);
+}
+
+search(1);
+</script>
+</body>
+</html>
