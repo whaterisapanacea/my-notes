@@ -1,0 +1,5 @@
+{
+  "application_fields_confirmed": true,
+  "confirmation_note": "用户确认全部字段：开发完成日期 2026-12-09，发表状态未发表，硬件环境 12th Gen Intel Core i9-12900H / 16GB内存（开发与运行同），开发操作系统 Windows 11，开发环境 Windows 11/开发工具 Visual Studio Code，运行平台 Windows 10/11 或同类桌面系统 + 现代浏览器，支撑环境 Python 3.10+、FastAPI、Uvicorn、SQLite、现代浏览器，编程语言 Python、JavaScript、HTML、CSS、SQL，源程序量 6755（剔除注释与空行口径），著作权人张三（自然人，证件类型与证件号待填报时补充）。商标文字「米芒科技」用户选择保留原名称并提供商标证明，商标注册证复印件或书面声明待用户提供，填报时上传至「其他相关证明文件」。",
+  "confirmed_at": "2026-12-09T06:23:45+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者用 Playwright 以 1440x1000 桌面视口重新截取全部功能页与弹窗",
+  "confirmed_at": "2026-12-09T09:35:59+00:00"
+}
