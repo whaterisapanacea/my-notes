@@ -1,0 +1,1292 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.9\\米芒科技推流账号权限与设备配置管理软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 0,
+  "estimated_selected_pages": 0,
+  "estimated_all_candidate_lines": 8012,
+  "estimated_all_candidate_pages": 161,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 85,
+      "material_line_count": 69,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/auth.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 24,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/beifen.py",
+      "selected": true,
+      "line_count": 40,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/beifen_download.py",
+      "selected": true,
+      "line_count": 19,
+      "material_line_count": 14,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/bindmap.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 10,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/canshu.py",
+      "selected": true,
+      "line_count": 37,
+      "material_line_count": 27,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/daochu.py",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 17,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/export_csv.py",
+      "selected": true,
+      "line_count": 63,
+      "material_line_count": 55,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/fenzu.py",
+      "selected": true,
+      "line_count": 39,
+      "material_line_count": 27,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/guihua.py",
+      "selected": true,
+      "line_count": 24,
+      "material_line_count": 18,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/guilue.py",
+      "selected": true,
+      "line_count": 54,
+      "material_line_count": 40,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/huihua.py",
+      "selected": true,
+      "line_count": 22,
+      "material_line_count": 16,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/ipmgmt.py",
+      "selected": true,
+      "line_count": 27,
+      "material_line_count": 19,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/jianhui.py",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 36,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/jiaoge.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 13,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/juese.py",
+      "selected": true,
+      "line_count": 33,
+      "material_line_count": 23,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/juxiao.py",
+      "selected": true,
+      "line_count": 60,
+      "material_line_count": 44,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/moban.py",
+      "selected": true,
+      "line_count": 42,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/peizhi_biangeng.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 13,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/piliang.py",
+      "selected": true,
+      "line_count": 28,
+      "material_line_count": 22,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/quanxian_biangeng.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 13,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/retention.py",
+      "selected": true,
+      "line_count": 26,
+      "material_line_count": 20,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/rizhi.py",
+      "selected": true,
+      "line_count": 36,
+      "material_line_count": 29,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/shebei.py",
+      "selected": true,
+      "line_count": 57,
+      "material_line_count": 43,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/shebei_zhuangtai.py",
+      "selected": true,
+      "line_count": 25,
+      "material_line_count": 19,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/stats.py",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/weihu.py",
+      "selected": true,
+      "line_count": 20,
+      "material_line_count": 14,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/xunjian.py",
+      "selected": true,
+      "line_count": 26,
+      "material_line_count": 20,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/yichang_denglu.py",
+      "selected": true,
+      "line_count": 51,
+      "material_line_count": 39,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/yonghu.py",
+      "selected": true,
+      "line_count": 69,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/routers/zhuangtai.py",
+      "selected": true,
+      "line_count": 25,
+      "material_line_count": 19,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/aggregate.py",
+      "selected": true,
+      "line_count": 37,
+      "material_line_count": 23,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/audit.py",
+      "selected": true,
+      "line_count": 9,
+      "material_line_count": 5,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/auth.py",
+      "selected": true,
+      "line_count": 88,
+      "material_line_count": 69,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/batch.py",
+      "selected": true,
+      "line_count": 62,
+      "material_line_count": 56,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/beifen.py",
+      "selected": true,
+      "line_count": 82,
+      "material_line_count": 67,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/bindmap.py",
+      "selected": true,
+      "line_count": 9,
+      "material_line_count": 5,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/canshu.py",
+      "selected": true,
+      "line_count": 80,
+      "material_line_count": 72,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/daochu.py",
+      "selected": true,
+      "line_count": 33,
+      "material_line_count": 29,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/export_csv.py",
+      "selected": true,
+      "line_count": 31,
+      "material_line_count": 25,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/fenzu.py",
+      "selected": true,
+      "line_count": 73,
+      "material_line_count": 62,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/guilue.py",
+      "selected": true,
+      "line_count": 132,
+      "material_line_count": 110,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/huihua.py",
+      "selected": true,
+      "line_count": 10,
+      "material_line_count": 6,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/ipmgmt.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 24,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/jianhui.py",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 114,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/jiaoge.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 27,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/juese.py",
+      "selected": true,
+      "line_count": 70,
+      "material_line_count": 57,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/moban.py",
+      "selected": true,
+      "line_count": 86,
+      "material_line_count": 75,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/peizhi.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/quanxian.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/retention.py",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 36,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/rizhi.py",
+      "selected": true,
+      "line_count": 21,
+      "material_line_count": 14,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/shebei.py",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 98,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/stats.py",
+      "selected": true,
+      "line_count": 40,
+      "material_line_count": 28,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/validate.py",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 33,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/weihu.py",
+      "selected": true,
+      "line_count": 31,
+      "material_line_count": 26,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/xunjian.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 26,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/yichang.py",
+      "selected": true,
+      "line_count": 84,
+      "material_line_count": 66,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/yonghu.py",
+      "selected": true,
+      "line_count": 143,
+      "material_line_count": 125,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/services/zhuangtai.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 64,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/aggregate.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 59,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/audit.py",
+      "selected": true,
+      "line_count": 81,
+      "material_line_count": 78,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/batch.py",
+      "selected": true,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/beifen.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 81,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/bindmap.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 26,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/canshu.py",
+      "selected": true,
+      "line_count": 63,
+      "material_line_count": 53,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/daochu.py",
+      "selected": true,
+      "line_count": 36,
+      "material_line_count": 29,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/denglu.py",
+      "selected": true,
+      "line_count": 49,
+      "material_line_count": 39,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/export_csv.py",
+      "selected": true,
+      "line_count": 101,
+      "material_line_count": 97,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/fenzu.py",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 42,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/guilue.py",
+      "selected": true,
+      "line_count": 84,
+      "material_line_count": 68,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/huihua.py",
+      "selected": true,
+      "line_count": 33,
+      "material_line_count": 27,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/ipmgmt.py",
+      "selected": true,
+      "line_count": 41,
+      "material_line_count": 33,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/jianhui.py",
+      "selected": true,
+      "line_count": 42,
+      "material_line_count": 32,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/juese.py",
+      "selected": true,
+      "line_count": 72,
+      "material_line_count": 56,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/moban.py",
+      "selected": true,
+      "line_count": 76,
+      "material_line_count": 61,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/peizhi.py",
+      "selected": true,
+      "line_count": 37,
+      "material_line_count": 35,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/quanxian.py",
+      "selected": true,
+      "line_count": 43,
+      "material_line_count": 39,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/retention.py",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 29,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/rizhi.py",
+      "selected": true,
+      "line_count": 76,
+      "material_line_count": 70,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/shebei.py",
+      "selected": true,
+      "line_count": 102,
+      "material_line_count": 82,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/stats.py",
+      "selected": true,
+      "line_count": 109,
+      "material_line_count": 89,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/weihu.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 22,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/xunjian.py",
+      "selected": true,
+      "line_count": 46,
+      "material_line_count": 42,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/yichang.py",
+      "selected": true,
+      "line_count": 118,
+      "material_line_count": 94,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/yonghu.py",
+      "selected": true,
+      "line_count": 138,
+      "material_line_count": 112,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/dao/zhuangtai.py",
+      "selected": true,
+      "line_count": 96,
+      "material_line_count": 82,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/auth.py",
+      "selected": true,
+      "line_count": 6,
+      "material_line_count": 4,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/beifen.py",
+      "selected": true,
+      "line_count": 9,
+      "material_line_count": 5,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/canshu.py",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 11,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/fenzu.py",
+      "selected": true,
+      "line_count": 21,
+      "material_line_count": 13,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/huihua.py",
+      "selected": true,
+      "line_count": 5,
+      "material_line_count": 3,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/juese.py",
+      "selected": true,
+      "line_count": 18,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/moban.py",
+      "selected": true,
+      "line_count": 18,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/shebei.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 22,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/yichang.py",
+      "selected": true,
+      "line_count": 5,
+      "material_line_count": 3,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/yonghu.py",
+      "selected": true,
+      "line_count": 42,
+      "material_line_count": 32,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/models/zhuangtai.py",
+      "selected": true,
+      "line_count": 13,
+      "material_line_count": 9,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/static/beifen.html",
+      "selected": true,
+      "line_count": 148,
+      "material_line_count": 140,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/bindmap.html",
+      "selected": false,
+      "line_count": 83,
+      "material_line_count": 80,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/canshu.html",
+      "selected": true,
+      "line_count": 180,
+      "material_line_count": 170,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/changyong-ip.html",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 105,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：体现界面交互与接口调用"
+    },
+    {
+      "path": "app/static/common.js",
+      "selected": true,
+      "line_count": 181,
+      "material_line_count": 160,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/fenzu.html",
+      "selected": true,
+      "line_count": 137,
+      "material_line_count": 128,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/guilue.html",
+      "selected": true,
+      "line_count": 239,
+      "material_line_count": 227,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/huihua.html",
+      "selected": false,
+      "line_count": 84,
+      "material_line_count": 80,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/jianhui.html",
+      "selected": true,
+      "line_count": 171,
+      "material_line_count": 160,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/jiaoge.html",
+      "selected": true,
+      "line_count": 90,
+      "material_line_count": 86,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：体现界面交互与接口调用"
+    },
+    {
+      "path": "app/static/juese.html",
+      "selected": true,
+      "line_count": 162,
+      "material_line_count": 152,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 58,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/moban.html",
+      "selected": true,
+      "line_count": 171,
+      "material_line_count": 161,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/peizhi-biangeng.html",
+      "selected": false,
+      "line_count": 107,
+      "material_line_count": 102,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/quanxian-biangeng.html",
+      "selected": false,
+      "line_count": 105,
+      "material_line_count": 100,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/rizhi.html",
+      "selected": true,
+      "line_count": 131,
+      "material_line_count": 125,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/shebei-zhuangtai.html",
+      "selected": false,
+      "line_count": 168,
+      "material_line_count": 159,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/shebei.html",
+      "selected": true,
+      "line_count": 250,
+      "material_line_count": 237,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/weihu.html",
+      "selected": true,
+      "line_count": 100,
+      "material_line_count": 92,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：体现界面交互与接口调用"
+    },
+    {
+      "path": "app/static/xunjian.html",
+      "selected": false,
+      "line_count": 158,
+      "material_line_count": 150,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/yichang-denglu.html",
+      "selected": true,
+      "line_count": 129,
+      "material_line_count": 123,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/yonghu.html",
+      "selected": true,
+      "line_count": 231,
+      "material_line_count": 221,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/static/zhuangtai.html",
+      "selected": false,
+      "line_count": 164,
+      "material_line_count": 155,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/common.css",
+      "selected": true,
+      "line_count": 335,
+      "material_line_count": 302,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "前端页面与脚本：体现界面交互与接口调用，约占抽取代码有效行数 10%"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 119,
+      "material_line_count": 93,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/config.py",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 15,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 28,
+      "material_line_count": 21,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "后端核心源码：路由层、业务服务层、数据访问层、请求模型层与建表脚本，体现软件主要功能实现逻辑"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 261,
+      "material_line_count": 224,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 247,
+      "material_line_count": 208,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认代码文件选择：已去除 schema.sql 与 data.sql，补入 changyong-ip.html、jiaoge.html、weihu.html 三个前端页面，共选取 118 个文件（后端 Python 源码 + 前端页面与脚本）。",
+  "confirmed_at": "2026-12-09T06:32:21+00:00"
+}

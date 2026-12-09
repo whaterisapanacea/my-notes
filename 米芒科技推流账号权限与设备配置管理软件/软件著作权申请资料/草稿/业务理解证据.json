@@ -1,0 +1,137 @@
+{
+  "software_name": "米芒科技推流账号权限与设备配置管理软件",
+  "project_root": "D:\\Desktop\\软著\\12.9\\米芒科技推流账号权限与设备配置管理软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "README.md",
+      "size": 3099,
+      "headings": [
+        "米芒科技推流账号权限与设备配置管理软件 V1.0",
+        "运行要求",
+        "启动",
+        "演示账号",
+        "功能模块",
+        "接口清单",
+        "目录结构"
+      ],
+      "opening": "米芒科技推流账号权限与设备配置管理软件 V1.0 推流账号分组、角色权限、登录鉴权、设备绑定、配置备份、参数管理与各类记录审计的管理系统。 运行要求 - Python 3.10 或更高（本机 3.12 验证通过） - 依赖：fastapi、uvicorn（见 requirements.txt） - SQLite 为内嵌库，不需要安装数据库服务，数据文件 data/app.db 首次启动自动生成 启动 方式一：双击 start.bat （自动装依赖、自动顺延端口、自动打开浏览器） 方式二：命令行 启动后访问 http://localhost:8080/static/login.html 演示账号 账号 密码 角色 --- --- --- admin admin888 管理员 tuisli01 tsl12345 推流员 yunwei01 yw123456 运维 kefu01 kf123456 只读访客 功能模块 - 账号管理：账号分组、角色分配、启用/禁用、软删除（历史记录保留） - 角色权限：7 个权限项可勾选，角色被账号使用时不可删除 - 设备管理：设备编号唯一、IP 校验、绑定分组或账号、绑定变更留痕 - 配置备份：一键备份当前参数、按备份恢复、恢复状态跟踪 - 参数管理：编码格式、码率、分辨率、帧率、推流地址等参数的增删改 - 状态记录：账号/设备状态变更必须填原因，记录只增不删 - 操作日志：所有写操作自动记录，支持按人/类型/时间查询与 CSV 导出 - 权限变更、配置变更：角色调整、参数与绑定变动自动留痕 - 异常登录提醒：10 分钟内失败 5 次、非常用 IP、禁用账号尝试登录自动生成提醒，可标记已处理 接口清单 模块 接口 --- --- 登录 POST /denglu、POST /denglu/dengchu 账号 /yonghu/list、/show、/add、/update、/delete、/status 分组 /fenzu/list、/add、/update、/delete 角色 /juese/list、/add、/update、/delete 设"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 29,
+      "headings": [],
+      "opening": "fastapi =0.110 uvicorn =0.27"
+    },
+    {
+      "path": "测试报告.md",
+      "size": 6580,
+      "headings": [
+        "测试报告：米芒科技推流账号权限与设备配置管理软件",
+        "一、接口测试",
+        "二、数据库落库核对",
+        "三、浏览器逐功能操作",
+        "四、AI 味自检",
+        "五、遗留问题"
+      ],
+      "opening": "测试报告：米芒科技推流账号权限与设备配置管理软件 - 测试日期：2026-12-09 - 项目路径： D:\\Desktop\\软著\\12.9\\米芒科技推流账号权限与设备配置管理软件 - 技术栈：Python 3.12 + FastAPI + SQLite（内嵌），前端原生 HTML/CSS/JS - 后端代码量：4011 行（非空行，不含前端） - 测试方式：接口逐条调用（正常用例 + 边界用例）+ 浏览器逐功能操作 一、接口测试 用脚本逐接口调用，覆盖正常流程与边界情况（空参数、重复数据、不存在的 id、非法格式等）。 用例 请求 期望 实际 --- --- --- --- --- 1 登录成功 POST /denglu admin/admin888 ok + token 通过 2 错误密码 POST /denglu 错误密码 拒绝并记失败 通过 3 禁用账号登录 POST /denglu tuisli03 拒绝 + 生成异常提醒 通过 4 未登录访问 GET /yonghu/list 无 token 401 通过 5 账号列表 GET /yonghu/list 带分组/角色名 通过 6 账号模糊查询 GET /yonghu/list?zhangHaoMing=tuisli ≥2 条 通过 7 账号按状态查询 zhuangTai=禁用 全部禁用 通过 8 新增账号 POST /yonghu/add 落库成功 通过 9 账号名重复 重复新增 拒绝 通过 10 密码过短 5 位密码 拒绝 通过 11 邮箱格式错误 not-an-email 拒绝 通过 12 电话格式错误 abc 拒绝 通过 13 编辑账号（含角色变更） POST /yonghu/update 权限变更留痕 通过 14 修改密码（旧密码校验） POST /yonghu/password 旧密码错则拒绝 通过 15 新密码可登录 登录新密码 ok 通过 16 绑定设备时删账号 POST /yonghu/delete id=2 拒绝 通过 17 无绑定可删除 删除 testapi01 软删除 通过 18 分组列表"
+    },
+    {
+      "path": "需求确认.md",
+      "size": 6182,
+      "headings": [
+        "需求确认：米芒科技推流账号权限与设备配置管理软件",
+        "一、功能清单",
+        "二、选型方案",
+        "三、校验与业务规则",
+        "四、页面清单（共 9 个）"
+      ],
+      "opening": "需求确认：米芒科技推流账号权限与设备配置管理软件 一、功能清单 功能点 列表字段 查询条件 新增/编辑字段 删除规则 对应接口 对应页面 --- --- --- --- --- --- --- 推流账号管理 账号名、用户名、电话、邮箱、所属分组、角色、状态、描述、创建时间 账号名模糊、分组、角色、状态 账号名、用户名、密码、电话、邮箱、分组、角色、状态、描述 软删除（保留日志引用），删除前校验是否被设备绑定 /yonghu/list、/yonghu/add、/yonghu/update、/yonghu/delete、/yonghu/status 账号管理页 账号分组管理 分组名、描述、账号数、创建时间 分组名模糊 分组名、描述 分组下仍有账号时禁止删除，提示先迁移账号 /fenzu/list、/fenzu/add、/fenzu/update、/fenzu/delete 分组管理页 角色权限管理 角色名、描述、权限项数、创建时间 角色名模糊 角色名、描述、权限勾选（查看/新增/编辑/删除/备份/恢复/导出） 角色仍被账号使用时禁止删除 /juese/list、/juese/add、/juese/update、/juese/delete 角色管理页 登录鉴权 - - 用户名、密码 - /denglu、/dengchu 登录页 推流设备管理 设备名、设备编号、IP、型号、状态、绑定对象、绑定时间 设备名模糊、编号、状态、绑定对象 设备名、设备编号、IP、型号、状态、绑定分组/账号 设备有配置或备份记录时禁止删除 /shebei/list、/shebei/add、/shebei/update、/shebei/delete、/shebei/bind 设备管理页 设备配置备份 设备名、备份内容摘要、备份时间、恢复状态、操作人 设备名、备份时间范围 手动触发备份（自动存档当前参数） 备份记录永久保留，不可删除 /beifen/list、/beifen/add（手动备份）、/beifen/restore 配置备份页 设备参数管理 设备名、参数名、参数值、更新时间、更新人 设备名、参数名"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "米芒科技推流账号权限与设备配置管理软件",
+    "software_name_candidate": "米芒科技推流账号权限与设备配置管理软件",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "aggregate",
+      "audit",
+      "auth",
+      "batch",
+      "beifen",
+      "bindmap",
+      "canshu",
+      "daochu",
+      "export csv",
+      "fenzu",
+      "guilue",
+      "huihua",
+      "ipmgmt",
+      "jianhui",
+      "jiaoge",
+      "juese",
+      "moban",
+      "peizhi",
+      "quanxian",
+      "retention",
+      "rizhi",
+      "shebei",
+      "stats",
+      "validate",
+      "weihu",
+      "xunjian",
+      "yichang",
+      "yonghu",
+      "zhuangtai",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/aggregate.py",
+      "app/services/audit.py",
+      "app/services/auth.py",
+      "app/services/batch.py",
+      "app/services/beifen.py",
+      "app/services/bindmap.py",
+      "app/services/canshu.py",
+      "app/services/daochu.py",
+      "app/services/export_csv.py",
+      "app/services/fenzu.py",
+      "app/services/guilue.py",
+      "app/services/huihua.py",
+      "app/services/ipmgmt.py",
+      "app/services/jianhui.py",
+      "app/services/jiaoge.py",
+      "app/services/juese.py",
+      "app/services/moban.py",
+      "app/services/peizhi.py",
+      "app/services/quanxian.py",
+      "app/services/retention.py",
+      "app/services/rizhi.py",
+      "app/services/shebei.py",
+      "app/services/stats.py",
+      "app/services/validate.py",
+      "app/services/weihu.py",
+      "app/services/xunjian.py",
+      "app/services/yichang.py",
+      "app/services/yonghu.py",
+      "app/services/zhuangtai.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}
