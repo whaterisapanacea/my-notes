@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报名审核 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>报名审核</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <select id="fHuodong" onchange="loadList(1)"></select>
+        <select id="fStatus" onchange="loadList(1)">
+          <option value="">全部状态</option>
+          <option>待审核</option><option>通过</option>
+          <option>驳回</option><option>作废</option>
+        </select>
+        <input type="date" id="rStart" onchange="loadList(1)">
+        <span class="hint">至</span>
+        <input type="date" id="rEnd" onchange="loadList(1)">
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="batchBtn"
+          onclick="batchAudit('通过')">批量通过</button>
+        <button class="btn btn-danger btn-sm" id="batchRejectBtn"
+          onclick="batchAudit('驳回')">批量驳回</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th style="width:34px"><input type="checkbox" id="checkAll"
+              onchange="toggleAll(this)"></th>
+            <th>活动</th><th>姓名</th><th>单位</th><th>手机号</th>
+            <th>提交时间</th><th>状态</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="auditMask">
+  <div class="modal" style="width:520px">
+    <div class="modal-head">
+      <h3 id="auditTitle">审核报名</h3>
+      <span class="close" onclick="closeModal('auditMask')">×</span>
+    </div>
+    <div class="modal-body" id="auditBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('auditMask')">取消</button>
+      <button class="btn btn-danger" id="rejectBtn"
+        onclick="doAudit('驳回')">驳回</button>
+      <button class="btn btn-primary" id="passBtn"
+        onclick="doAudit('通过')">通过</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+var currentHuodong = "";
+var currentAuditId = 0;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("baoming");
+  var hd = await api("/huodong/list?ye=1&da_xiao=100");
+  var sel = document.getElementById("fHuodong");
+  sel.innerHTML = '<option value="">全部活动</option>' +
+    hd.rows.map(function (h) {
+      return '<option value="' + h.ming_cheng + "｜" + h.id +
+        '">' + h.ming_cheng + "</option>";
+    }).join("");
+  loadList(1);
+}
+
+function huodongParam() {
+  var v = document.getElementById("fHuodong").value;
+  if (!v) return 0;
+  return parseInt(v.split("｜")[1]);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/baoming/search" + qs({
+    ye: p, da_xiao: 15, huodong_id: huodongParam(),
+    zhuang_tai: document.getElementById("fStatus").value,
+    start: document.getElementById("rStart").value,
+    end: document.getElementById("rEnd").value
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty">' +
+      "<b>没有符合条件的报名</b>换个筛选条件看看</div></td></tr>";
+    document.getElementById("pager").innerHTML = "";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (r) {
+    var ops = "";
+    if (r.zhuang_tai === "待审核") {
+      ops = '<button class="btn btn-sm btn-primary" onclick="openAudit(' +
+        r.id + ')">审核</button>';
+    } else if (r.zhuang_tai === "通过") {
+      ops = '<button class="btn btn-sm btn-danger" onclick="reaudit(' +
+        r.id + ')">复核驳回</button>';
+    }
+    if (r.zhuang_tai !== "作废") {
+      ops += ' <button class="btn btn-sm" onclick="voidRow(' + r.id +
+        ')">作废</button>';
+    }
+    ops += ' <button class="btn btn-sm" onclick="viewDetail(' + r.id +
+      ')">详情</button>';
+    var checked = r.zhuang_tai === "待审核" ? " checked" : "";
+    return "<tr><td><input type=\"checkbox\" class=\"row-check\"" +
+      checked + " value=\"" + r.id + '"></td><td>' +
+      r.huodong_ming_cheng + "</td><td>" + r.xing_ming +
+      "</td><td>" + r.dan_wei + "</td><td>" + r.shou_ji_phone +
+      "</td><td>" + r.ti_jiao_shijian + "</td><td>" +
+      statusBadge(r.zhuang_tai) + '</td><td class="ops">' + ops +
+      "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 15, loadList);
+}
+
+function toggleAll(el) {
+  document.querySelectorAll(".row-check").forEach(function (c) {
+    c.checked = el.checked;
+  });
+}
+
+function checkedIds() {
+  return Array.prototype.slice.call(
+    document.querySelectorAll(".row-check:checked")).map(function (c) {
+    return parseInt(c.value);
+  });
+}
+
+async function openAudit(id) {
+  currentAuditId = id;
+  var r = await api("/baoming/detail?id=" + id);
+  document.getElementById("auditTitle").textContent = "审核报名";
+  document.getElementById("auditBody").innerHTML =
+    kvBlock([
+      ["活动", r.huodong_ming_cheng],
+      ["姓名", r.xing_ming],
+      ["单位", r.dan_wei],
+      ["手机号", r.shou_ji_phone],
+      ["邮箱", r.you_xiang || "—"]
+    ]) + detailZidian(r);
+  openModal("auditMask");
+}
+
+function detailZidian(r) {
+  if (!r.zi_ding_yi || r.zi_ding_yi === "{}") return "";
+  var obj = {};
+  try { obj = JSON.parse(r.zi_ding_yi); } catch (e) { return ""; }
+  var html = '<div style="margin-top:12px;border-top:1px dashed ' +
+    "#E5E0D6;padding-top:10px;font-size:13px;color:#555\">" +
+    "<b>自定义信息</b></div>";
+  for (var k in obj) {
+    if (obj[k]) {
+      html += "<div>" + k + "：" + obj[k] + "</div>";
+    }
+  }
+  return html;
+}
+
+async function doAudit(result) {
+  var yiJian = "";
+  if (result === "驳回") {
+    yiJian = prompt("驳回理由（必填，让对方知道怎么改）：");
+    if (!yiJian || !yiJian.trim()) {
+      toast("驳回要写理由", true);
+      return;
+    }
+  }
+  try {
+    await api("/baoming/audit?id=" + currentAuditId, {
+      method: "POST",
+      body: { shen_he_result: result, shen_he_yi_jian: yiJian }
+    });
+    closeModal("auditMask");
+    toast("审核已处理");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function batchAudit(result) {
+  var ids = checkedIds();
+  if (!ids.length) {
+    toast("先勾选要处理的报名", true);
+    return;
+  }
+  var yiJian = "";
+  if (result === "驳回") {
+    yiJian = prompt("批量驳回的统一理由（必填）：");
+    if (!yiJian || !yiJian.trim()) return;
+  }
+  try {
+    var data = await api("/baoming/batch-audit", {
+      method: "POST",
+      body: { ids: ids, result: result, yi_jian: yiJian }
+    });
+    toast(data.msg);
+    loadList(page);
+  } catch (e) {}
+}
+
+async function reaudit(id) {
+  if (!confirm("复核驳回这条已通过的报名？对应台账记录会一并作废。")) return;
+  var yiJian = prompt("复核驳回原因（必填）：");
+  if (!yiJian || !yiJian.trim()) return;
+  try {
+    await api("/baoming/reaudit?id=" + id, {
+      method: "POST",
+      body: { shen_he_result: "驳回", shen_he_yi_jian: yiJian }
+    });
+    toast("已复核驳回");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function voidRow(id) {
+  if (!confirm("作废后该报名不再计入统计，确认作废？")) return;
+  try {
+    await api("/baoming/void?id=" + id, { method: "POST" });
+    toast("已作废");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function viewDetail(id) {
+  var r = await api("/baoming/detail?id=" + id);
+  document.getElementById("auditTitle").textContent = "报名详情";
+  document.getElementById("auditBody").innerHTML =
+    kvBlock([
+      ["活动", r.huodong_ming_cheng],
+      ["姓名", r.xing_ming],
+      ["单位", r.dan_wei],
+      ["手机号", r.shou_ji_phone],
+      ["提交时间", r.ti_jiao_shijian],
+      ["审核状态", statusBadge(r.zhuang_tai)]
+    ]) +
+    (r.shen_he_yi_jian ?
+      '<div style="margin-top:10px;font-size:13px;color:#555">' +
+      "<b>审核意见</b>：" + r.shen_he_yi_jian + "</div>" : "") +
+    detailZidian(r);
+  openModal("auditMask");
+}
+
+document.getElementById("auditMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("auditMask");
+});
+
+init();
+</script>
+</body>
+</html>

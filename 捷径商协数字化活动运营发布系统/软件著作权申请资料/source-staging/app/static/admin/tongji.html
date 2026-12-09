@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据统计看板 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>数据统计看板</h2>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="location.href='/static/hall.html'">
+        活动大厅
+      </button>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var range = { start: "", end: "" };
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("tongji");
+  loadAll();
+}
+
+function rangeQs() {
+  return qs({ start: range.start, end: range.end });
+}
+
+async function loadAll() {
+  var total = await api("/tongji/total");
+  var ov = await api("/tongji/overview" + rangeQs());
+  var html = "";
+  html += '<div class="stat-cards">';
+  html += statCard("活动场次", total.huodong_count, "场");
+  html += statCard("累计报名", total.baoming_total, "人次");
+  html += statCard("累计签到", total.canhui_signed, "人次");
+  html += statCard("总体签到率", total.sign_rate + "%", "");
+  html += statCard("待审核报名", ov.pending, "条");
+  html += statCard("附件资料", ov.fujian_count, "个");
+  html += statCard("已发通知", ov.tongzhi_count, "条");
+  html += "</div>";
+
+  html += '<div class="toolbar">' +
+    '<span class="hint">按活动时间筛选：</span>' +
+    '<input type="date" id="rStart" value="' + range.start + '">' +
+    '<span class="hint">至</span>' +
+    '<input type="date" id="rEnd" value="' + range.end + '">' +
+    '<button class="btn btn-primary btn-sm" onclick="applyRange()">查询</button>' +
+    '<button class="btn btn-sm" onclick="clearRange()">重置</button>' +
+    '<span class="spacer"></span>' +
+    '<span class="hint">数据随筛选范围变化</span></div>';
+
+  html += '<div class="stat-cards">';
+  html += statCard("筛选内场次", ov.huodong_count, "场");
+  html += statCard("筛选内报名", ov.baoming_total, "人次");
+  html += statCard("已签到", ov.canhui_signed, "人");
+  html += statCard("未签到", ov.canhui_unsigned, "人");
+  html += statCard("签到率", ov.sign_rate + "%", "");
+  html += statCard("已驳回", ov.rejected, "条");
+  html += "</div>";
+
+  var byType = await api("/tongji/bytype" + rangeQs());
+  var maxCount = 1;
+  byType.forEach(function (t) {
+    maxCount = Math.max(maxCount, t.baoming_count);
+  });
+  html += '<div class="chart-card"><h4>各分类活动与报名分布</h4>';
+  if (!byType.length) {
+    html += '<div class="empty">还没有分类数据</div>';
+  } else {
+    byType.forEach(function (t) {
+      html += '<div class="bar-row"><span class="name">' +
+        t.fenlei_name + "</span>" +
+        '<div class="track"><div class="fill" style="width:' +
+        (t.baoming_count * 100 / maxCount) + '%"></div></div>' +
+        '<span class="val">' + t.huodong_count + "场 / " +
+        t.baoming_count + "报</span></div>";
+    });
+  }
+  html += "</div>";
+
+  var byMonth = await api("/tongji/bymonth" + rangeQs());
+  var mMax = 1;
+  byMonth.forEach(function (m) {
+    mMax = Math.max(mMax, m.baoming_count);
+  });
+  html += '<div class="chart-card"><h4>月度活动场次与报名趋势</h4>';
+  if (!byMonth.length) {
+    html += '<div class="empty">所选范围内没有活动</div>';
+  } else {
+    byMonth.forEach(function (m) {
+      html += '<div class="bar-row"><span class="name">' +
+        m.month + "</span>" +
+        '<div class="track"><div class="fill" style="width:' +
+        (m.huodong_count * 100 / Math.max(1, mMax / 3)) +
+        '%"></div></div>' +
+        '<span class="val">' + m.huodong_count + "场 / " +
+        m.baoming_count + "报</span></div>";
+    });
+  }
+  html += "</div>";
+
+  var recent = await api("/tongji/recent?ye=1&da_xiao=8");
+  html += '<div class="chart-card"><h4>最近活动</h4>';
+  if (!recent.length) {
+    html += '<div class="empty">还没有活动记录</div>';
+  } else {
+    html += '<table class="grid"><tr><th>活动</th><th>分类</th>' +
+      "<th>开始时间</th><th>状态</th><th>报名</th><th>待审核</th></tr>";
+    recent.forEach(function (r) {
+      html += "<tr><td>" + r.ming_cheng + "</td><td>" +
+        r.fenlei_ming_cheng + "</td><td>" + r.kaishi_shijian +
+        "</td><td>" + statusBadge(r.zhuang_tai) + "</td><td>" +
+        r.baoming_count + "</td><td>" + r.pending_count + "</td></tr>";
+    });
+    html += "</table>";
+  }
+  html += "</div>";
+
+  document.getElementById("content").innerHTML = html;
+  // 日期框是动态渲染的，渲染后再补占位处理
+  fixDateInputs(document.getElementById("content"));
+}
+
+function statCard(lbl, num, unit) {
+  return '<div class="stat-card"><div class="num">' + num +
+    '<span>' + (unit || "") + "</span></div><div class=\"lbl\">" +
+    lbl + "</div></div>";
+}
+
+function applyRange() {
+  range.start = document.getElementById("rStart").value;
+  range.end = document.getElementById("rEnd").value;
+  loadAll();
+}
+function clearRange() {
+  range.start = "";
+  range.end = "";
+  document.getElementById("rStart").value = "";
+  document.getElementById("rEnd").value = "";
+  loadAll();
+}
+
+init();
+</script>
+</body>
+</html>

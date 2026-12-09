@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动分类 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>活动分类管理</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <input id="kw" placeholder="分类名称" style="width:170px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <button class="btn btn-primary" onclick="openForm()">新增分类</button>
+        <span class="spacer"></span>
+        <span class="hint">分类下有关联活动时不可删除</span>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr><th>分类名称</th><th>排序</th><th>关联活动数</th>
+              <th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:460px">
+    <div class="modal-head">
+      <h3 id="formTitle">新增分类</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>分类名称 *</label>
+        <input id="f_name" maxlength="20" placeholder="如：年会论坛">
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>排序（数字越小越靠前）</label>
+          <input id="f_paiXu" type="number" min="0" value="0">
+        </div>
+        <div class="form-row">
+          <label>状态</label>
+          <select id="f_qiyong">
+            <option value="1">启用</option>
+            <option value="0">停用</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveForm()">
+        保存
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+var editingId = 0;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  if (user.role !== "管理员") {
+    document.getElementById("tbody").innerHTML =
+      '<tr><td colspan="5"><div class="empty">仅管理员可维护分类</div>' +
+      "</td></tr>";
+    return;
+  }
+  await renderSidebar("fenlei");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/fenlei/list" + qs({
+    ye: p, da_xiao: 20,
+    ming_cheng: document.getElementById("kw").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty">' +
+      "<b>还没有分类</b>先加几个分类，活动发布时好归类</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (f) {
+    var ops = '<button class="btn btn-sm" onclick="openForm(' + f.id +
+      ')">编辑</button>';
+    ops += ' <button class="btn btn-sm" onclick="moveOrder(' + f.id +
+      ', -1)" title="上移">↑</button>';
+    ops += ' <button class="btn btn-sm" onclick="moveOrder(' + f.id +
+      ', 1)" title="下移">↓</button>';
+    ops += ' <button class="btn btn-sm btn-danger" onclick="del(' +
+      f.id + ')">删除</button>';
+    return "<tr><td>" + f.ming_cheng + "</td><td>" + f.pai_xu +
+      "</td><td>" + f.huodong_count + "</td><td>" +
+      (f.qiyong ? statusBadge("启用") : statusBadge("停用")) +
+      '</td><td class="ops">' + ops + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 20, loadList);
+}
+
+async function openForm(id) {
+  editingId = id || 0;
+  document.getElementById("formTitle").textContent =
+    id ? "编辑分类" : "新增分类";
+  if (!id) {
+    document.getElementById("f_name").value = "";
+    document.getElementById("f_paiXu").value = 0;
+    document.getElementById("f_qiyong").value = "1";
+  } else {
+    var list = await api("/fenlei/list?ye=1&da_xiao=100");
+    var f = list.rows.find(function (x) { return x.id === id; });
+    document.getElementById("f_name").value = f.ming_cheng;
+    document.getElementById("f_paiXu").value = f.pai_xu;
+    document.getElementById("f_qiyong").value = String(f.qiyong);
+  }
+  openModal("formMask");
+}
+
+async function saveForm() {
+  var body = {
+    ming_cheng: document.getElementById("f_name").value.trim(),
+    pai_xu: parseInt(document.getElementById("f_paiXu").value || 0),
+    qiyong: parseInt(document.getElementById("f_qiyong").value)
+  };
+  var btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    if (editingId) {
+      await api("/fenlei/update?id=" + editingId, {
+        method: "POST", body: body
+      });
+    } else {
+      await api("/fenlei/add", { method: "POST", body: body });
+    }
+    closeModal("formMask");
+    toast("已保存");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+async function moveOrder(id, dir) {
+  try {
+    await api("/fenlei/move-order?id=" + id + "&dir=" + dir, {
+      method: "POST"
+    });
+    loadList(page);
+  } catch (e) {}
+}
+
+async function del(id) {
+  if (!confirm("删除分类后活动不受影响，确认删除？")) return;
+  try {
+    await api("/fenlei/delete?id=" + id, { method: "POST" });
+    toast("已删除");
+    loadList(page);
+  } catch (e) {}
+}
+
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>

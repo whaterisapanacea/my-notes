@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "主会话通过浏览器自动化截图完成 6 张真实页面截图（登录页、活动大厅、数据统计看板、活动管理、报名审核、参会台账），已插入操作手册对应章节，其余 7 处保留截图预留位。",
+  "confirmed_at": "2026-12-07T07:22:42+00:00"
+}

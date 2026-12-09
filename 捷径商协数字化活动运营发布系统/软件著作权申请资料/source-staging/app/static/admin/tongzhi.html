@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消息通知 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>消息通知推送</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <input id="kw" placeholder="通知标题" style="width:200px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <span class="spacer"></span>
+        <button class="btn btn-primary" onclick="openForm()">新建通知</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr><th>标题</th><th>推送对象</th><th>关联活动</th>
+              <th>推送时间</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:600px">
+    <div class="modal-head">
+      <h3>新建通知</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>通知标题 *</label>
+        <input id="n_title" maxlength="50"
+          placeholder="如：年会论坛报名截止提醒">
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>推送对象 *</label>
+          <select id="n_leiXing" onchange="toggleHuodong()">
+            <option value="全部会员">全部会员</option>
+            <option value="指定活动">指定活动报名者</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>关联活动</label>
+          <select id="n_huodong"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>通知内容 *</label>
+        <textarea id="n_neirong" style="height:130px"
+          placeholder="通知正文，写清时间、地点与注意事项"></textarea>
+      </div>
+      <div id="targetTip" class="hint"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveForm()">
+        推送通知
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("tongzhi");
+  var hd = await api("/huodong/list?ye=1&da_xiao=100");
+  document.getElementById("n_huodong").innerHTML =
+    '<option value="">不关联</option>' +
+    hd.rows.map(function (h) {
+      return '<option value="' + h.id + '">' + h.ming_cheng + "</option>";
+    }).join("");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/tongzhi/list" + qs({
+    ye: p, da_xiao: 15,
+    biao_ti: document.getElementById("kw").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">' +
+      "<b>还没有发过通知</b>活动提醒、结果公告都可以推送</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (t) {
+    var ops = "";
+    if (t.zhuang_tai === "已推送") {
+      ops = '<button class="btn btn-sm btn-danger" onclick="voidRow(' +
+        t.id + ')">作废</button>';
+    }
+    return "<tr><td>" + t.biao_ti + "</td><td>" + t.tui_song_lei_xing +
+      "</td><td>" + (t.huodong_ming_cheng || "—") + "</td><td>" +
+      t.tui_song_shijian + "</td><td>" + statusBadge(t.zhuang_tai) +
+      '</td><td class="ops">' + ops + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 15, loadList);
+}
+
+function toggleHuodong() {
+  var isSel = document.getElementById("n_leiXing").value === "指定活动";
+  document.getElementById("n_huodong").style.display = isSel ? "" : "none";
+  if (!isSel) document.getElementById("n_huodong").value = "";
+  previewTarget();
+}
+
+async function previewTarget() {
+  if (document.getElementById("n_leiXing").value === "全部会员") {
+    var total = await api("/yonghu/list?ye=1&da_xiao=1");
+    document.getElementById("targetTip").textContent =
+      "将推送给全部 " + total.total + " 个账号";
+  }
+}
+
+async function openForm() {
+  document.getElementById("n_title").value = "";
+  document.getElementById("n_neirong").value = "";
+  document.getElementById("n_leiXing").value = "全部会员";
+  toggleHuodong();
+  openModal("formMask");
+}
+
+async function saveForm() {
+  var body = {
+    biao_ti: document.getElementById("n_title").value.trim(),
+    nei_rong: document.getElementById("n_neirong").value.trim(),
+    tui_song_lei_xing: document.getElementById("n_leiXing").value,
+    tui_song_huo_dong_id: parseInt(
+      document.getElementById("n_huodong").value || 0)
+  };
+  var btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    var data = await api("/tongzhi/add", { method: "POST", body: body });
+    closeModal("formMask");
+    toast("已推送给 " + data.target_count + " 位接收人");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+async function voidRow(id) {
+  if (!confirm("作废这条通知？")) return;
+  try {
+    await api("/tongzhi/void?id=" + id, { method: "POST" });
+    toast("已作废");
+    loadList(page);
+  } catch (e) {}
+}
+
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>

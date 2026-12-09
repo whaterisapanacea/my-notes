@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动附件 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>活动资料附件</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <select id="fHuodong" onchange="loadList(1)"></select>
+        <input id="kw" placeholder="文件名" style="width:170px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <span class="spacer"></span>
+        <label class="btn btn-primary btn-sm" style="cursor:pointer">
+          上传附件
+          <input type="file" id="fileInput" style="display:none"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.txt"
+            onchange="uploadFile()">
+        </label>
+        <button class="btn btn-sm" onclick="exportList()">导出清单</button>
+      </div>
+      <div id="dropTip" style="display:none;color:#B5523F;font-size:12.5px;
+        margin-bottom:10px">上传失败：支持 PDF、Word、Excel、图片与文本，
+        单个不超过 20MB</div>
+      <table class="grid">
+        <thead>
+          <tr><th>活动</th><th>文件名</th><th>类型</th><th>大小</th>
+              <th>上传人</th><th>上传时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("fujian");
+  var params = new URLSearchParams(location.search);
+  var hid = params.get("id") || "";
+  var hd = await api("/huodong/list?ye=1&da_xiao=100");
+  var sel = document.getElementById("fHuodong");
+  sel.innerHTML = '<option value="">全部活动</option>' +
+    hd.rows.map(function (h) {
+      return '<option value="' + h.id + '"' +
+        (String(h.id) === hid ? " selected" : "") + ">" + h.ming_cheng +
+        "</option>";
+    }).join("");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/fujian/list" + qs({
+    ye: p, da_xiao: 20,
+    huodong_id: document.getElementById("fHuodong").value,
+    wen_jian_ming: document.getElementById("kw").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty">' +
+      "<b>活动还没有附件</b>议程、邀请函、材料都可以传</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (f) {
+    return "<tr><td>" + f.huodong_ming_cheng + "</td><td>" +
+      f.wen_jian_ming + "</td><td>" + f.lei_xing + "</td><td>" +
+      fmtSize(f.da_xiao) + "</td><td>" + (f.shang_chuan_ren || "—") +
+      "</td><td>" + f.upload_time + "</td>" +
+      '<td class="ops"><button class="btn btn-sm" onclick="download(' +
+      f.id + ')">下载</button> <button class="btn btn-sm btn-danger" ' +
+      'onclick="del(' + f.id + ')">删除</button></td></tr>';
+  }).join("");
+  pagerHtml(data.total, page, 20, loadList);
+}
+
+async function uploadFile() {
+  var fileInput = document.getElementById("fileInput");
+  if (!fileInput.files.length) return;
+  var hid = document.getElementById("fHuodong").value;
+  if (!hid) {
+    toast("先选择要上传到的活动", true);
+    fileInput.value = "";
+    return;
+  }
+  var fd = new FormData();
+  fd.append("file", fileInput.files[0]);
+  var btn = document.querySelector("label.btn-primary");
+  btn.style.opacity = "0.6";
+  try {
+    await api("/fujian/upload?id=" + hid, { method: "POST", body: fd });
+    toast("上传成功");
+    fileInput.value = "";
+    loadList(page);
+  } catch (e) {
+    btn.style.opacity = "1";
+    document.getElementById("dropTip").style.display = "";
+  }
+}
+
+function download(id) {
+  window.location = "/fujian/download?id=" + id;
+}
+
+async function del(id) {
+  if (!confirm("删除附件文件？")) return;
+  try {
+    await api("/fujian/delete?id=" + id, { method: "POST" });
+    toast("已删除");
+    loadList(page);
+  } catch (e) {}
+}
+
+function exportList() {
+  window.location = "/fujian/export" + qs({
+    huodong_id: document.getElementById("fHuodong").value || 0
+  });
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动大厅 - 捷径商协数字化活动运营发布系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="hall-banner">
+  <div class="inner">
+    <h1>商协会活动大厅</h1>
+    <p>浏览已发布的活动，在线提交报名，审核结果可在个人报名记录中查看</p>
+    <div class="gold-line"></div>
+  </div>
+</div>
+<div class="hall-body">
+  <div class="hall-card">
+    <div class="hall-toolbar">
+      <input id="kw" placeholder="搜索活动名称" style="width:220px"
+        onkeydown="if(event.key==='Enter')loadList(1)">
+      <select id="fenlei" onchange="loadList(1)"></select>
+      <button class="btn btn-primary" onclick="loadList(1)">搜索</button>
+      <span style="flex:1"></span>
+      <a class="btn btn-ghost" href="/static/index.html">管理后台登录</a>
+    </div>
+    <div class="huodong-grid" id="grid"></div>
+    <div id="pager"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="detailMask">
+  <div class="modal" style="width:700px">
+    <div class="modal-head">
+      <h3 id="dTitle">活动详情</h3>
+      <span class="close" onclick="closeModal('detailMask')">×</span>
+    </div>
+    <div class="modal-body" id="dBody"></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:660px">
+    <div class="modal-head">
+      <h3>活动报名</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body baoming-form" id="fBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="submitBtn"
+        onclick="submitBaoming()">提交报名</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var currentHuodong = null;
+var currentMoban = null;
+var page = 1;
+
+async function init() {
+  var fl = await api("/fenlei/public");
+  var sel = document.getElementById("fenlei");
+  sel.innerHTML = '<option value="">全部分类</option>' +
+    fl.map(function (f) {
+      return '<option value="' + f.id + '">' + f.ming_cheng + "</option>";
+    }).join("");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var kw = document.getElementById("kw").value.trim();
+  var fl = document.getElementById("fenlei").value;
+  var data = await api("/huodong/public" + qs({
+    ye: p, da_xiao: 12, ming_cheng: kw, fenlei_id: fl
+  }));
+  renderGrid(data);
+}
+
+function renderGrid(data) {
+  var grid = document.getElementById("grid");
+  if (!data.rows.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+      "<b>还没有开放的活动</b>新活动发布后会出现在这里</div>";
+    return;
+  }
+  grid.innerHTML = data.rows.map(function (h) {
+    var full = h.bao_ming_count >= h.bao_ming_shang_xian;
+    var pct = Math.min(100,
+      Math.round(h.bao_ming_count * 100 / h.bao_ming_shang_xian));
+    return '<div class="huodong-item">' +
+      '<div class="top"><h3>' + h.ming_cheng + "</h3>" +
+      statusBadge(h.zhuang_tai) + "</div>" +
+      '<div class="meta">分类：' + (h.fenlei_ming_cheng || "未分类") +
+      "<br>时间：" + h.kaishi_shijian + " ~ " + h.jieshu_shijian +
+      "<br>地点：" + h.di_zhi + "</div>" +
+      '<div class="jianjie">' + (h.jianjie || "暂无简介") + "</div>" +
+      '<div class="progress"><div class="progress-fill"' +
+      ' style="width:' + pct + '%"></div></div>' +
+      '<div class="foot"><span>报名 ' + h.bao_ming_count +
+      "/" + h.bao_ming_shang_xian +
+      (full ? ' <span class="badge badge-red">已满</span>' : "") +
+      "</span>" +
+      '<button class="btn btn-sm btn-primary" onclick="showDetail(' +
+      h.id + ')">查看 / 报名</button></div>' +
+      "</div>";
+  }).join("");
+  pagerHtml(data.total, page, 12, loadList);
+}
+
+async function showDetail(id) {
+  var h = await api("/huodong/public-detail?id=" + id);
+  currentHuodong = h;
+  currentMoban = h.moban;
+  document.getElementById("dTitle").textContent = h.ming_cheng;
+  var fujian = "";
+  if (h.fujian_count !== undefined) {
+    fujian = '<div class="form-row"><label>活动附件</label>' +
+      '<div style="color:#555;font-size:13px">共 ' + h.fujian_count +
+      " 个资料文件，登录后台可查看与下载</div></div>";
+  }
+  document.getElementById("dBody").innerHTML =
+    kvBlock([
+      ["分类", h.fenlei_ming_cheng || "未分类"],
+      ["时间", h.kaishi_shijian + " 至 " + h.jieshu_shijian],
+      ["地点", h.di_zhi],
+      ["报名上限", h.bao_ming_shang_xian + " 人（已报 " +
+        (h.bao_ming_count || 0) + "）"]
+    ]) +
+    '<div style="margin-top:12px;line-height:1.8;color:#555">' +
+    (h.jianjie || "暂无简介") + "</div>" + fujian;
+  var foot = document.createElement("div");
+  foot.className = "modal-foot";
+  foot.innerHTML = '<button class="btn" onclick="closeModal(\'detailMask\')">' +
+    "关闭</button>" +
+    '<button class="btn btn-primary" onclick="closeModal(\'detailMask\');' +
+    'openForm()">在线报名</button>';
+  document.getElementById("dBody").appendChild(foot);
+  openModal("detailMask");
+}
+
+async function openForm() {
+  if (!currentHuodong) return;
+  if (!currentHuodong.can_baoming) {
+    toast("活动已经开始，报名通道已关闭", true);
+    return;
+  }
+  var moban = currentMoban;
+  if (!moban) {
+    toast("报名表单暂未配置，请稍后再试", true);
+    return;
+  }
+  var html = '<div class="reject-tip" id="rejectTip" style="display:none">' +
+    "</div>";
+  html += '<div class="form-row"><label>姓名</label>' +
+    '<input id="f_name" placeholder="与单位证件一致"></div>';
+  html += '<div class="form-row"><label>单位名称</label>' +
+    '<input id="f_danwei" placeholder="入会单位全称"></div>';
+  html += '<div class="form-row"><label>手机号码</label>' +
+    '<input id="f_phone" maxlength="11" placeholder="用于审核通知"></div>';
+  html += '<div class="form-row"><label>电子邮箱</label>' +
+    '<input id="f_email" placeholder="选填"></div>';
+  moban.fields.forEach(function (f) {
+    var label = f.zi_ding_yi_ming_cheng + (f.bi_xu ? " *" : "");
+    if (f.lei_xing === "多行文本") {
+      html += '<div class="form-row"><label>' + label + "</label>" +
+        '<textarea id="fld_' + f.zi_ding_yi_ming_cheng +
+        '" placeholder="选填"></textarea></div>';
+    } else if (f.lei_xing === "单选") {
+      var opts = (f.xuan_xiang || "").split(",");
+      html += '<div class="form-row"><label>' + label + "</label><br>" +
+        opts.map(function (o) {
+          return '<label style="margin-right:14px;font-weight:normal">' +
+            '<input type="radio" name="fld_' +
+            f.zi_ding_yi_ming_cheng + '" value="' + o + '"> ' + o +
+            "</label>";
+        }).join("") + "</div>";
+    } else {
+      html += '<div class="form-row"><label>' + label + "</label>" +
+        '<input id="fld_' + f.zi_ding_yi_ming_cheng + '"' +
+        (f.lei_xing === "手机号" ? ' maxlength="11"' : "") +
+        (f.lei_xing === "数字" ? ' type="number"' : "") +
+        ' placeholder="选填"></div>';
+    }
+  });
+  document.getElementById("fBody").innerHTML = html;
+  openModal("formMask");
+}
+
+async function submitBaoming() {
+  if (!currentHuodong) return;
+  var moban = currentMoban;
+  var zidian = {};
+  var name = document.getElementById("f_name").value.trim();
+  var danwei = document.getElementById("f_danwei").value.trim();
+  var phone = document.getElementById("f_phone").value.trim();
+  var email = document.getElementById("f_email").value.trim();
+  if (!name || !danwei || !phone) {
+    toast("姓名、单位和手机号必填", true);
+    return;
+  }
+  moban.fields.forEach(function (f) {
+    var el = document.getElementById("fld_" + f.zi_ding_yi_ming_cheng);
+    var radio = document.querySelector(
+      'input[name="fld_' + f.zi_ding_yi_ming_cheng + '"]:checked');
+    var v = radio ? radio.value : (el ? el.value.trim() : "");
+    if (f.bi_xu && !v) {
+      toast("「" + f.zi_ding_yi_ming_cheng + "」是必填项", true);
+      return;
+    }
+    zidian[f.zi_ding_yi_ming_cheng] = v;
+  });
+  var btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  try {
+    await api("/baoming/submit", {
+      method: "POST",
+      body: {
+        huodong_id: currentHuodong.id,
+        xing_ming: name,
+        dan_wei: danwei,
+        shou_ji_phone: phone,
+        you_xiang: email,
+        zi_ding_yi: JSON.stringify(zidian)
+      }
+    });
+    closeModal("formMask");
+    toast("报名提交成功，请留意审核结果");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("detailMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("detailMask");
+});
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>

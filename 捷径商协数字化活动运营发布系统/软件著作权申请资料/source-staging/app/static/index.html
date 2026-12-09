@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - 捷径商协数字化活动运营发布系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <div class="seal">协</div>
+      <h1>捷径商协数字化活动运营发布系统</h1>
+      <div class="sub">活动发布 · 报名审核 · 签到统计 全流程线上化</div>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label>用户名</label>
+        <input id="username" placeholder="请输入用户名" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input id="password" type="password" placeholder="请输入密码"
+          autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">
+        登 录
+      </button>
+    </form>
+    <div class="tips">
+      管理员 admin / admin123　审核员 shenhe / shenhe123<br>
+      会员浏览与报名无需登录：<a href="/static/hall.html">进入活动大厅</a>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+  btn.textContent = "登录中…";
+  try {
+    var data = await api("/denglu/login", {
+      method: "POST",
+      body: {
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value
+      }
+    });
+    toast("登录成功");
+    var role = data.user.role;
+    if (role === "普通会员") {
+      location.href = "/static/hall.html";
+    } else {
+      location.href = "/static/admin/tongji.html";
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "登 录";
+  }
+});
+</script>
+</body>
+</html>

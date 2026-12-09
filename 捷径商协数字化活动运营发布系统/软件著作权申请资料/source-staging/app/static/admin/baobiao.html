@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动台账报表 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>活动台账报表</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <span class="hint">活动时间：</span>
+        <input type="date" id="rStart">
+        <span class="hint">至</span>
+        <input type="date" id="rEnd">
+        <button class="btn btn-primary btn-sm" onclick="loadPreview()">
+          生成预览
+        </button>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" onclick="exportSummary()">
+          导出活动台账报表
+        </button>
+      </div>
+
+      <div class="chart-card">
+        <h4>预览（前 15 条）</h4>
+        <table class="grid" id="previewTable" style="display:none">
+          <thead>
+            <tr><th>活动名称</th><th>分类</th><th>开始时间</th>
+                <th>报名总数</th><th>待审核</th><th>已通过</th>
+                <th>已驳回</th><th>参会人数</th><th>已签到</th><th>签到率</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="emptyPreview" class="empty">
+          选择时间范围后点「生成预览」
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h4>其他报表</h4>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="exportBaoming()">
+            报名明细报表（全部）
+          </button>
+          <button class="btn" onclick="location.href='/canhui/export'">
+            参会台账报表（可按活动筛选）
+          </button>
+          <button class="btn" onclick="location.href='/fujian/export'">
+            附件清单报表
+          </button>
+          <button class="btn" onclick="location.href='/huodong/export'">
+            活动清单报表
+          </button>
+        </div>
+        <div class="hint" style="margin-top:12px">
+          报表为 Excel 格式，可直接按活动、时间范围筛选后导出
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("baobiao");
+}
+
+async function loadPreview() {
+  var start = document.getElementById("rStart").value;
+  var end = document.getElementById("rEnd").value;
+  if (start && end && end < start) {
+    toast("结束时间不能早于开始时间", true);
+    return;
+  }
+  var data = await api("/huodong/list" + qs({
+    start: start, end: end, ye: 1, da_xiao: 15
+  }));
+  document.getElementById("emptyPreview").style.display = "none";
+  document.getElementById("previewTable").style.display = "";
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="10"><div class="empty">' +
+      "所选范围内没有活动</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (a) {
+    return "<tr><td>" + a.ming_cheng + "</td><td>" +
+      (a.fenlei_ming_cheng || "未分类") + "</td><td>" +
+      a.kaishi_shijian + "</td><td>" + (a.bao_ming_count || 0) + "</td><td>" +
+      (a.dai_shen_count || 0) +
+      "</td><td>" + (a.tong_guo_count || 0) +
+      "</td><td>" + (a.bo_hui_count || 0) +
+      "</td><td>—</td><td>—</td><td>—</td></tr>";
+  }).join("");
+  // 补签到列（列表接口没带，逐活动取）
+  for (var i = 0; i < data.rows.length; i++) {
+    var a = data.rows[i];
+    var s = await api("/canhui/summary?id=" + a.id);
+    var tr = tbody.rows[i];
+    tr.cells[7].textContent = s.total;
+    tr.cells[8].textContent = s.signed;
+    tr.cells[9].textContent = s.sign_rate + "%";
+  }
+}
+
+function exportSummary() {
+  window.location = "/baobiao/export-summary" + qs({
+    start: document.getElementById("rStart").value,
+    end: document.getElementById("rEnd").value
+  });
+}
+
+function exportBaoming() {
+  window.location = "/baobiao/export-baoming";
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>参会台账 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>参会台账与签到</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <select id="fHuodong" onchange="loadList(1)"></select>
+        <select id="fQd" onchange="loadList(1)">
+          <option value="">全部签到状态</option>
+          <option>未签到</option><option>已签到</option>
+          <option>已作废</option>
+        </select>
+        <input id="kwName" placeholder="姓名" style="width:110px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <input id="kwDanwei" placeholder="单位" style="width:150px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" onclick="openSignin()">
+          核验签到
+        </button>
+        <button class="btn btn-sm" onclick="openBatch()">批量签到</button>
+        <button class="btn btn-sm" onclick="openManual()">补录台账</button>
+        <button class="btn btn-sm" onclick="exportList()">导出台账</button>
+      </div>
+      <div id="summaryBox" style="margin-bottom:14px"></div>
+      <table class="grid">
+        <thead>
+          <tr><th>活动</th><th>姓名</th><th>单位</th><th>手机号</th>
+              <th>签到状态</th><th>签到时间</th><th>核验人</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="signinMask">
+  <div class="modal" style="width:440px">
+    <div class="modal-head">
+      <h3>核验签到</h3>
+      <span class="close" onclick="closeModal('signinMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>活动</label>
+        <select id="sHuodong"></select>
+      </div>
+      <div class="form-row">
+        <label>参会人手机号 *</label>
+        <input id="sPhone" maxlength="11" placeholder="报名的手机号">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('signinMask')">取消</button>
+      <button class="btn btn-primary" onclick="doSignin()">确认签到</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="batchMask">
+  <div class="modal" style="width:520px">
+    <div class="modal-head">
+      <h3>批量签到</h3>
+      <span class="close" onclick="closeModal('batchMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>活动</label>
+        <select id="bHuodong"></select>
+      </div>
+      <div class="form-row">
+        <label>名单（每行一个手机号）</label>
+        <textarea id="bPhones" style="height:160px"
+          placeholder="13801001234&#10;13902005678"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('batchMask')">取消</button>
+      <button class="btn btn-primary" onclick="doBatch()">开始签到</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="manualMask">
+  <div class="modal" style="width:460px">
+    <div class="modal-head">
+      <h3>补录台账</h3>
+      <span class="close" onclick="closeModal('manualMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>活动 *</label>
+        <select id="mHuodong"></select>
+      </div>
+      <div class="form-row">
+        <label>姓名 *</label>
+        <input id="mName">
+      </div>
+      <div class="form-row">
+        <label>单位 *</label>
+        <input id="mDanwei">
+      </div>
+      <div class="form-row">
+        <label>手机号 *</label>
+        <input id="mPhone" maxlength="11">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('manualMask')">取消</button>
+      <button class="btn btn-primary" onclick="doManual()">补录</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("canhui");
+  var hd = await api("/huodong/list?ye=1&da_xiao=100");
+  var opts = hd.rows.map(function (h) {
+    return { id: h.id, name: h.ming_cheng };
+  });
+  fillSelect("fHuodong", opts, "全部活动");
+  fillSelect("sHuodong", opts);
+  fillSelect("bHuodong", opts);
+  fillSelect("mHuodong", opts);
+  loadList(1);
+}
+
+function fillSelect(elId, opts, allLabel) {
+  var sel = document.getElementById(elId);
+  sel.innerHTML = (allLabel ? '<option value="">' + allLabel +
+    "</option>" : "") +
+    opts.map(function (o) {
+      return '<option value="' + o.id + '">' + o.name + "</option>";
+    }).join("");
+}
+
+async function loadList(p) {
+  page = p;
+  var hdId = document.getElementById("fHuodong").value;
+  var data = await api("/canhui/list" + qs({
+    ye: p, da_xiao: 15, huodong_id: parseInt(hdId || 0),
+    qian_dao: document.getElementById("fQd").value,
+    xing_ming: document.getElementById("kwName").value.trim(),
+    dan_wei: document.getElementById("kwDanwei").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty">' +
+      "<b>台账是空的</b>审核通过的报名会自动进来，也可手工补录" +
+      "</div></td></tr>";
+    document.getElementById("summaryBox").innerHTML = "";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (r) {
+    var ops = "";
+    if (r.qian_dao_zhuang_tai === "未签到") {
+      window._signPhone = r.shou_ji_phone;
+      ops = "<button class=\"btn btn-sm btn-primary\" " +
+        "onclick=\"quickSignin(" + r.huodong_id + ")\">签到</button>";
+    } else if (r.qian_dao_zhuang_tai === "已签到") {
+      ops = "<button class=\"btn btn-sm\" onclick=\"unsignin(" + r.id +
+        ")\">撤销签到</button>";
+    }
+    if (r.qian_dao_zhuang_tai !== "已作废") {
+      ops += " <button class=\"btn btn-sm btn-danger\" " +
+        "onclick=\"voidRow(" + r.id + ")\">作废</button>";
+    }
+    return "<tr><td>" + r.huodong_ming_cheng + "</td><td>" + r.xing_ming +
+      "</td><td>" + r.dan_wei + "</td><td>" + r.shou_ji_phone +
+      "</td><td>" + statusBadge(r.qian_dao_zhuang_tai) + "</td><td>" +
+      (r.qian_dao_shijian || "—") + "</td><td>" + (r.he_xiao_ren || "—") +
+      '</td><td class="ops">' + ops + "</td></tr>";
+  }).join("");
+  if (hdId) {
+    var s = await api("/canhui/summary?id=" + hdId);
+    document.getElementById("summaryBox").innerHTML =
+      '<div class="stat-cards">' +
+      statCard("台账人数", s.total, "") +
+      statCard("已签到", s.signed, "") +
+      statCard("未签到", s.unsigned, "") +
+      statCard("签到率", s.sign_rate + "%", "") +
+      "</div>";
+  }
+  pagerHtml(data.total, page, 15, loadList);
+}
+
+function statCard(lbl, num, unit) {
+  return '<div class="stat-card"><div class="num">' + num +
+    '<span>' + (unit || "") + "</span></div><div class=\"lbl\">" +
+    lbl + "</div></div>";
+}
+
+function openSignin() {
+  document.getElementById("sPhone").value = "";
+  openModal("signinMask");
+}
+
+async function doSignin() {
+  var phone = document.getElementById("sPhone").value.trim();
+  if (!phone) { toast("填手机号", true); return; }
+  try {
+    await api("/canhui/signin?id=" +
+      document.getElementById("sHuodong").value, {
+        method: "POST",
+        body: { shou_ji_phone: phone }
+      });
+    closeModal("signinMask");
+    toast("签到成功");
+    loadList(page);
+  } catch (e) {}
+}
+
+function quickSignin(huodongId) {
+  api("/canhui/signin?id=" + huodongId, {
+    method: "POST", body: { shou_ji_phone: window._signPhone }
+  }).then(function () {
+    toast("签到成功");
+    loadList(page);
+  }).catch(function () {});
+}
+
+async function openBatch() {
+  document.getElementById("bPhones").value = "";
+  openModal("batchMask");
+}
+
+async function doBatch() {
+  var phones = document.getElementById("bPhones").value
+    .split("\n").map(function (s) { return s.trim(); })
+    .filter(function (s) { return s; });
+  if (!phones.length) { toast("名单是空的", true); return; }
+  try {
+    var data = await api("/canhui/batch-signin?id=" +
+      document.getElementById("bHuodong").value, {
+        method: "POST", body: { phones: phones }
+      });
+    var msg = "签到 " + data.ok_count + " 人";
+    if (data.miss.length) msg += "，未匹配 " + data.miss.length + " 人";
+    if (data.dup.length) msg += "，重复 " + data.dup.length + " 人";
+    toast(msg);
+    closeModal("batchMask");
+    loadList(page);
+  } catch (e) {}
+}
+
+function openManual() {
+  document.getElementById("mName").value = "";
+  document.getElementById("mDanwei").value = "";
+  document.getElementById("mPhone").value = "";
+  openModal("manualMask");
+}
+
+async function doManual() {
+  try {
+    await api("/canhui/add-manual", {
+      method: "POST",
+      body: {
+        huodong_id: parseInt(document.getElementById("mHuodong").value),
+        xing_ming: document.getElementById("mName").value.trim(),
+        dan_wei: document.getElementById("mDanwei").value.trim(),
+        shou_ji_phone: document.getElementById("mPhone").value.trim()
+      }
+    });
+    closeModal("manualMask");
+    toast("已补录");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function unsignin(id) {
+  if (!confirm("撤销这条签到？")) return;
+  try {
+    await api("/canhui/unsignin?id=" + id, { method: "POST" });
+    toast("已撤销");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function voidRow(id) {
+  if (!confirm("作废这条台账记录？")) return;
+  try {
+    await api("/canhui/void?id=" + id, { method: "POST" });
+    toast("已作废");
+    loadList(page);
+  } catch (e) {}
+}
+
+function exportList() {
+  var hdId = document.getElementById("fHuodong").value;
+  window.location = "/canhui/export" + qs({ huodong_id: hdId || 0 });
+}
+
+["signinMask", "batchMask", "manualMask"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function (e) {
+    if (e.target === this) closeModal(id);
+  });
+});
+
+init();
+</script>
+</body>
+</html>

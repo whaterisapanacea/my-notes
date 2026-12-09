@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报名明细检索 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>报名明细检索</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <select id="fHuodong" onchange="loadList(1)"></select>
+        <input id="kxMing" placeholder="姓名" style="width:110px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <input id="kxDanwei" placeholder="单位" style="width:160px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <input id="kxPhone" placeholder="手机号" style="width:130px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <select id="fStatus" onchange="loadList(1)">
+          <option value="">全部状态</option>
+          <option>待审核</option><option>通过</option>
+          <option>驳回</option><option>作废</option>
+        </select>
+        <input type="date" id="rStart" onchange="loadList(1)">
+        <span class="hint">至</span>
+        <input type="date" id="rEnd" onchange="loadList(1)">
+        <button class="btn btn-primary btn-sm" onclick="loadList(1)">
+          查询
+        </button>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" onclick="exportSearch()">导出结果</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr><th>活动</th><th>姓名</th><th>单位</th><th>手机号</th>
+              <th>邮箱</th><th>状态</th><th>审核人</th><th>提交时间</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("search");
+  var hd = await api("/huodong/list?ye=1&da_xiao=100");
+  document.getElementById("fHuodong").innerHTML =
+    '<option value="">全部活动</option>' +
+    hd.rows.map(function (h) {
+      return '<option value="' + h.id + '">' + h.ming_cheng + "</option>";
+    }).join("");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/baoming/search" + qs({
+    ye: p, da_xiao: 15,
+    huodong_id: document.getElementById("fHuodong").value,
+    xing_ming: document.getElementById("kxMing").value.trim(),
+    dan_wei: document.getElementById("kxDanwei").value.trim(),
+    shou_ji: document.getElementById("kxPhone").value.trim(),
+    zhuang_tai: document.getElementById("fStatus").value,
+    start: document.getElementById("rStart").value,
+    end: document.getElementById("rEnd").value
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty">' +
+      "<b>没有查到报名记录</b>放宽条件或换个时间段试试</div></td></tr>";
+    document.getElementById("pager").innerHTML = "";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (r) {
+    return "<tr><td>" + r.huodong_ming_cheng + "</td><td>" + r.xing_ming +
+      "</td><td>" + r.dan_wei + "</td><td>" + r.shou_ji_phone +
+      "</td><td>" + (r.you_xiang || "—") + "</td><td>" +
+      statusBadge(r.zhuang_tai) + "</td><td>" + (r.shen_he_ren || "—") +
+      "</td><td>" + r.ti_jiao_shijian + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 15, loadList);
+}
+
+function exportSearch() {
+  var q = qs({
+    huodong_id: document.getElementById("fHuodong").value,
+    xing_ming: document.getElementById("kxMing").value.trim(),
+    dan_wei: document.getElementById("kxDanwei").value.trim(),
+    shou_ji: document.getElementById("kxPhone").value.trim(),
+    zhuang_tai: document.getElementById("fStatus").value,
+    start: document.getElementById("rStart").value,
+    end: document.getElementById("rEnd").value
+  });
+  window.location = "/baoming/export-search" + q;
+}
+
+init();
+</script>
+</body>
+</html>

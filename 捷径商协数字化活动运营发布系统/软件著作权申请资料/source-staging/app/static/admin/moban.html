@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报名表单配置 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>报名表单配置</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <input id="kw" placeholder="模板名称" style="width:170px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <button class="btn btn-primary" onclick="openForm()">新增模板</button>
+        <span class="spacer"></span>
+        <span class="hint">模板被活动引用后不可删除，可复制一份再改</span>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr><th>模板名称</th><th>适用范围</th><th>字段数</th>
+              <th>说明</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:760px">
+    <div class="modal-head">
+      <h3 id="formTitle">新增模板</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-row">
+          <label>模板名称 *</label>
+          <input id="m_name" maxlength="30" placeholder="如：通用报名模板">
+        </div>
+        <div class="form-row">
+          <label>适用范围</label>
+          <select id="m_fanWei">
+            <option>全部活动</option>
+            <option>指定活动</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>模板说明</label>
+        <input id="m_gaiLue" placeholder="这个模板收哪些信息">
+      </div>
+      <div style="margin:6px 0 10px;font-size:13px;color:#555">
+        自定义字段（姓名、单位、手机号、邮箱由系统固定收集，不用配）：
+      </div>
+      <div id="fieldRows"></div>
+      <button class="btn btn-sm" onclick="addFieldRow()">+ 添加字段</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveForm()">
+        保存
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+var editingId = 0;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  if (user.role !== "管理员") {
+    document.getElementById("tbody").innerHTML =
+      '<tr><td colspan="5"><div class="empty">仅管理员可配置表单模板</div>' +
+      "</td></tr>";
+    return;
+  }
+  await renderSidebar("moban");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/moban/list" + qs({
+    ye: p, da_xiao: 20,
+    ming_cheng: document.getElementById("kw").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty">' +
+      "<b>还没有表单模板</b>新建一个默认模板，活动报名页才能收信息" +
+      "</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (m) {
+    var ops = '<button class="btn btn-sm" onclick="openForm(' + m.id +
+      ')">编辑</button>';
+    ops += ' <button class="btn btn-sm" onclick="cloneMoban(' + m.id +
+      ')">复制</button>';
+    ops += ' <button class="btn btn-sm btn-danger" onclick="del(' +
+      m.id + ')">删除</button>';
+    return "<tr><td>" + m.ming_cheng + "</td><td>" + m.shi_yong_fan_wei +
+      "</td><td>" + m.field_count + "</td><td>" +
+      (m.gai_lue || "—") + '</td><td class="ops">' + ops + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 20, loadList);
+}
+
+function addFieldRow(f) {
+  f = f || {};
+  var box = document.getElementById("fieldRows");
+  var div = document.createElement("div");
+  div.className = "field-row";
+  div.innerHTML =
+    '<input placeholder="字段名，如：职务" value="' +
+    (f.zi_ding_yi_ming_cheng || "") + '">' +
+    '<select>' +
+    ["单行文本", "多行文本", "手机号", "邮箱", "数字", "单选"]
+      .map(function (t) {
+        return '<option' + (f.lei_xing === t ? " selected" : "") +
+          ">" + t + "</option>";
+      }).join("") +
+    "</select>" +
+    '<select>' +
+    '<option value="0"' + (!f.bi_xu ? " selected" : "") + ">选填</option>" +
+    '<option value="1"' + (f.bi_xu ? " selected" : "") + ">必填</option>" +
+    "</select>" +
+    '<input placeholder="单位，如：人" value="' + (f.dan_xuan || "") + '">' +
+    '<input placeholder="单选选项，逗号分隔" value="' +
+    (f.xuan_xiang || "") + '">' +
+    '<button class="btn-del" onclick="this.parentNode.remove()">×</button>';
+  box.appendChild(div);
+}
+
+function collectFields() {
+  var rows = document.querySelectorAll("#fieldRows .field-row");
+  var fields = [];
+  rows.forEach(function (r) {
+    var inputs = r.querySelectorAll("input, select");
+    fields.push({
+      zi_ding_yi_ming_cheng: inputs[0].value.trim(),
+      lei_xing: inputs[1].value,
+      bi_xu: parseInt(inputs[2].value),
+      xu_hao: fields.length + 1,
+      dan_xuan: inputs[3].value.trim(),
+      xuan_xiang: inputs[4].value.trim()
+    });
+  });
+  return fields;
+}
+
+async function openForm(id) {
+  editingId = id || 0;
+  document.getElementById("formTitle").textContent =
+    id ? "编辑模板" : "新增模板";
+  document.getElementById("fieldRows").innerHTML = "";
+  if (!id) {
+    document.getElementById("m_name").value = "";
+    document.getElementById("m_fanWei").value = "全部活动";
+    document.getElementById("m_gaiLue").value = "";
+    addFieldRow();
+  } else {
+    var m = await api("/moban/detail?id=" + id);
+    document.getElementById("m_name").value = m.ming_cheng;
+    document.getElementById("m_fanWei").value = m.shi_yong_fan_wei;
+    document.getElementById("m_gaiLue").value = m.gai_lue || "";
+    m.fields.forEach(addFieldRow);
+  }
+  openModal("formMask");
+}
+
+async function saveForm() {
+  var body = {
+    ming_cheng: document.getElementById("m_name").value.trim(),
+    shi_yong_fan_wei: document.getElementById("m_fanWei").value,
+    gai_lue: document.getElementById("m_gaiLue").value.trim(),
+    fields: collectFields()
+  };
+  var btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    if (editingId) {
+      await api("/moban/update?id=" + editingId, {
+        method: "POST", body: body
+      });
+    } else {
+      await api("/moban/add", { method: "POST", body: body });
+    }
+    closeModal("formMask");
+    toast("已保存");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+async function cloneMoban(id) {
+  var name = prompt("新模板名称：");
+  if (!name) return;
+  try {
+    await api("/moban/clone?id=" + id, {
+      method: "POST", body: { ming_cheng: name }
+    });
+    toast("已复制");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function del(id) {
+  if (!confirm("确认删除这个模板？被活动引用的模板无法删除。")) return;
+  try {
+    await api("/moban/delete?id=" + id, { method: "POST" });
+    toast("已删除");
+    loadList(page);
+  } catch (e) {}
+}
+
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>

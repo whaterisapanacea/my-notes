@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动管理 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>活动管理</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <input id="kw" placeholder="活动名称" style="width:170px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <select id="fFenlei" onchange="loadList(1)"></select>
+        <select id="fStatus" onchange="loadList(1)">
+          <option value="">全部状态</option>
+          <option>草稿</option><option>已发布</option>
+          <option>进行中</option><option>已结束</option>
+          <option>已取消</option>
+        </select>
+        <input type="date" id="rStart" onchange="loadList(1)">
+        <span class="hint">至</span>
+        <input type="date" id="rEnd" onchange="loadList(1)">
+        <span class="spacer"></span>
+        <button class="btn btn-primary" onclick="openForm()">新建活动</button>
+        <button class="btn" onclick="exportList()">导出清单</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>活动名称</th><th>分类</th><th>开始时间</th>
+            <th>报名</th><th>状态</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:680px">
+    <div class="modal-head">
+      <h3 id="formTitle">新建活动</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>活动名称 *</label>
+        <input id="h_name" maxlength="60"
+          placeholder="如：2026年度商协会年会论坛">
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>活动分类</label>
+          <select id="h_fenlei"></select>
+        </div>
+        <div class="form-row">
+          <label>报名表单模板</label>
+          <select id="h_moban"></select>
+        </div>
+        <div class="form-row">
+          <label>开始时间 *</label>
+          <input id="h_start" placeholder="2026-12-20 09:00">
+        </div>
+        <div class="form-row">
+          <label>结束时间 *</label>
+          <input id="h_end" placeholder="2026-12-20 17:00">
+        </div>
+        <div class="form-row">
+          <label>报名上限 *</label>
+          <input id="h_limit" type="number" min="1" max="9999" value="100">
+        </div>
+        <div class="form-row">
+          <label>活动地点 *</label>
+          <input id="h_dizhi" placeholder="详细到楼层房间">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>活动简介</label>
+        <textarea id="h_jianjie" maxlength="500"
+          placeholder="活动内容、议程、嘉宾等"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveForm()">
+        保存
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+var editingId = 0;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  await renderSidebar("huodong");
+  var fl = await api("/fenlei/list?ye=1&da_xiao=100");
+  document.getElementById("fFenlei").innerHTML =
+    '<option value="">全部分类</option>' +
+    fl.rows.map(function (f) {
+      return '<option value="' + f.id + '">' + f.ming_cheng + "</option>";
+    }).join("");
+  var opts = fl.rows.map(function (f) {
+    return '<option value="' + f.id + '">' + f.ming_cheng + "</option>";
+  }).join("");
+  document.getElementById("h_fenlei").innerHTML =
+    '<option value="">未分类</option>' + opts;
+  var mb = await api("/moban/list?ye=1&da_xiao=100");
+  document.getElementById("h_moban").innerHTML =
+    '<option value="">未选模板（用默认模板）</option>' +
+    mb.rows.map(function (m) {
+      return '<option value="' + m.id + '">' + m.ming_cheng + "</option>";
+    }).join("");
+  loadList(1);
+}
+
+function btnStatus(id, label, target, cls) {
+  return ' <button class="btn btn-sm ' + cls + '" onclick="setStatus(' +
+    id + ',\'" + target + "\')">' + label + '</button>';
+}
+function btnDel(id) {
+  return ' <button class="btn btn-sm btn-danger" onclick="delHuodong(' +
+    id + ')">删除</button>';
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/huodong/list" + qs({
+    ye: p, da_xiao: 10, ming_cheng: document.getElementById("kw").value.trim(),
+    fenlei_id: document.getElementById("fFenlei").value,
+    zhuang_tai: document.getElementById("fStatus").value,
+    start: document.getElementById("rStart").value,
+    end: document.getElementById("rEnd").value
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">' +
+      "<b>没有符合条件的活动</b>换个条件或新建一场活动</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (h) {
+    var ops = '<button class="btn btn-sm" onclick="openForm(' + h.id +
+      ')">编辑</button>';
+    if (h.zhuang_tai === "草稿") {
+      ops += btnStatus(h.id, "发布", "已发布", "btn-primary");
+      ops += btnDel(h.id);
+    } else if (h.zhuang_tai === "已发布") {
+      ops += btnStatus(h.id, "开始", "进行中", "btn-primary");
+      ops += btnStatus(h.id, "取消", "已取消", "btn-danger");
+    } else if (h.zhuang_tai === "进行中") {
+      ops += btnStatus(h.id, "结束", "已结束", "btn-primary");
+      ops += btnStatus(h.id, "取消", "已取消", "btn-danger");
+    }
+    ops += ' <button class="btn btn-sm" onclick="location.href=\'/static/' +
+      "admin/fujian.html?id=" + h.id + '">附件</button>';
+    return "<tr><td>" + h.ming_cheng + "</td><td>" +
+      (h.fenlei_ming_cheng || "未分类") + "</td><td>" +
+      h.kaishi_shijian + "</td><td>" + h.bao_ming_count + "/" +
+      h.bao_ming_shang_xian + "</td><td>" + statusBadge(h.zhuang_tai) +
+      '</td><td class="ops">' + ops + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 10, loadList);
+}
+
+async function openForm(id) {
+  editingId = id || 0;
+  document.getElementById("formTitle").textContent =
+    id ? "编辑活动" : "新建活动";
+  if (!id) {
+    document.getElementById("h_name").value = "";
+    document.getElementById("h_start").value = "";
+    document.getElementById("h_end").value = "";
+    document.getElementById("h_dizhi").value = "";
+    document.getElementById("h_jianjie").value = "";
+    document.getElementById("h_limit").value = 100;
+  } else {
+    var h = await api("/huodong/detail?id=" + id);
+    document.getElementById("h_name").value = h.ming_cheng;
+    document.getElementById("h_fenlei").value = h.fenlei_id || "";
+    document.getElementById("h_moban").value = h.moban_id || "";
+    document.getElementById("h_start").value = h.kaishi_shijian;
+    document.getElementById("h_end").value = h.jieshu_shijian;
+    document.getElementById("h_dizhi").value = h.di_zhi;
+    document.getElementById("h_jianjie").value = h.jianjie || "";
+    document.getElementById("h_limit").value = h.bao_ming_shang_xian;
+  }
+  openModal("formMask");
+}
+
+async function saveForm() {
+  var body = {
+    ming_cheng: document.getElementById("h_name").value.trim(),
+    fenlei_id: parseInt(document.getElementById("h_fenlei").value || 0),
+    moban_id: parseInt(document.getElementById("h_moban").value || 0),
+    kaishi_shijian: document.getElementById("h_start").value.trim(),
+    jieshu_shijian: document.getElementById("h_end").value.trim(),
+    di_zhi: document.getElementById("h_dizhi").value.trim(),
+    jianjie: document.getElementById("h_jianjie").value.trim(),
+    bao_ming_shang_xian: parseInt(
+      document.getElementById("h_limit").value || 100)
+  };
+  var btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    if (editingId) {
+      await api("/huodong/update?id=" + editingId, {
+        method: "POST", body: body
+      });
+    } else {
+      await api("/huodong/add", { method: "POST", body: body });
+    }
+    closeModal("formMask");
+    toast("已保存");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+async function setStatus(id, target) {
+  if (!confirm("确认将活动状态改为「" + target + "」？")) return;
+  try {
+    await api("/huodong/status?id=" + id, {
+      method: "POST", body: { zhuang_tai: target }
+    });
+    toast("状态已更新");
+    loadList(page);
+  } catch (e) {}
+}
+
+async function delHuodong(id) {
+  if (!confirm("删除后不可恢复，确认删除这场活动？")) return;
+  try {
+    await api("/huodong/delete?id=" + id, { method: "POST" });
+    toast("已删除");
+    loadList(page);
+  } catch (e) {}
+}
+
+function exportList() {
+  window.location = "/huodong/export";
+}
+
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>

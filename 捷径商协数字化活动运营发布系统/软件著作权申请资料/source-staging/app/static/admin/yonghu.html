@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账号管理 - 商协活动运营</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <h2>账号管理</h2>
+      </div>
+    <div class="content">
+      <div class="toolbar">
+        <input id="kw" placeholder="姓名或用户名" style="width:180px"
+          onkeydown="if(event.key==='Enter')loadList(1)">
+        <span class="spacer"></span>
+        <button class="btn btn-primary" onclick="openForm()">新增账号</button>
+      </div>
+      <table class="grid">
+        <thead>
+          <tr><th>用户名</th><th>姓名</th><th>角色</th><th>状态</th>
+              <th>最后登录</th><th>操作</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="pager"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="formMask">
+  <div class="modal" style="width:480px">
+    <div class="modal-head">
+      <h3 id="formTitle">新增账号</h3>
+      <span class="close" onclick="closeModal('formMask')">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-row">
+          <label>用户名 *</label>
+          <input id="u_username" placeholder="登录用，3-20位">
+        </div>
+        <div class="form-row">
+          <label>姓名 *</label>
+          <input id="u_mingcheng" placeholder="真实姓名">
+        </div>
+        <div class="form-row">
+          <label>角色 *</label>
+          <select id="u_role">
+            <option>管理员</option>
+            <option>审核员</option>
+            <option>普通会员</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>状态</label>
+          <select id="u_zt">
+            <option value="1">启用</option>
+            <option value="0">停用</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row" id="pwdRow">
+        <label id="pwdLabel">密码 *</label>
+        <input id="u_password" type="password" placeholder="至少6位">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('formMask')">取消</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveForm()">
+        保存
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script>
+var page = 1;
+var editingId = 0;
+
+async function init() {
+  var user = await requireLogin();
+  if (!user) return;
+  if (user.role !== "管理员") {
+    document.getElementById("tbody").innerHTML =
+      '<tr><td colspan="6"><div class="empty">仅管理员可管理账号</div>' +
+      "</td></tr>";
+    return;
+  }
+  await renderSidebar("yonghu");
+  loadList(1);
+}
+
+async function loadList(p) {
+  page = p;
+  var data = await api("/yonghu/list" + qs({
+    ye: p, da_xiao: 15,
+    ming_cheng: document.getElementById("kw").value.trim()
+  }));
+  var tbody = document.getElementById("tbody");
+  if (!data.rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty">' +
+      "<b>账号列表是空的</b>先创建管理员账号登录后台</div></td></tr>";
+    return;
+  }
+  tbody.innerHTML = data.rows.map(function (u) {
+    var ops = '<button class="btn btn-sm" onclick="openForm(' + u.id +
+      ')">编辑</button>';
+    ops += ' <button class="btn btn-sm" onclick="resetPwd(' + u.id +
+      ')">重置密码</button>';
+    ops += ' <button class="btn btn-sm btn-danger" onclick="del(' +
+      u.id + ')">删除</button>';
+    return "<tr><td>" + u.username + "</td><td>" + u.ming_cheng +
+      "</td><td>" + statusBadge(u.role) + "</td><td>" +
+      (u.zhuang_tai ? statusBadge("启用") : statusBadge("停用")) +
+      "</td><td>" + (u.last_login || "—") + '</td><td class="ops">' +
+      ops + "</td></tr>";
+  }).join("");
+  pagerHtml(data.total, page, 15, loadList);
+}
+
+async function openForm(id) {
+  editingId = id || 0;
+  document.getElementById("formTitle").textContent =
+    id ? "编辑账号" : "新增账号";
+  if (!id) {
+    document.getElementById("u_username").value = "";
+    document.getElementById("u_mingcheng").value = "";
+    document.getElementById("u_role").value = "审核员";
+    document.getElementById("u_zt").value = "1";
+    document.getElementById("u_password").value = "";
+    document.getElementById("pwdLabel").textContent = "密码 *";
+  } else {
+    var list = await api("/yonghu/list?ye=1&da_xiao=100");
+    var u = list.rows.find(function (x) { return x.id === id; });
+    document.getElementById("u_username").value = u.username;
+    document.getElementById("u_mingcheng").value = u.ming_cheng;
+    document.getElementById("u_role").value = u.role;
+    document.getElementById("u_zt").value = String(u.zhuang_tai);
+    document.getElementById("u_password").value = "";
+    document.getElementById("pwdLabel").textContent =
+      "密码（留空不修改）";
+  }
+  openModal("formMask");
+}
+
+async function saveForm() {
+  var body = {
+    ming_cheng: document.getElementById("u_mingcheng").value.trim(),
+    role: document.getElementById("u_role").value,
+    password: document.getElementById("u_password").value,
+    zhuang_tai: parseInt(document.getElementById("u_zt").value)
+  };
+  if (!editingId) {
+    body.username = document.getElementById("u_username").value.trim();
+  }
+  var btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  try {
+    if (editingId) {
+      await api("/yonghu/update?id=" + editingId, {
+        method: "POST", body: body
+      });
+    } else {
+      await api("/yonghu/add", { method: "POST", body: body });
+    }
+    closeModal("formMask");
+    toast("已保存");
+    loadList(page);
+  } catch (e) {
+    btn.disabled = false;
+  }
+}
+
+async function resetPwd(id) {
+  var list = await api("/yonghu/list?ye=1&da_xiao=100");
+  var u = list.rows.find(function (x) { return x.id === id; });
+  var pwd = prompt("为 " + u.username +
+    " 设置新密码（至少6位）：");
+  if (!pwd) return;
+  try {
+    await api("/yonghu/reset-password?id=" + id, {
+      method: "POST", body: { password: pwd }
+    });
+    toast("密码已重置，该账号需重新登录");
+  } catch (e) {}
+}
+
+async function del(id) {
+  if (!confirm("删除账号后不可恢复，确认删除？")) return;
+  try {
+    await api("/yonghu/delete?id=" + id, { method: "POST" });
+    toast("已删除");
+    loadList(page);
+  } catch (e) {}
+}
+
+document.getElementById("formMask").addEventListener("click", function (e) {
+  if (e.target === this) closeModal("formMask");
+});
+
+init();
+</script>
+</body>
+</html>
