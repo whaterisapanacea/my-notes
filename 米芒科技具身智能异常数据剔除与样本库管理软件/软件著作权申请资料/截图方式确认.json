@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "确认时间2026-12-10，确认人聂佳杰。方式browser-automation：Playwright+Chromium自截，视口1920x1200，优先整页并核对无横向溢出；17个工作台页面+16个操作/弹窗场景，弹窗打开且有输入内容；目录 软件著作权申请资料\\截图\\，命名对应页面/步骤。实际采集40张截图，0缺失、0错误；无法触发的场景未伪造。服务由 py -3.12 run.py 启动于127.0.0.1:8081，截完已关闭并确认端口释放。",
+  "confirmed_at": "2026-12-10T07:02:22+00:00"
+}

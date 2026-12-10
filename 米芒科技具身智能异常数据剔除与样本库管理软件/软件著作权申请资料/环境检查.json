@@ -1,0 +1,43 @@
+{
+  "output_directory": "软件著作权申请资料",
+  "project_root": "D:\\Desktop\\软著\\12.10\\米芒科技具身智能异常数据剔除与样本库管理软件",
+  "interpreter": "py -3.12",
+  "interpreter_executable": "D:\\develop\\Python312\\python.exe",
+  "note": "统一使用 py -3.12 运行全部脚本；默认 python 为沙箱运行时 3.13.16，路径带哈希且可能重建丢失，不在其上安装或运行。",
+  "capabilities": {
+    "markdown_drafts": true,
+    "application_docx": true,
+    "basic_docx": true,
+    "python_docx": true,
+    "pandoc_preview": false,
+    "operation_video_frames": false,
+    "code_pdf_direct": true,
+    "python_version_ok": true,
+    "pywin32": true,
+    "word_installed": true,
+    "word_available": true,
+    "libreoffice_available": false,
+    "manual_pdf_conversion": true
+  },
+  "versions": {
+    "python": "3.12.10",
+    "python_executable": "D:\\develop\\Python312\\python.exe",
+    "python_docx": "1.2.0",
+    "fpdf2": "2.9.0",
+    "pywin32": "312",
+    "microsoft_word": "16.0",
+    "libreoffice": "not found",
+    "pandoc": "not found",
+    "ffmpeg": "not found",
+    "ffprobe": "not found"
+  },
+  "final_docx_mode": "python-docx",
+  "pdf_pipeline": {
+    "code_pdf": "fpdf2 脚本直出（render_code_pdf.py）",
+    "manual_pdf": "python-docx 生成 docx 后由 win32com 驱动本机 Microsoft Word 更新域并导出 PDF"
+  },
+  "recommendation": "依赖齐备，Word 与 PDF 全链路可脚本化，无阻断项。",
+  "confirmation_stage": "environment",
+  "user_choice": "方案 1：安装 python-docx；依赖装于 py -3.12（D:\\develop\\Python312），已复核 docx 1.2.0 / fpdf2 2.9.0 / win32com 导入通过。",
+  "requires_user_input": false
+}

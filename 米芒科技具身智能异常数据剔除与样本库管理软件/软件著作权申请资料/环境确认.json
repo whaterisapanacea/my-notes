@@ -1,0 +1,5 @@
+{
+  "environment_confirmed": true,
+  "confirmation_note": "用户选择方案1：安装 python-docx；依赖 python-docx 1.2.0、fpdf2 2.9.0、pywin32 312 已装入 py -3.12（D:\\develop\\Python312\\python.exe，3.12.10）并复核导入通过；后续脚本统一用 py -3.12，代码 PDF 走 fpdf2 直出，操作手册 PDF 走 win32com 驱动本机 Word 导出。",
+  "confirmed_at": "2026-12-10T06:10:40+00:00"
+}

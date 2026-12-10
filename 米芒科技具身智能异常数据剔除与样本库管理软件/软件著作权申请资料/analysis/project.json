@@ -1,0 +1,120 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.10\\米芒科技具身智能异常数据剔除与样本库管理软件",
+  "project_name": "米芒科技具身智能异常数据剔除与样本库管理软件",
+  "software_name_candidate": "米芒科技具身智能异常数据剔除与样本库管理软件",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 54,
+    "line_count": 10427,
+    "total_file_count": 54,
+    "total_line_count": 10427,
+    "code_line_count": 8838,
+    "removed_line_count": 1589,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 2,
+      ".js": 7,
+      ".py": 42,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 11,
+      "model": 12,
+      "source": 30,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/banben.py",
+        "app/services/beifen.py",
+        "app/services/daochu.py",
+        "app/services/huafen.py",
+        "app/services/peizhi.py",
+        "app/services/qingxi.py",
+        "app/services/shenpi.py",
+        "app/services/tongji.py",
+        "app/services/yangben.py",
+        "app/services/yonghu.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/banben.py",
+        "app/dao/beifen.py",
+        "app/dao/daochu.py",
+        "app/dao/huafen.py",
+        "app/dao/peizhi.py",
+        "app/dao/qingxi.py",
+        "app/dao/shenpi.py",
+        "app/dao/tongji.py",
+        "app/dao/xueyuan.py",
+        "app/dao/yangben.py",
+        "app/dao/yonghu.py",
+        "app/dao/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "run.py",
+        "schema.sql",
+        "app/common.py",
+        "app/config.py",
+        "app/db.py",
+        "app/main.py",
+        "app/security.py",
+        "app/__init__.py",
+        "app/routers/auth.py",
+        "app/routers/banben.py",
+        "app/routers/beifen.py",
+        "app/routers/daochu.py",
+        "app/routers/huafen.py",
+        "app/routers/peizhi.py",
+        "app/routers/qingxi.py",
+        "app/routers/shenpi.py",
+        "app/routers/tongji.py",
+        "app/routers/yangben.py",
+        "app/routers/yonghu.py",
+        "app/routers/__init__.py",
+        "app/static/index.html",
+        "app/static/login.html",
+        "app/static/js/api.js",
+        "app/static/js/app.js",
+        "app/static/js/page-dashboard.js",
+        "app/static/js/page-data.js",
+        "app/static/js/page-dataset.js",
+        "app/static/js/page-detect.js",
+        "app/static/js/page-manage.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 米芒科技具身智能异常数据剔除与样本库管理软件 V1.0\n面向具身智能采集数据的样本清洗与样本库管理工作台：重复样本、异常样本、低质量样本识别，标签校验与训练数据集划分，样本版本与血缘追溯，清洗后导出、统计与备份。\n著作权人：厦门米芒科技有限公司\n## 一、运行方式\n### 方式一：双击可执行文件（推荐给使用者）\n双击 `米芒科技具身智能异常数据剔除与样本库管理软件.exe`，程序会在本机启动服务并自动打开浏览器。窗口不要关闭，关闭窗口即退出程序。\n- 默认地址：http://127.0.0.1:8080\n- 8080 被占用时会自动顺延到 8081、8082……浏览器打开的地址就是实际端口\n- 退出：页面右上角「关闭服务」，或直接关闭黑色命令行窗口\n### 方式二：源码运行（开发调试）\n```bat\npip install -r requirements.txt\npy -3.12 run.py\n```\n也可以用 `start.bat`，脚本会优先找 `py -3.12`，找不到再退回 `python`。\n### 初始账号\n| 账号 | 密码 | 角色 |\n| --- | --- | --- |\n| admin | 123456 | 管理员 |\n| wangqian | 123456 | 审核员 |\n| chentao | 123456 | 标注员 |\n| liuxiao | 123456 | 标注员 |\n角色差异：版本发布、划分方案确认、审批通过需要管理员或审核员；备份恢复、账号增删改仅管理员；标注员可以登记、导入、执行检测、提交审批，但不能发布版本。\n## 二、目录结构\n```\n├─ 米芒科技具身智能异常数据剔除与样本库管理软件.exe   打包后的单文件程序\n├─ run.py                  程序入口：建库、选端口、起服务、开浏览器\n├─ start.bat               源码方式启动\n├─ schema.sql              21 张表的建表语句\n├─ data.sql                首次启动写入的演示数据\n├─ app/\n│  ├─ config.py            路径、端口、软件信息、状态枚举\n│  ├─ db.py                SQLite 连接、建库、通用读写\n│  ├─ common.py            参数校验、分页、业务异常、编号生成\n│  ├─ security.py          会话、登录态、角色校验\n│  ├─ main.py              FastAPI 应用、静态资源、全局异常处理\n│  ├─ dao/                 数据访问层，只写 SQL\n│  ├─ services/            业务层，校验、算法、流程编排\n│  ├─ routers/             接口层\n│  └─ static/              前端页面（原生 HTML/CSS/JS 单页应用）\n└─ data/                   运行时生成：app.db、exports/、backups/\n```\n## 三、功能模块\n1. **样本台账**：登记、修改、作废、批量导入，按类别/状态/设备/采集日期/质量分筛选",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "banben",
+    "beifen",
+    "daochu",
+    "huafen",
+    "peizhi",
+    "qingxi",
+    "shenpi",
+    "tongji",
+    "yangben",
+    "yonghu",
+    "init"
+  ]
+}
