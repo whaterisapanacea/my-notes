@@ -2,15 +2,15 @@
   "software_name": "米芒科技推流账号权限与设备配置管理软件",
   "version": "V1.0",
   "project": "D:\\Desktop\\软著\\12.9\\米芒科技推流账号权限与设备配置管理软件\\软件著作权申请资料\\source-staging",
-  "generated_at": "2026-12-09 17:26:24",
+  "generated_at": "2026-12-11 00:51:36",
   "source_archive": "软件著作权申请资料\\正式资料\\程序源码\\米芒科技推流账号权限与设备配置管理软件-完整源码.zip",
-  "source_archive_bytes": 143213,
+  "source_archive_bytes": 143283,
   "source_archive_verified": true,
   "source_archive_detail": "135 个条目",
   "source_file_count": 134,
   "source_archive_entries": 135,
-  "source_total_bytes": 328288,
-  "text_line_total": 8091,
+  "source_total_bytes": 328499,
+  "text_line_total": 8095,
   "skipped": {
     "目录": 5,
     "凭据/私钥": 0,
@@ -31,6 +31,6 @@
     "source": "D:\\Desktop\\软著\\12.9\\米芒科技推流账号权限与设备配置管理软件\\dist\\米芒科技推流账号权限与设备配置管理软件.exe",
     "log": null,
     "duration_s": 0,
-    "size_bytes": 18389225
+    "size_bytes": 18117557
   }
 }
