@@ -6,137 +6,233 @@
     {
       "route": "/login.html",
       "path": "01-登录页.png",
-      "capture": "element:.login-card"
+      "caption": "图 7-1 登录页工作台：用户名与密码输入框、默认账号提示与“登 录”按钮",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/login.html",
+      "path": "login-已填写账号密码.png",
+      "caption": "图 7-2 填写账号密码：输入 admin 与密码后点击“登 录”提交",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu.png",
-      "capture": "element:main.main"
+      "caption": "图 7-3 推流任务工作台：查询条件、工具栏按钮与任务表格",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu-新建任务弹窗-已填写.png",
-      "capture": "element:#taskModal .modal"
+      "caption": "图 7-4 新建任务：弹窗内已填写编号、名称、起止时间并勾选资源",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu-冲突检测.png",
-      "capture": "element:#taskModal .modal"
+      "caption": "图 7-5 冲突检测：保存被拦截，弹窗内红字列出冲突对象与重叠时段",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu-创建成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-6 创建成功：弹窗关闭，表格出现新行并提示“任务已创建”",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu-编辑任务.png",
-      "capture": "element:#taskModal .modal"
+      "caption": "图 7-7 编辑任务：弹窗标题带任务编号，原值已回填",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/index.html",
       "path": "tuisu-删除确认.png",
-      "capture": "element:#confirmModal .modal"
+      "caption": "图 7-8 删除确认：确认框提示关联资源解绑与记录保留",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/paipan.html",
       "path": "paipan.png",
-      "capture": "element:main.main"
+      "caption": "图 7-9 排期日历工作台：按月渲染的日历网格与当日任务条",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/paipan.html",
+      "path": "paipan-按周查看.png",
+      "caption": "图 7-10 按周查看：切换“按周”并选定日期后点击“查看”，渲染该周排期",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/kanban.html",
       "path": "kanban.png",
-      "capture": "element:main.main"
+      "caption": "图 7-11 排期看板工作台：待执行、进行中、已完成三列卡片与今日负载",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/kanban.html",
+      "path": "kanban-刷新看板.png",
+      "caption": "图 7-12 刷新看板：点击“刷新看板”后卡片与今日负载重新加载",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/qudao.html",
       "path": "qudao.png",
-      "capture": "element:main.main"
+      "caption": "图 7-13 渠道管理工作台：渠道名称、平台、状态标签与查询区",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/qudao.html",
       "path": "qudao-新增渠道.png",
-      "capture": "element:#qudaoModal .modal"
+      "caption": "图 7-14 新增渠道：弹窗内已填写渠道名称、平台与状态",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/qudao.html",
       "path": "qudao-保存成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-15 保存成功：弹窗关闭，表格出现新行并提示“渠道已添加”",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/zhanghao.html",
       "path": "zhanghao.png",
-      "capture": "element:main.main"
+      "caption": "图 7-16 推流账号工作台：账号名称、平台、账号ID与查询区",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/zhanghao.html",
       "path": "zhanghao-新增账号.png",
-      "capture": "element:#zhanghaoModal .modal"
+      "caption": "图 7-17 新增账号：弹窗内已填写账号名称、平台、账号ID与状态",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/zhanghao.html",
       "path": "zhanghao-保存成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-18 保存成功：弹窗关闭，表格出现新行并提示“账号已添加”",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/shebei.html",
       "path": "shebei.png",
-      "capture": "element:main.main"
+      "caption": "图 7-19 设备管理工作台：设备名称、类型、序列号与状态标签",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/shebei.html",
       "path": "shebei-新增设备.png",
-      "capture": "element:#shebeiModal .modal"
+      "caption": "图 7-20 新增设备：弹窗内已填写名称、类型、序列号与状态",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/shebei.html",
       "path": "shebei-保存成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-21 保存成功：弹窗关闭，表格出现新行并提示“设备已添加”",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/sucai.html",
       "path": "sucai.png",
-      "capture": "element:main.main"
+      "caption": "图 7-22 素材管理工作台：素材名称、类型、大小与查询区",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/sucai.html",
       "path": "sucai-新增素材.png",
-      "capture": "element:#sucaiModal .modal"
+      "caption": "图 7-23 新增素材：弹窗内已填写名称、类型与大小",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/sucai.html",
       "path": "sucai-保存成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-24 保存成功：弹窗关闭，表格出现新行并提示“素材已添加”",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/chongtu.html",
       "path": "chongtu.png",
-      "capture": "element:main.main"
+      "caption": "图 7-25 冲突提醒工作台：冲突规则说明与冲突记录列表",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/chongtu.html",
+      "path": "chongtu-筛选结果.png",
+      "caption": "图 7-26 筛选查询：选定任务与冲突类型后点击“查询”，列出匹配的冲突记录",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/yanqi.html",
       "path": "yanqi.png",
-      "capture": "element:main.main"
+      "caption": "图 7-27 延期记录工作台：任务编号、原计划时间与延期后时间",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/yanqi.html",
       "path": "yanqi-登记延期.png",
-      "capture": "element:#yanqiModal .modal"
+      "caption": "图 7-28 登记延期：弹窗内已选任务、延期后时间与延期原因",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/yanqi.html",
       "path": "yanqi-保存成功.png",
-      "capture": "element:main.main"
+      "caption": "图 7-29 保存成功：表格新增一行并提示任务计划时间已更新",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/rizhi.html",
       "path": "rizhi.png",
-      "capture": "element:main.main"
+      "caption": "图 7-30 执行日志工作台：日志列表与操作类型、结果标签",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/rizhi.html",
+      "path": "rizhi-筛选结果.png",
+      "caption": "图 7-31 筛选查询：选定“任务创建”后点击“查询”，列出匹配日志",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     },
     {
       "route": "/detail.html?id=2",
       "path": "detail.png",
-      "capture": "element:main.main"
+      "caption": "图 7-32 任务详情工作台：基础信息、关联资源、延期记录与执行日志",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
+    },
+    {
+      "route": "/detail.html?id=2",
+      "path": "detail-开播前检查.png",
+      "caption": "图 7-33 开播前检查：点击后页面顶部显示“检查通过”的绿色提示条",
+      "method": "browser-automation",
+      "captured_at": "2026-12-11"
     }
   ]
 }
