@@ -1,0 +1,472 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.10\\界禾油站优惠促销活动配置管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 3969,
+  "estimated_selected_pages": 79,
+  "estimated_all_candidate_lines": 5821,
+  "estimated_all_candidate_pages": 117,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 48,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "程序入口，注册七类业务路由并挂载同源静态页面，体现系统整体组成"
+    },
+    {
+      "path": "app/routers/auth.py",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 41,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录、会话与退出接口层"
+    },
+    {
+      "path": "app/routers/canshu.py",
+      "selected": true,
+      "line_count": 103,
+      "material_line_count": 71,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "参与数据接口层，覆盖查询、补录与删除"
+    },
+    {
+      "path": "app/routers/huodong.py",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 81,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "活动配置接口层，覆盖增删改查、状态与详情"
+    },
+    {
+      "path": "app/routers/report.py",
+      "selected": true,
+      "line_count": 89,
+      "material_line_count": 65,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "报表接口层，体现统计报表能力"
+    },
+    {
+      "path": "app/routers/tongji.py",
+      "selected": true,
+      "line_count": 148,
+      "material_line_count": 114,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "补贴统计接口层，覆盖各维度汇总"
+    },
+    {
+      "path": "app/routers/youpin.py",
+      "selected": true,
+      "line_count": 76,
+      "material_line_count": 52,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "油品档案接口层"
+    },
+    {
+      "path": "app/routers/youzhan.py",
+      "selected": true,
+      "line_count": 82,
+      "material_line_count": 56,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "油站档案接口层"
+    },
+    {
+      "path": "app/services/canshu.py",
+      "selected": true,
+      "line_count": 291,
+      "material_line_count": 269,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "参与数据核心业务：补录校验、优惠计算、删除与质量检查"
+    },
+    {
+      "path": "app/services/huodong.py",
+      "selected": true,
+      "line_count": 481,
+      "material_line_count": 455,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "活动配置核心业务：字段校验、重叠提示、状态流转与规则试算"
+    },
+    {
+      "path": "app/services/tongji.py",
+      "selected": true,
+      "line_count": 267,
+      "material_line_count": 246,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "补贴统计核心业务：汇总、环比与贡献占比"
+    },
+    {
+      "path": "app/services/youpin.py",
+      "selected": true,
+      "line_count": 189,
+      "material_line_count": 174,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "油品档案业务校验与删除限制"
+    },
+    {
+      "path": "app/services/youzhan.py",
+      "selected": true,
+      "line_count": 197,
+      "material_line_count": 182,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "油站档案业务校验与删除限制"
+    },
+    {
+      "path": "app/dao/canshu.py",
+      "selected": true,
+      "line_count": 248,
+      "material_line_count": 201,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "参与数据访问与按日、按车牌汇总"
+    },
+    {
+      "path": "app/dao/huodong.py",
+      "selected": true,
+      "line_count": 247,
+      "material_line_count": 192,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "活动数据访问与复杂查询，支撑列表筛选与统计"
+    },
+    {
+      "path": "app/dao/tongji.py",
+      "selected": true,
+      "line_count": 230,
+      "material_line_count": 194,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "补贴统计分组汇总，含启用状态与生效周期口径"
+    },
+    {
+      "path": "app/dao/youpin.py",
+      "selected": true,
+      "line_count": 155,
+      "material_line_count": 112,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "油品数据访问与引用检查"
+    },
+    {
+      "path": "app/dao/youzhan.py",
+      "selected": true,
+      "line_count": 157,
+      "material_line_count": 116,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "油站数据访问与引用检查"
+    },
+    {
+      "path": "app/models/canshu.py",
+      "selected": true,
+      "line_count": 11,
+      "material_line_count": 9,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "参与记录补录请求模型"
+    },
+    {
+      "path": "app/models/common.py",
+      "selected": true,
+      "line_count": 60,
+      "material_line_count": 45,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "通用请求参数模型，统一分页与查询入参"
+    },
+    {
+      "path": "app/models/huodong.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 27,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "活动新增与编辑请求模型"
+    },
+    {
+      "path": "app/models/youpin.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "油品请求模型"
+    },
+    {
+      "path": "app/models/youzhan.py",
+      "selected": true,
+      "line_count": 18,
+      "material_line_count": 14,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "油站请求模型"
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": true,
+      "line_count": 317,
+      "material_line_count": 304,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "页面结构与六个真实功能模块的导航、查询区、列表与弹窗，体现界面组织"
+    },
+    {
+      "path": "app/static/js/app.js",
+      "selected": false,
+      "line_count": 163,
+      "material_line_count": 153,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/canshu.js",
+      "selected": false,
+      "line_count": 134,
+      "material_line_count": 130,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": false,
+      "line_count": 150,
+      "material_line_count": 133,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/huodong.js",
+      "selected": true,
+      "line_count": 233,
+      "material_line_count": 224,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "活动配置页面的策略切换、表单提交、详情与状态操作，体现前后端交互"
+    },
+    {
+      "path": "app/static/js/tongji.js",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 71,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/youpin.js",
+      "selected": false,
+      "line_count": 129,
+      "material_line_count": 124,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/youzhan.js",
+      "selected": false,
+      "line_count": 133,
+      "material_line_count": 128,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/css/style.css",
+      "selected": false,
+      "line_count": 420,
+      "material_line_count": 367,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/auth_session.py",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 27,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "会话校验实现，支撑登录状态保持与未登录拦截"
+    },
+    {
+      "path": "app/config.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 22,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "集中定义应用名称、版本与静态目录等常量，不是启动引导"
+    },
+    {
+      "path": "app/cycles.py",
+      "selected": false,
+      "line_count": 137,
+      "material_line_count": 106,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 95,
+      "material_line_count": 74,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "SQLite 内嵌数据库建表与初始数据灌入，属于业务数据层"
+    },
+    {
+      "path": "app/dictionaries.py",
+      "selected": false,
+      "line_count": 151,
+      "material_line_count": 133,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/formatters.py",
+      "selected": true,
+      "line_count": 170,
+      "material_line_count": 132,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "列表行与统计结果的格式化输出，支撑页面展示口径"
+    },
+    {
+      "path": "app/query.py",
+      "selected": false,
+      "line_count": 157,
+      "material_line_count": 125,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/report.py",
+      "selected": false,
+      "line_count": 173,
+      "material_line_count": 161,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/rules.py",
+      "selected": true,
+      "line_count": 189,
+      "material_line_count": 157,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "三种优惠策略的金额计算与规则试算，为核心业务规则"
+    },
+    {
+      "path": "app/utils.py",
+      "selected": true,
+      "line_count": 137,
+      "material_line_count": 99,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "金额分元换算、日期校验与分页等通用工具，被各业务层复用"
+    },
+    {
+      "path": "app/validators.py",
+      "selected": true,
+      "line_count": 206,
+      "material_line_count": 154,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "接口入参校验与边界检查，体现输入规则"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 102,
+      "material_line_count": 95,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 89,
+      "material_line_count": 81,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户要求代码鉴别材料不含数据库建表脚本"
+    }
+  ],
+  "confirmation_note": "用户确认修订：代码鉴别材料不纳入数据库建表脚本 schema.sql；app/db.py 保留；源程序量口径 5776 行不变，代码材料仍为节选口径。",
+  "confirmed_at": "2026-12-10T09:12:56+00:00"
+}

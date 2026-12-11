@@ -1,0 +1,50 @@
+{
+  "software_name": "界禾油站优惠促销活动配置管理系统",
+  "project_root": "D:\\Desktop\\软著\\12.10\\界禾油站优惠促销活动配置管理系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 50,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0 pydantic==2.10.4"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "界禾油站优惠促销活动配置管理系统",
+    "software_name_candidate": "界禾油站优惠促销活动配置管理系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "canshu",
+      "huodong",
+      "tongji",
+      "youpin",
+      "youzhan",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/canshu.py",
+      "app/services/huodong.py",
+      "app/services/tongji.py",
+      "app/services/youpin.py",
+      "app/services/youzhan.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

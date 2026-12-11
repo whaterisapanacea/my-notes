@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "capture": "Playwright 驱动真实 Edge 浏览器，1920×1080",
+  "captured_by": "main session",
+  "layout": "each of 7 modules: workspace figure under 功能介绍, distinct operation figure under 操作步骤",
+  "screenshots": [
+    {
+      "figure": "图 7-1",
+      "module": "账号登录",
+      "placement": "功能介绍",
+      "caption": "登录页：用户名与密码输入框预填管理员账号，下方为“登录”按钮和默认账号提示。",
+      "path": "截图/01-login.jpg",
+      "source": "01-login.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-2",
+      "module": "账号登录",
+      "placement": "操作步骤",
+      "caption": "登录成功后的首页：右上角出现“登录成功，欢迎回来 系统管理员”提示，页面显示活动指标卡与补贴走势。",
+      "path": "截图/08-login-operation.jpg",
+      "source": "08-login-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-3",
+      "module": "首页概览",
+      "placement": "功能介绍",
+      "caption": "首页概览工作台：四张指标卡、按日粒度的补贴走势柱状图与活动补贴排行。",
+      "path": "截图/02-dashboard.jpg",
+      "source": "02-dashboard.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-4",
+      "module": "首页概览",
+      "placement": "操作步骤",
+      "caption": "首页概览切换为“按月”后的补贴走势柱状图，横轴按月份显示。",
+      "path": "截图/09-dashboard-operation.jpg",
+      "source": "09-dashboard-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-5",
+      "module": "油品档案",
+      "placement": "功能介绍",
+      "caption": "油品档案工作台：名称/标号查询区、四条油品记录列表与“新增油品”按钮。",
+      "path": "截图/03-youpin.jpg",
+      "source": "03-youpin.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-6",
+      "module": "油品档案",
+      "placement": "操作步骤",
+      "caption": "“新增油品”弹窗：油品名称、标号、状态和备注输入框及“取消”“保存”按钮。",
+      "path": "截图/10-youpin-operation.jpg",
+      "source": "10-youpin-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-7",
+      "module": "油站档案",
+      "placement": "功能介绍",
+      "caption": "油站档案工作台：名称/编号、区域与状态筛选区及五条油站记录列表。",
+      "path": "截图/04-youzhan.jpg",
+      "source": "04-youzhan.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-8",
+      "module": "油站档案",
+      "placement": "操作步骤",
+      "caption": "“新增油站”弹窗：油站名称、所属区域、地址、状态和备注输入框及“保存”按钮。",
+      "path": "截图/11-youzhan-operation.jpg",
+      "source": "11-youzhan-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-9",
+      "module": "活动配置",
+      "placement": "功能介绍",
+      "caption": "活动配置工作台：活动列表、查询区与“新增活动”按钮，列表含三条活动记录。",
+      "path": "截图/05-huodong.jpg",
+      "source": "05-huodong.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-10",
+      "module": "活动配置",
+      "placement": "操作步骤",
+      "caption": "“新增活动”弹窗：活动名称、满减策略、门槛与优惠金额、生效日期、适用油品与参与油站勾选项。",
+      "path": "截图/12-huodong-operation.jpg",
+      "source": "12-huodong-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-11",
+      "module": "参与数据",
+      "placement": "功能介绍",
+      "caption": "参与数据工作台：查询区、十五条订单记录的金额与优惠金额列表及“补录记录”按钮。",
+      "path": "截图/06-canshu.jpg",
+      "source": "06-canshu.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-12",
+      "module": "参与数据",
+      "placement": "操作步骤",
+      "caption": "“补录参与记录”弹窗：活动、油站、油品、车牌、发生时间、订单金额与优惠金额输入框。",
+      "path": "截图/13-canshu-operation.jpg",
+      "source": "13-canshu-operation.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-13",
+      "module": "补贴统计",
+      "placement": "功能介绍",
+      "caption": "补贴统计工作台：全部活动条件下的四项指标卡与活动、油站、油品三张汇总表。",
+      "path": "截图/07-tongji.jpg",
+      "source": "07-tongji.jpg (Playwright Edge 1920×1080)"
+    },
+    {
+      "figure": "图 7-14",
+      "module": "补贴统计",
+      "placement": "操作步骤",
+      "caption": "选中“满200减30回馈”并统计后的结果：订单4笔、补贴120.00元。",
+      "path": "截图/14-tongji-operation.jpg",
+      "source": "14-tongji-operation.jpg (Playwright Edge 1920×1080)"
+    }
+  ]
+}

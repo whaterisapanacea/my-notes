@@ -1,0 +1,115 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.10\\界禾油站优惠促销活动配置管理系统",
+  "project_name": "界禾油站优惠促销活动配置管理系统",
+  "software_name_candidate": "界禾油站优惠促销活动配置管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 50,
+    "line_count": 6760,
+    "total_file_count": 50,
+    "total_line_count": 6760,
+    "code_line_count": 5776,
+    "removed_line_count": 984,
+    "ignored_file_count": 3,
+    "ignored_code_line_count": 258,
+    "ignored_files": [
+      "app/launcher.py",
+      "launch.py",
+      "测试脚本.py"
+    ],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 1,
+      ".js": 7,
+      ".py": 39,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 6,
+      "model": 12,
+      "source": 31,
+      "style": 1
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/canshu.py",
+        "app/services/huodong.py",
+        "app/services/tongji.py",
+        "app/services/youpin.py",
+        "app/services/youzhan.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/canshu.py",
+        "app/dao/huodong.py",
+        "app/dao/tongji.py",
+        "app/dao/youpin.py",
+        "app/dao/youzhan.py",
+        "app/dao/__init__.py",
+        "app/models/canshu.py",
+        "app/models/common.py",
+        "app/models/huodong.py",
+        "app/models/youpin.py",
+        "app/models/youzhan.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/style.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/auth_session.py",
+        "app/config.py",
+        "app/cycles.py",
+        "app/db.py",
+        "app/dictionaries.py",
+        "app/formatters.py",
+        "app/main.py",
+        "app/query.py",
+        "app/report.py",
+        "app/rules.py",
+        "app/utils.py",
+        "app/validators.py",
+        "app/__init__.py",
+        "app/routers/auth.py",
+        "app/routers/canshu.py",
+        "app/routers/huodong.py",
+        "app/routers/report.py",
+        "app/routers/tongji.py",
+        "app/routers/youpin.py",
+        "app/routers/youzhan.py",
+        "app/routers/__init__.py",
+        "app/static/index.html",
+        "app/static/js/app.js",
+        "app/static/js/canshu.js",
+        "app/static/js/common.js",
+        "app/static/js/huodong.js",
+        "app/static/js/tongji.js",
+        "app/static/js/youpin.js",
+        "app/static/js/youzhan.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 界禾油站优惠促销活动配置管理系统\n一套可在本地完整运行的前后端系统，用于配置油站营销优惠活动、监控参与数据、统计优惠补贴金额。\n## 运行环境\n- Python 3.10 及以上（本机开发用 3.12）\n- 依赖：fastapi、uvicorn、pydantic（见 requirements.txt）\n- 数据库：SQLite，标准库 sqlite3，不需要单独安装数据库服务\n- 可选：PyInstaller 6.x，用于生成双击运行的单文件 exe\n## 启动方式\n### 方式一：快捷脚本\n双击项目根目录的 `start.bat`。脚本会安装依赖、检测端口（被占用自动顺延）、启动服务并打开浏览器。\n### 方式二：手动启动\n```bash\npython -m pip install -r requirements.txt\npython -m uvicorn app.main:app --host 127.0.0.1 --port 8080\n```\n浏览器访问 `http://localhost:8080`。默认账号 `admin`，密码 `admin123`。\n### 方式三：单文件 exe\n```bash\npip install pyinstaller\npyinstaller --onefile --name 界禾油站优惠促销活动配置管理系统 ^\n--add-data \"app/static;app/static\" ^\n--add-data \"schema.sql;.\" ^\n--add-data \"data.sql;.\" ^\nlaunch.py\n```\n生成的 `dist/界禾油站优惠促销活动配置管理系统.exe` 双击即可启动，自动顺延端口并打开浏览器。\n页面右上角「关闭服务」可停止服务并释放端口与数据库连接。\n## 首次启动\n`data/app.db` 由程序自动创建，执行 `schema.sql` 建表、`data.sql` 灌入初始数据：\n1 个管理员账号、4 种油品、5 座油站、3 个活动示例及若干参与记录。\n重复启动不会重复建表或插入。\n## 功能与接口\n| 模块 | 接口 |\n| --- | --- |\n| 登录 | `/login/in`、`/login/info`、`/login/out` |\n| 油品档案 | `/youpin/list`、`/youpin/add`、`/youpin/update`、`/youpin/status`、`/youpin/delete`、`/youpin/detail`、`/youpin/options` |\n| 油站档案 | `/youzhan/list`、`/youzhan/add`、`/youzhan/update`、`/youzhan/status`、`/youzhan/delete`、`/youzhan/detail`、`/youzhan/options`、`/youzhan/regions` |\n| 活动配置 | `/huodong/list`、`/huodong/add`、`/huodong/update`、`/huodong/status`、`/huodong/delete`、`/huodong/detail`、`/huodong/options`、`/huodong/dashboard` |\n| 参与数据 | `/canshu/list`、`/canshu/add`、`/canshu/delete`、`/canshu/detail`、`/canshu/quick` |\n| 补贴统计 | `/tongji/summary`、`/tongji/byHuodong`、`/tongji/byYouzhan`、`/tongji/byYoupin`、`/tongji/trend`、`/tongji/topChepai` |\n| 系统 | `/system/ping`、`/system/shutdown` |\n## 业务规则",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "canshu",
+    "huodong",
+    "tongji",
+    "youpin",
+    "youzhan",
+    "init"
+  ]
+}
