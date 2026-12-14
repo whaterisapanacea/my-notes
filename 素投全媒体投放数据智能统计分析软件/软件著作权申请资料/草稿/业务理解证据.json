@@ -1,0 +1,54 @@
+{
+  "software_name": "素投全媒体投放数据智能统计分析软件",
+  "project_root": "D:\\Desktop\\软著\\12.11\\素投全媒体投放数据智能统计分析软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 43,
+      "headings": [],
+      "opening": "fastapi =0.110 uvicorn =0.29 openpyxl =3.1"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "素投全媒体投放数据智能统计分析软件",
+    "software_name_candidate": "素投全媒体投放数据智能统计分析软件",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "anomaly service",
+      "collect service",
+      "compare service",
+      "export service",
+      "health service",
+      "report service",
+      "stats service",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/anomaly_service.py",
+      "app/services/collect_service.py",
+      "app/services/compare_service.py",
+      "app/services/export_service.py",
+      "app/services/health_service.py",
+      "app/services/report_service.py",
+      "app/services/stats_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

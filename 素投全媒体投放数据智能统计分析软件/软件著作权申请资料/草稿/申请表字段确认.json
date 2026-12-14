@@ -1,0 +1,5 @@
+{
+  "application_fields_confirmed": true,
+  "confirmation_note": "用户确认全部申请表字段：开发的硬件环境 Intel Core i9-12900H / 16GB 内存 / SSD；运行的硬件环境同；开发该软件的操作系统 Windows 11；软件开发环境/开发工具 开发环境: Windows 11/开发工具: Visual Studio Code；该软件的运行平台/操作系统 Windows 10 及以上 + 浏览器；软件运行支撑环境 Python 3.12、FastAPI、uvicorn、SQLite、现代浏览器；开发完成日期 2026-12-11；发表状态 未发表；著作权人张三（个人），证件信息留空待提交前补齐。商标核查：软件全称含商标文字「素投」，用户选择保留原名称，商标证明文件（商标注册证复印件或申请人书面声明）待用户提供，官网填报时上传至「其他相关证明文件」；代码材料已按用户确认排除 schema.sql 与 data.sql，代码鉴别材料 60 页。",
+  "confirmed_at": "2026-12-11T12:39:42+00:00"
+}

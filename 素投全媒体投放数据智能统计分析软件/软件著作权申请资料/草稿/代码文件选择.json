@@ -1,0 +1,842 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.11\\素投全媒体投放数据智能统计分析软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 5055,
+  "estimated_selected_pages": 102,
+  "estimated_all_candidate_lines": 8267,
+  "estimated_all_candidate_pages": 166,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 190,
+      "material_line_count": 147,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "程序入口：注册全部路由、启动建库与定时采集线程、托管静态页面与模拟采集接口，体现软件整体装配与单机运行方式"
+    },
+    {
+      "path": "app/routers/backup.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 42,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "数据备份路由：备份文件创建、备份列表与下载"
+    },
+    {
+      "path": "app/routers/baobiao.py",
+      "selected": true,
+      "line_count": 249,
+      "material_line_count": 199,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "统计报表路由：四维度报表、交叉表、同比、综合报表、CSV与Excel导出、周期运营报告"
+    },
+    {
+      "path": "app/routers/caiji.py",
+      "selected": true,
+      "line_count": 139,
+      "material_line_count": 104,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "采集配置路由：配置增删改查、手动触发采集、批量采集、接口预览与采集日志"
+    },
+    {
+      "path": "app/routers/caozuo.py",
+      "selected": true,
+      "line_count": 46,
+      "material_line_count": 36,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "操作日志路由：日志查询、模块分布统计与日志清理"
+    },
+    {
+      "path": "app/routers/daoru.py",
+      "selected": true,
+      "line_count": 235,
+      "material_line_count": 205,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "数据导入路由：投放数据CSV批量导入的名称匹配、去重与错误清单，及档案导入"
+    },
+    {
+      "path": "app/routers/denglu.py",
+      "selected": true,
+      "line_count": 106,
+      "material_line_count": 84,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录路由：账号校验、连续失败5次锁定15分钟、令牌会话与登录失败记录"
+    },
+    {
+      "path": "app/routers/dingdan.py",
+      "selected": true,
+      "line_count": 121,
+      "material_line_count": 101,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "订单管理路由：档案增删改查、编号唯一校验、渠道联动、消耗进度与CSV导出"
+    },
+    {
+      "path": "app/routers/duibi.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 51,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "对比查询路由：等长时间段对比、渠道对比、上期环比与多渠道矩阵"
+    },
+    {
+      "path": "app/routers/gaikuang.py",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 37,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "概况看板路由：总曝光、总金额、条数、发布成功率指标与六张图表数据"
+    },
+    {
+      "path": "app/routers/health.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "渠道健康评分路由：评分查询与Excel导出入口"
+    },
+    {
+      "path": "app/routers/peizhi.py",
+      "selected": true,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "阈值配置路由：金额上限、波动比例、处理时限在线修改"
+    },
+    {
+      "path": "app/routers/qudao.py",
+      "selected": true,
+      "line_count": 136,
+      "material_line_count": 108,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "渠道管理路由：档案增删改查、重名校验、有投放数据禁删、近90天统计列与CSV导出"
+    },
+    {
+      "path": "app/routers/renyuan.py",
+      "selected": true,
+      "line_count": 112,
+      "material_line_count": 89,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "人员管理路由：档案增删改查、姓名唯一、部门汇总统计与CSV导出"
+    },
+    {
+      "path": "app/routers/system.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 65,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "系统管理路由：快捷统计、数据质量体检、处理效率、在线用户与系统信息"
+    },
+    {
+      "path": "app/routers/toufang.py",
+      "selected": true,
+      "line_count": 193,
+      "material_line_count": 166,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "投放数据路由：多条件组合查询、排序、手动新增编辑删除、明细Excel导出与数据来源统计"
+    },
+    {
+      "path": "app/routers/yichang.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 51,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "异常标记路由：异常列表、处理状态更新、按数据查异常、SLA统计与解除标记"
+    },
+    {
+      "path": "app/services/anomaly_service.py",
+      "selected": true,
+      "line_count": 101,
+      "material_line_count": 79,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "异常判定服务：曝光量为0、发布失败、金额超限、波动异常四类规则与SLA统计"
+    },
+    {
+      "path": "app/services/collect_service.py",
+      "selected": true,
+      "line_count": 172,
+      "material_line_count": 147,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "采集服务：接口请求、去重、入库、失败记录、批量采集、预览与按频率调度"
+    },
+    {
+      "path": "app/services/compare_service.py",
+      "selected": true,
+      "line_count": 118,
+      "material_line_count": 99,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "对比服务：等长时间段、渠道、上期环比的指标计算与差异率口径"
+    },
+    {
+      "path": "app/services/export_service.py",
+      "selected": true,
+      "line_count": 244,
+      "material_line_count": 206,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "导出服务：openpyxl 生成明细、报表、概况与健康评分Excel"
+    },
+    {
+      "path": "app/services/health_service.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 80,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "健康评分服务：发布成功率、稳定性、异常控制三项加权评分与等级评定"
+    },
+    {
+      "path": "app/services/report_service.py",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 60,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "周期报告服务：文本与Excel形态的周期运营报告生成"
+    },
+    {
+      "path": "app/services/stats_service.py",
+      "selected": true,
+      "line_count": 178,
+      "material_line_count": 154,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "统计服务：时间、渠道、订单、人员四维度汇总与环比占比"
+    },
+    {
+      "path": "app/dao/caiji_dao.py",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 62,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "采集配置数据访问：配置读写、最近采集结果与采集日志"
+    },
+    {
+      "path": "app/dao/caozuo_log_dao.py",
+      "selected": true,
+      "line_count": 64,
+      "material_line_count": 53,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "操作日志数据访问：日志写入、按模块与操作人查询、模块统计与清理"
+    },
+    {
+      "path": "app/dao/dingdan_dao.py",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 88,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "订单数据访问：档案读写、编号查重、按渠道取订单"
+    },
+    {
+      "path": "app/dao/dist_dao.py",
+      "selected": true,
+      "line_count": 103,
+      "material_line_count": 90,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "分布统计：按发布状态、渠道类型、异常类型与按数据查异常"
+    },
+    {
+      "path": "app/dao/matrix_dao.py",
+      "selected": true,
+      "line_count": 119,
+      "material_line_count": 99,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "交叉矩阵：渠道×日期、渠道×周、部门月度矩阵与订单消耗进度"
+    },
+    {
+      "path": "app/dao/monthly_dao.py",
+      "selected": true,
+      "line_count": 36,
+      "material_line_count": 30,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "月度统计：人员月度工作量与订单消耗Top榜"
+    },
+    {
+      "path": "app/dao/peizhi_dao.py",
+      "selected": true,
+      "line_count": 54,
+      "material_line_count": 43,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "阈值配置数据访问：三项阈值的读写，异常判定实时读取"
+    },
+    {
+      "path": "app/dao/profile_dao.py",
+      "selected": true,
+      "line_count": 152,
+      "material_line_count": 135,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "渠道画像：单渠道汇总、趋势、订单、人员、异常与月度同比"
+    },
+    {
+      "path": "app/dao/qudao_dao.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 73,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "渠道数据访问：档案读写、名称查重、名下数据计数与近90天统计"
+    },
+    {
+      "path": "app/dao/renyuan_dao.py",
+      "selected": true,
+      "line_count": 119,
+      "material_line_count": 94,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "人员数据访问：档案读写、姓名匹配、部门汇总"
+    },
+    {
+      "path": "app/dao/stats_extra_dao.py",
+      "selected": true,
+      "line_count": 168,
+      "material_line_count": 145,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "扩展统计：订单状态分布、渠道类型分布等补充报表"
+    },
+    {
+      "path": "app/dao/toufang_dao.py",
+      "selected": true,
+      "line_count": 295,
+      "material_line_count": 249,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "投放数据访问：多条件组合查询、排序、增删改、采集与手动来源区分"
+    },
+    {
+      "path": "app/dao/yichang_dao.py",
+      "selected": true,
+      "line_count": 133,
+      "material_line_count": 110,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "异常数据访问：异常记录读写、按类型与状态查询、解除标记"
+    },
+    {
+      "path": "app/models/caiji.py",
+      "selected": true,
+      "line_count": 18,
+      "material_line_count": 14,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "采集配置请求模型：新增与编辑配置的数据结构"
+    },
+    {
+      "path": "app/models/common.py",
+      "selected": true,
+      "line_count": 29,
+      "material_line_count": 23,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "公共模型：发布状态、渠道类型、处理状态等枚举与请求体基类"
+    },
+    {
+      "path": "app/models/dingdan.py",
+      "selected": true,
+      "line_count": 18,
+      "material_line_count": 14,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "订单请求模型：新增与编辑订单的数据结构"
+    },
+    {
+      "path": "app/models/extra.py",
+      "selected": true,
+      "line_count": 25,
+      "material_line_count": 15,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "扩展请求模型：删除、排序、解除标记等辅助结构"
+    },
+    {
+      "path": "app/models/qudao.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "渠道请求模型：新增与编辑渠道的数据结构"
+    },
+    {
+      "path": "app/models/renyuan.py",
+      "selected": true,
+      "line_count": 14,
+      "material_line_count": 10,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "人员请求模型：新增与编辑人员的数据结构"
+    },
+    {
+      "path": "app/models/toufang.py",
+      "selected": true,
+      "line_count": 22,
+      "material_line_count": 18,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "投放数据请求模型：新增与编辑明细的数据结构"
+    },
+    {
+      "path": "app/models/yichang.py",
+      "selected": true,
+      "line_count": 7,
+      "material_line_count": 5,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "异常处理请求模型：更新处理状态的数据结构"
+    },
+    {
+      "path": "app/static/baobiao.html",
+      "selected": false,
+      "line_count": 208,
+      "material_line_count": 196,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/caiji.html",
+      "selected": false,
+      "line_count": 262,
+      "material_line_count": 250,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/caozuo.html",
+      "selected": false,
+      "line_count": 92,
+      "material_line_count": 87,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/daoru.html",
+      "selected": false,
+      "line_count": 86,
+      "material_line_count": 83,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/dingdan.html",
+      "selected": false,
+      "line_count": 235,
+      "material_line_count": 224,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/duibi.html",
+      "selected": false,
+      "line_count": 168,
+      "material_line_count": 155,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/health.html",
+      "selected": false,
+      "line_count": 108,
+      "material_line_count": 101,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": true,
+      "line_count": 275,
+      "material_line_count": 255,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：投放概况看板，指标卡与六张ECharts图表的查询与渲染"
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 156,
+      "material_line_count": 139,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端公共脚本：侧边栏导航、令牌请求封装、提示与分页渲染"
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 52,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：登录页，账号密码提交与令牌保存"
+    },
+    {
+      "path": "app/static/peizhi.html",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 65,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/qudao.html",
+      "selected": false,
+      "line_count": 225,
+      "material_line_count": 213,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/renyuan.html",
+      "selected": false,
+      "line_count": 207,
+      "material_line_count": 197,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/system.html",
+      "selected": false,
+      "line_count": 175,
+      "material_line_count": 163,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/toufang.html",
+      "selected": true,
+      "line_count": 269,
+      "material_line_count": 256,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端页面：投放数据列表、多条件筛选、手动新增弹窗与明细导出"
+    },
+    {
+      "path": "app/static/yichang.html",
+      "selected": false,
+      "line_count": 189,
+      "material_line_count": 179,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "app/static/css/style.css",
+      "selected": true,
+      "line_count": 512,
+      "material_line_count": 424,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "前端样式：整体界面布局、表格、弹窗与图表容器样式"
+    },
+    {
+      "path": "app/config.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 20,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "全局配置：数据库路径、静态目录、金额上限与波动比例默认阈值、访问地址等运行时参数"
+    },
+    {
+      "path": "app/database.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 52,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库访问层：SQLite 连接与建库初始化、schema.sql 与 data.sql 的执行入口"
+    },
+    {
+      "path": "app/utils.py",
+      "selected": true,
+      "line_count": 173,
+      "material_line_count": 120,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "公共工具：令牌会话、密码散列、统一响应、日期解析、分页钳制、CSV 转义与环比口径"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 439,
+      "material_line_count": 438,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户确认不纳入代码鉴别材料：数据库建表与初始数据脚本不抽取"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 127,
+      "material_line_count": 108,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户确认不纳入代码鉴别材料：数据库建表与初始数据脚本不抽取"
+    },
+    {
+      "path": "tools/cleanup_db.py",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 12,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_collect.py",
+      "selected": false,
+      "line_count": 57,
+      "material_line_count": 45,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_collect2.py",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_delete.py",
+      "selected": false,
+      "line_count": 25,
+      "material_line_count": 18,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_fails.py",
+      "selected": false,
+      "line_count": 56,
+      "material_line_count": 44,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_header.py",
+      "selected": false,
+      "line_count": 61,
+      "material_line_count": 52,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_inproc.py",
+      "selected": false,
+      "line_count": 64,
+      "material_line_count": 48,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/debug_token.py",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 25,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/final_cleanup.py",
+      "selected": false,
+      "line_count": 16,
+      "material_line_count": 14,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/final_cleanup2.py",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 17,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/gen_data.py",
+      "selected": false,
+      "line_count": 202,
+      "material_line_count": 183,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/patch48b.py",
+      "selected": false,
+      "line_count": 95,
+      "material_line_count": 92,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/patch52b.py",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 24,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/patch59b.py",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 36,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    },
+    {
+      "path": "tools/testclient_check.py",
+      "selected": false,
+      "line_count": 42,
+      "material_line_count": 28,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "开发调试与补丁脚本（tools 目录）或非核心前端页面，不属于登记软件功能实现代码，不抽取"
+    }
+  ],
+  "confirmation_note": "用户确认代码文件选择：排除 schema.sql 与 data.sql（数据库建表与初始数据脚本不纳入代码鉴别材料），其余 53 个文件按模型方案抽取（16 路由 + 7 服务 + 13 DAO + 8 模型 + main/config/database/utils + 5 个前端文件），约 5055 行、约 102 页，满足前 30 页 + 后 30 页模式。",
+  "confirmed_at": "2026-12-11T12:37:49+00:00"
+}
