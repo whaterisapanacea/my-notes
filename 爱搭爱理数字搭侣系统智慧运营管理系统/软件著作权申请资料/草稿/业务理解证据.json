@@ -1,0 +1,79 @@
+{
+  "software_name": "爱搭爱理数字搭侣系统智慧运营管理系统",
+  "project_root": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 29,
+      "headings": [],
+      "opening": "fastapi =0.110 uvicorn =0.29"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "爱搭爱理数字搭侣系统智慧运营管理系统",
+    "software_name_candidate": "爱搭爱理数字搭侣系统智慧运营管理系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "js celue",
+      "js daochu",
+      "js fankui",
+      "js huihua",
+      "js huodong",
+      "js juese",
+      "js kanban",
+      "js rizhi",
+      "js yonghu",
+      "celue service",
+      "daochu service",
+      "denglu service",
+      "fankui service",
+      "huihua service",
+      "huodong service",
+      "juese service",
+      "kanban extra service",
+      "kanban service",
+      "log service",
+      "yonghu service"
+    ],
+    "entry_files": [],
+    "page_files": [
+      "app/static/js/pages/celue.js",
+      "app/static/js/pages/daochu.js",
+      "app/static/js/pages/fankui.js",
+      "app/static/js/pages/huihua.js",
+      "app/static/js/pages/huodong.js",
+      "app/static/js/pages/juese.js",
+      "app/static/js/pages/kanban.js",
+      "app/static/js/pages/rizhi.js",
+      "app/static/js/pages/yonghu.js"
+    ],
+    "component_files": [],
+    "api_files": [
+      "app/services/celue_service.py",
+      "app/services/daochu_service.py",
+      "app/services/denglu_service.py",
+      "app/services/fankui_service.py",
+      "app/services/huihua_service.py",
+      "app/services/huodong_service.py",
+      "app/services/juese_service.py",
+      "app/services/kanban_extra_service.py",
+      "app/services/kanban_service.py",
+      "app/services/log_service.py",
+      "app/services/yonghu_service.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

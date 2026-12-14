@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "用浏览器自动化启动本地系统，逐模块截取整体页与操作弹窗共19张，图7-1至图7-19，已写入截图清单.json并嵌入操作手册。",
+  "confirmed_at": "2026-12-13T06:21:19+00:00"
+}

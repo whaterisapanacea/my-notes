@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "screenshots": [
+    {"route": "/", "url": "http://127.0.0.1:8081/", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-1.png", "source": "browser-automation"},
+    {"route": "/", "url": "http://127.0.0.1:8081/", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-2.png", "source": "browser-automation"},
+    {"route": "/main#kanban", "url": "http://127.0.0.1:8081/main#kanban", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-3.png", "source": "browser-automation"},
+    {"route": "/main#kanban", "url": "http://127.0.0.1:8081/main#kanban", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-4.png", "source": "browser-automation"},
+    {"route": "/main#huihua", "url": "http://127.0.0.1:8081/main#huihua", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-5.png", "source": "browser-automation"},
+    {"route": "/main#huihua", "url": "http://127.0.0.1:8081/main#huihua", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-6.png", "source": "browser-automation"},
+    {"route": "/main#fankui", "url": "http://127.0.0.1:8081/main#fankui", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-7.png", "source": "browser-automation"},
+    {"route": "/main#fankui", "url": "http://127.0.0.1:8081/main#fankui", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-8.png", "source": "browser-automation"},
+    {"route": "/main#huodong", "url": "http://127.0.0.1:8081/main#huodong", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-9.png", "source": "browser-automation"},
+    {"route": "/main#huodong", "url": "http://127.0.0.1:8081/main#huodong", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-10.png", "source": "browser-automation"},
+    {"route": "/main#celue", "url": "http://127.0.0.1:8081/main#celue", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-11.png", "source": "browser-automation"},
+    {"route": "/main#celue", "url": "http://127.0.0.1:8081/main#celue", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-12.png", "source": "browser-automation"},
+    {"route": "/main#daochu", "url": "http://127.0.0.1:8081/main#daochu", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-13.png", "source": "browser-automation"},
+    {"route": "/main#daochu", "url": "http://127.0.0.1:8081/main#daochu", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-14.png", "source": "browser-automation"},
+    {"route": "/main#rizhi", "url": "http://127.0.0.1:8081/main#rizhi", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-15.png", "source": "browser-automation"},
+    {"route": "/main#yonghu", "url": "http://127.0.0.1:8081/main#yonghu", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-16.png", "source": "browser-automation"},
+    {"route": "/main#yonghu", "url": "http://127.0.0.1:8081/main#yonghu", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-17.png", "source": "browser-automation"},
+    {"route": "/main#juese", "url": "http://127.0.0.1:8081/main#juese", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-18.png", "source": "browser-automation"},
+    {"route": "/main#juese", "url": "http://127.0.0.1:8081/main#juese", "path": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统\\软件著作权申请资料\\截图\\图7-19.png", "source": "browser-automation"}
+  ],
+  "renamed": [],
+  "errors": []
+}

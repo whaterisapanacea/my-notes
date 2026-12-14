@@ -1,0 +1,602 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 0,
+  "estimated_selected_pages": 0,
+  "estimated_all_candidate_lines": 6815,
+  "estimated_all_candidate_pages": 137,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "模型已填写抽取选择与选择理由，待用户确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 84,
+      "material_line_count": 57,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "应用入口：FastAPI 实例装配、十个业务路由注册、静态页挂载、启动时建库与清理过期会话，是软件运行逻辑的起点。"
+    },
+    {
+      "path": "app/routers/celue.py",
+      "selected": true,
+      "line_count": 89,
+      "material_line_count": 72,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "运营策略模块的接口层：策略列表查询、新增、编辑、删除与执行顺序预览的路由定义。"
+    },
+    {
+      "path": "app/routers/daochu.py",
+      "selected": true,
+      "line_count": 127,
+      "material_line_count": 99,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "数据导出模块的接口层：四类数据的预览条数与 CSV 下载路由，含权限依赖注入。"
+    },
+    {
+      "path": "app/routers/denglu.py",
+      "selected": true,
+      "line_count": 62,
+      "material_line_count": 44,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录与会话模块的接口层：登录、退出、会话校验与登录统计路由。"
+    },
+    {
+      "path": "app/routers/fankui.py",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 51,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "反馈收集模块的接口层：反馈列表、统计、重复用户、类型均分与处理流转路由。"
+    },
+    {
+      "path": "app/routers/huihua.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 72,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "会话监控模块的接口层：会话列表、详情、统计、排行、状态占比与消息检索路由。"
+    },
+    {
+      "path": "app/routers/huodong.py",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 94,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "活动配置模块的接口层：活动列表、统计、即将开始清单、报名进度与增删改复制路由。"
+    },
+    {
+      "path": "app/routers/juese.py",
+      "selected": true,
+      "line_count": 115,
+      "material_line_count": 90,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "角色管理模块的接口层：角色列表、权限矩阵预览、名下用户与增删改复制路由。"
+    },
+    {
+      "path": "app/routers/kanban.py",
+      "selected": true,
+      "line_count": 124,
+      "material_line_count": 85,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "数据看板模块的接口层：总览、趋势、角色热度、留存、情绪分布、时段分布、周环比与处理时效路由。"
+    },
+    {
+      "path": "app/routers/log.py",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "操作留痕模块的接口层：留痕列表、统计与操作类型清单路由。"
+    },
+    {
+      "path": "app/routers/yonghu.py",
+      "selected": true,
+      "line_count": 168,
+      "material_line_count": 132,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "用户管理模块的接口层：用户列表、新增、编辑、删除、重置密码、详情、登录趋势与活跃天数路由。"
+    },
+    {
+      "path": "app/services/celue_service.py",
+      "selected": true,
+      "line_count": 151,
+      "material_line_count": 124,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "运营策略业务逻辑：策略增删改查、规则校验（键值对、至少一项）、优先级范围控制与执行顺序预览。"
+    },
+    {
+      "path": "app/services/daochu_service.py",
+      "selected": true,
+      "line_count": 131,
+      "material_line_count": 97,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "数据导出业务逻辑：四类数据的导出表头定义、10000 条上限校验、导出前预览条数与 CSV 字节拼装。"
+    },
+    {
+      "path": "app/services/denglu_service.py",
+      "selected": true,
+      "line_count": 69,
+      "material_line_count": 53,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "登录业务逻辑：账号密码校验、失败锁定调用、停用账号拦截、token 会话创建与登录统计。"
+    },
+    {
+      "path": "app/services/fankui_service.py",
+      "selected": true,
+      "line_count": 125,
+      "material_line_count": 96,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "反馈收集业务逻辑：反馈列表与情绪标记、敏感词命中提醒、处理流转（备注必填限 200 字、不可重复处理）、重复用户统计。"
+    },
+    {
+      "path": "app/services/huihua_service.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 60,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "会话监控业务逻辑：会话列表多条件筛选、详情消息流与平均情绪分、状态占比、用户排行与跨会话消息检索。"
+    },
+    {
+      "path": "app/services/huodong_service.py",
+      "selected": true,
+      "line_count": 256,
+      "material_line_count": 216,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "活动配置业务逻辑：活动增删改查、同类型时间重叠检测与提醒、名额校验、进行中禁删、复制成草稿（副本名自动加后缀）。"
+    },
+    {
+      "path": "app/services/juese_service.py",
+      "selected": true,
+      "line_count": 159,
+      "material_line_count": 130,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "角色管理业务逻辑：8 个模块的权限清单、权限矩阵预览、角色增删改（名下有用户禁删、系统管理员权限不可清空）、角色复制。"
+    },
+    {
+      "path": "app/services/kanban_extra_service.py",
+      "selected": true,
+      "line_count": 133,
+      "material_line_count": 111,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "看板补充指标业务逻辑：负向占比、新用户占比、消息总量、超长会话线与反馈处理时效（平均/最长小时数）的计算。"
+    },
+    {
+      "path": "app/services/kanban_service.py",
+      "selected": true,
+      "line_count": 171,
+      "material_line_count": 138,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "数据看板业务逻辑：总览指标卡、会话趋势（缺数据日期补 0 不断线）、角色热度、用户留存分层（1/3/7/14 天累计包含）、情绪与类型分布、时段分布、周环比。"
+    },
+    {
+      "path": "app/services/log_service.py",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 44,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "操作留痕业务逻辑：留痕列表统计（今日操作、类型分布、最活跃的人、近 7 天日趋势）。"
+    },
+    {
+      "path": "app/services/yonghu_service.py",
+      "selected": true,
+      "line_count": 194,
+      "material_line_count": 160,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "用户管理业务逻辑：后台账号增删改查、用户名与手机号查重、不能删自己、重置密码与改密后旧会话清除、登录趋势与活跃天数。"
+    },
+    {
+      "path": "app/dao/activity_dao.py",
+      "selected": true,
+      "line_count": 168,
+      "material_line_count": 144,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "活动数据访问层：活动表的条件查询、分页、插入、更新、删除与活动名查重。"
+    },
+    {
+      "path": "app/dao/activity_trend_dao.py",
+      "selected": true,
+      "line_count": 27,
+      "material_line_count": 23,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "活动趋势数据访问：每天上线的活动数统计，支撑看板活动趋势图。"
+    },
+    {
+      "path": "app/dao/admin_user_dao.py",
+      "selected": true,
+      "line_count": 217,
+      "material_line_count": 184,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "后台用户数据访问层：用户表的条件查询、分页、插入、更新、删除、用户名与手机号查重、按用户清除会话。"
+    },
+    {
+      "path": "app/dao/feedback_dao.py",
+      "selected": true,
+      "line_count": 214,
+      "material_line_count": 183,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "反馈数据访问层：反馈表的条件查询、分页、插入、处理流转（状态/处理人/备注/时间一次落库）、类型分布与类型均分、最久积压。"
+    },
+    {
+      "path": "app/dao/log_dao.py",
+      "selected": true,
+      "line_count": 121,
+      "material_line_count": 102,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "操作留痕数据访问层：留痕插入（全部写操作的统一留痕出口）与按人、按类型、按时间的查询统计。"
+    },
+    {
+      "path": "app/dao/login_trend_dao.py",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 42,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "登录趋势数据访问：近 7/30 天每天登录次数与某用户最近登录日期，支撑用户详情与登录趋势。"
+    },
+    {
+      "path": "app/dao/message_search_dao.py",
+      "selected": true,
+      "line_count": 105,
+      "material_line_count": 88,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "跨会话消息检索数据访问：按关键词在会话消息表中检索，返回时间、发送人、内容、情绪与所属会话。"
+    },
+    {
+      "path": "app/dao/role_dao.py",
+      "selected": true,
+      "line_count": 142,
+      "material_line_count": 124,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "角色数据访问层：角色表查询、插入、更新、删除、角色名与编码查重、名下用户数统计。"
+    },
+    {
+      "path": "app/dao/session_dao.py",
+      "selected": true,
+      "line_count": 262,
+      "material_line_count": 221,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "会话数据访问层（体量最大）：会话表多条件查询、详情消息流、每日计数与活跃用户、角色热度、情绪分布、异常计数、用户排行与导出行。"
+    },
+    {
+      "path": "app/dao/session_extra_dao.py",
+      "selected": true,
+      "line_count": 39,
+      "material_line_count": 32,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "会话补充统计数据访问：0-23 时逐时会话数与按星期的会话分布，支撑看板时段分布图。"
+    },
+    {
+      "path": "app/dao/session_status_dao.py",
+      "selected": true,
+      "line_count": 14,
+      "material_line_count": 11,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "会话状态占比数据访问：已结束、进行中、异常三种状态的会话计数。"
+    },
+    {
+      "path": "app/dao/session_token_dao.py",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 31,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "登录会话数据访问：token 会话的创建、校验、销毁与按用户清除，支撑 7 天会话保持。"
+    },
+    {
+      "path": "app/dao/strategy_dao.py",
+      "selected": true,
+      "line_count": 153,
+      "material_line_count": 134,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "策略数据访问层：策略表按优先级排序的查询、插入、更新、删除与策略名查重。"
+    },
+    {
+      "path": "app/models/__init__.py",
+      "selected": true,
+      "line_count": 193,
+      "material_line_count": 159,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据模型定义：十张业务表的字段说明与常量（模块清单、状态名、敏感词表、情绪标签），是数据契约的集中定义处。"
+    },
+    {
+      "path": "app/static/js/pages/celue.js",
+      "selected": false,
+      "line_count": 168,
+      "material_line_count": 157,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖策略模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/daochu.js",
+      "selected": false,
+      "line_count": 200,
+      "material_line_count": 191,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖导出模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/fankui.js",
+      "selected": false,
+      "line_count": 168,
+      "material_line_count": 159,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖反馈模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/huihua.js",
+      "selected": false,
+      "line_count": 238,
+      "material_line_count": 227,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖会话模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/huodong.js",
+      "selected": false,
+      "line_count": 202,
+      "material_line_count": 191,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖活动模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/juese.js",
+      "selected": false,
+      "line_count": 163,
+      "material_line_count": 155,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖角色模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/kanban.js",
+      "selected": false,
+      "line_count": 235,
+      "material_line_count": 217,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖看板模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/rizhi.js",
+      "selected": false,
+      "line_count": 116,
+      "material_line_count": 106,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖留痕模块逻辑。"
+    },
+    {
+      "path": "app/static/js/pages/yonghu.js",
+      "selected": false,
+      "line_count": 175,
+      "material_line_count": 165,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "前端各页面脚本与后端接口一一对应，为控制材料体量未选入；后端接口层已完整覆盖用户模块逻辑。"
+    },
+    {
+      "path": "app/static/denglu.html",
+      "selected": true,
+      "line_count": 81,
+      "material_line_count": 78,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录页：表单结构、演示账号一键填充与登录请求提交，体现前端入口形态与接口调用。"
+    },
+    {
+      "path": "app/static/js/charts.js",
+      "selected": true,
+      "line_count": 200,
+      "material_line_count": 175,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "原生 canvas 图表绘制：折线图、柱状图、环形图的绘制函数，体现零依赖图表实现方式。"
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 133,
+      "material_line_count": 115,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端通用工具：统一请求封装（401 自动跳登录）、提示条、确认弹窗、表单弹窗与分页条，是全部页面与接口交互的公共层。"
+    },
+    {
+      "path": "app/static/main.html",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 128,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "主框架页：九个模块菜单定义、按角色权限渲染菜单、页面装载与退出登录，体现前端框架结构与权限隔离的界面表现。"
+    },
+    {
+      "path": "app/static/css/style.css",
+      "selected": false,
+      "line_count": 411,
+      "material_line_count": 360,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": "纯样式文件，不体现业务逻辑，为控制材料体量未选入。"
+    },
+    {
+      "path": "api_tests.py",
+      "selected": false,
+      "line_count": 436,
+      "material_line_count": 313,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "接口自动化测试脚本，属测试工具而非软件功能实现，不选入代码鉴别材料。"
+    },
+    {
+      "path": "app/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "空包初始化文件，无业务内容。"
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 60,
+      "material_line_count": 34,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "登录安全模块：5 分钟内失败 5 次临时锁定、token 过期常量与模块权限依赖（越权访问 403 拒绝）。"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 128,
+      "material_line_count": 88,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "后端公共工具：密码哈希、分页参数兜底、模块权限判定、带 BOM 的 CSV 字节拼装与时间格式化。"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 78,
+      "material_line_count": 62,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库访问基础：SQLite 连接、建库初始化（幂等）、库文件损坏自检重建与过期会话清理。"
+    },
+    {
+      "path": "app/validators.py",
+      "selected": true,
+      "line_count": 130,
+      "material_line_count": 84,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "输入校验模块：用户名格式、密码强度（拒绝常见弱密码）、手机号、邮箱、活动类型、策略类型、时间区间与文本截断。"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 139,
+      "material_line_count": 122,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "初始演示数据的 INSERT 语句，属数据初始化脚本而非功能实现代码，未选入；表结构由 schema.sql 体现。"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 117,
+      "material_line_count": 96,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "用户确认不选 SQL 文件，表结构证据不纳入代码鉴别材料。"
+    }
+  ],
+  "confirmation_note": "用户确认代码文件选择：后端40个Python文件（入口、路由、服务、数据访问、公共模块均为业务实现）+ 前端4个文件（登录页、主框架、请求封装、canvas图表）；不选SQL文件（schema.sql移除）；不选页面脚本、样式、测试脚本、初始数据脚本。",
+  "confirmed_at": "2026-12-11T09:01:21+00:00"
+}

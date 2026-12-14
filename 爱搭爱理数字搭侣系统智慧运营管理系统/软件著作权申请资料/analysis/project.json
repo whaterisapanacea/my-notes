@@ -1,0 +1,136 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.11\\爱搭爱理数字搭侣系统智慧运营管理系统",
+  "project_name": "爱搭爱理数字搭侣系统智慧运营管理系统",
+  "software_name_candidate": "爱搭爱理数字搭侣系统智慧运营管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 58,
+    "line_count": 8079,
+    "total_file_count": 58,
+    "total_line_count": 8079,
+    "code_line_count": 6756,
+    "removed_line_count": 1323,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 2,
+      ".js": 11,
+      ".py": 42,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 11,
+      "model": 14,
+      "page": 9,
+      "source": 23,
+      "style": 1
+    },
+    "categorized_files": {
+      "page": [
+        "app/static/js/pages/celue.js",
+        "app/static/js/pages/daochu.js",
+        "app/static/js/pages/fankui.js",
+        "app/static/js/pages/huihua.js",
+        "app/static/js/pages/huodong.js",
+        "app/static/js/pages/juese.js",
+        "app/static/js/pages/kanban.js",
+        "app/static/js/pages/rizhi.js",
+        "app/static/js/pages/yonghu.js"
+      ],
+      "api": [
+        "app/services/celue_service.py",
+        "app/services/daochu_service.py",
+        "app/services/denglu_service.py",
+        "app/services/fankui_service.py",
+        "app/services/huihua_service.py",
+        "app/services/huodong_service.py",
+        "app/services/juese_service.py",
+        "app/services/kanban_extra_service.py",
+        "app/services/kanban_service.py",
+        "app/services/log_service.py",
+        "app/services/yonghu_service.py"
+      ],
+      "model": [
+        "app/dao/activity_dao.py",
+        "app/dao/activity_trend_dao.py",
+        "app/dao/admin_user_dao.py",
+        "app/dao/feedback_dao.py",
+        "app/dao/login_trend_dao.py",
+        "app/dao/log_dao.py",
+        "app/dao/message_search_dao.py",
+        "app/dao/role_dao.py",
+        "app/dao/session_dao.py",
+        "app/dao/session_extra_dao.py",
+        "app/dao/session_status_dao.py",
+        "app/dao/session_token_dao.py",
+        "app/dao/strategy_dao.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/style.css"
+      ],
+      "source": [
+        "api_tests.py",
+        "data.sql",
+        "schema.sql",
+        "app/auth.py",
+        "app/common.py",
+        "app/db.py",
+        "app/main.py",
+        "app/validators.py",
+        "app/__init__.py",
+        "app/routers/celue.py",
+        "app/routers/daochu.py",
+        "app/routers/denglu.py",
+        "app/routers/fankui.py",
+        "app/routers/huihua.py",
+        "app/routers/huodong.py",
+        "app/routers/juese.py",
+        "app/routers/kanban.py",
+        "app/routers/log.py",
+        "app/routers/yonghu.py",
+        "app/static/denglu.html",
+        "app/static/main.html",
+        "app/static/js/charts.js",
+        "app/static/js/common.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 爱搭爱理数字搭侣系统智慧运营管理系统\n数字搭侣系统的全链路智慧运营后台：用户与角色管理、会话监控、数据看板、活动配置、反馈收集、运营策略配置、数据导出与操作留痕。\n## 技术栈\n- 后端：Python 3.10+ / FastAPI / SQLite（标准库 sqlite3，无重型 ORM）\n- 前端：原生 HTML/CSS/JS，静态文件由 FastAPI 托管，图表用原生 canvas 手绘\n- 数据库：SQLite，文件在 `data/app.db`，首次启动自动创建并灌初始数据\n## 启动\n```bash\npip install -r requirements.txt\npython app/main.py\n```\n启动后自动找空闲端口（8080 起顺延，被占用不杀进程）并打开浏览器。\n也可双击 `start.bat`。\n## 演示账号\n| 账号 | 密码 | 角色 |\n| --- | --- | --- |\n| admin | admin123 | 系统管理员（全部模块） |\n| operator01 | 123456 | 运营专员（看板/会话/反馈/活动/策略/导出） |\n| reviewer01 | 123456 | 内容审核（会话/反馈） |\n## 功能与接口\n| 模块 | 接口 |\n| --- | --- |\n| 登录 | POST /denglu/login、GET /denglu/check、POST /denglu/logout、GET /denglu/stats |\n| 用户管理 | GET/POST /yonghu/list、/add、/update、/delete、/mima、/changeOwnMima、/detail、/stats、/dengluQushi、/activeDays |\n| 角色管理 | GET/POST /juese/list、/all、/preview、/users、/add、/update、/delete、/copy |\n| 会话监控 | GET /huihua/list、/detail、/stats、/topUsers、/statusDist、/msgSearch |\n| 数据看板 | GET /kanban/overview、/extOverview、/qushi、/jueseRehuo、/liucun、/qingxuFankui、/fankuiFenbu、/fankuiTypeAvg、/shiDuan、/huodongQushi、/zhouBi、/chuLiShixiao |\n| 活动配置 | GET/POST /huodong/list、/stats、/upcoming、/topProgress、/add、/update、/delete、/copy |\n| 反馈收集 | GET/POST /fankui/list、/stats、/repeatUsers、/typeAvg、/chuli |\n| 运营策略 | GET/POST /celue/list、/stats、/execOrder、/add、/update、/delete |\n| 数据导出 | GET /daochu/preview/{yonghu,huihua,fankui,rizhi}、/daochu/{yonghu,huihua,fankui,rizhi}（CSV） |\n| 操作留痕 | GET /rizhi/list、/stats |\n## 初始数据\n`schema.sql` 建表，`data.sql` 灌初始数据：3 个角色、5 个后台用户、46 条会话记录、22 条会话消息、7 个活动、18 条反馈、6 条策略。用 `INSERT OR IGNORE`，重启不重复插入。\n## 说明\n- 登录 token 存 SQLite，7 天有效，HttpOnly cookie 传递\n- 5 分钟内失败 5 次临时锁定，防脚本撞库\n- 写操作（增删改、处理反馈、重置密码）自动记操作留痕\n- 导出为带 BOM 的 CSV，Excel 双击打开不乱码，单次上限 10000 条",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "js celue",
+    "js daochu",
+    "js fankui",
+    "js huihua",
+    "js huodong",
+    "js juese",
+    "js kanban",
+    "js rizhi",
+    "js yonghu",
+    "celue service",
+    "daochu service",
+    "denglu service",
+    "fankui service",
+    "huihua service",
+    "huodong service",
+    "juese service",
+    "kanban extra service",
+    "kanban service",
+    "log service",
+    "yonghu service"
+  ]
+}
