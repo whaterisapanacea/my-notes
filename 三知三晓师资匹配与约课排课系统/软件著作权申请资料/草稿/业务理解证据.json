@@ -1,0 +1,76 @@
+{
+  "software_name": "三知三晓师资匹配与约课排课系统",
+  "project_root": "D:\\Desktop\\软著\\12.11\\三知三晓师资匹配与约课排课系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 39,
+      "headings": [],
+      "opening": "fastapi =0.110,<1.0 uvicorn =0.29,<1.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "三知三晓师资匹配与约课排课系统",
+    "software_name_candidate": "三知三晓师资匹配与约课排课系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "biaoqian service",
+      "denglu service",
+      "diaodu service",
+      "duibi service",
+      "hesuan service",
+      "houbi service",
+      "jiaoshi service",
+      "peipei service",
+      "pingjia service",
+      "queque service",
+      "shiduan service",
+      "tingshi service",
+      "tixing service",
+      "tongji service",
+      "xinyong service",
+      "xueyuan service",
+      "xuqiu service",
+      "yueke service",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/biaoqian_service.py",
+      "app/services/denglu_service.py",
+      "app/services/diaodu_service.py",
+      "app/services/duibi_service.py",
+      "app/services/hesuan_service.py",
+      "app/services/houbi_service.py",
+      "app/services/jiaoshi_service.py",
+      "app/services/peipei_service.py",
+      "app/services/pingjia_service.py",
+      "app/services/queque_service.py",
+      "app/services/shiduan_service.py",
+      "app/services/tingshi_service.py",
+      "app/services/tixing_service.py",
+      "app/services/tongji_service.py",
+      "app/services/xinyong_service.py",
+      "app/services/xueyuan_service.py",
+      "app/services/xuqiu_service.py",
+      "app/services/yueke_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

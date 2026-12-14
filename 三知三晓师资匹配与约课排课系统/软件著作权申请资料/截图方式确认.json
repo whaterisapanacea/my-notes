@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者自行启动项目（uvicorn，端口8080）并用浏览器截图能力截取17个功能页面（Edge无头模式，1440x900，经种子页写入会话凭证后逐页截取），截图保存至 截图/ 并生成截图清单.json；截图过程仅读取页面，未产生用户数据副作用。",
+  "confirmed_at": "2026-12-11T09:26:48+00:00"
+}
