@@ -1,0 +1,125 @@
+{
+  "software_name": "圈附近数字小区住户权益积分 AI 管理软件",
+  "project_root": "D:\\Desktop\\软著\\12.14\\圈附近数字小区住户权益积分 AI 管理软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 33,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "圈附近数字小区住户权益积分 AI 管理软件",
+    "software_name_candidate": "quanfujin points admin",
+    "frameworks": [
+      "Vite",
+      "Vue"
+    ],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/",
+      "/dashboard",
+      "/login",
+      "/points",
+      "/redemptions"
+    ],
+    "feature_name_candidates": [
+      "dashboard",
+      "login",
+      "points",
+      "redemptions",
+      "BenefitsView",
+      "DashboardView",
+      "LoginView",
+      "PointsView",
+      "RedemptionsView",
+      "ResidentsView",
+      "RulesView",
+      "ai service",
+      "auth service",
+      "benefit service",
+      "match engine",
+      "points service",
+      "redemption service",
+      "resident service",
+      "rule service",
+      "stats service",
+      "init",
+      "http",
+      "ChartPanel",
+      "ConfirmHost",
+      "DateField",
+      "DrawerPanel",
+      "EmptyState",
+      "Icon",
+      "LevelBadge",
+      "LoadingBlock"
+    ],
+    "entry_files": [
+      "frontend/src/App.vue",
+      "frontend/src/main.js"
+    ],
+    "page_files": [
+      "frontend/src/views/BenefitsView.vue",
+      "frontend/src/views/DashboardView.vue",
+      "frontend/src/views/LoginView.vue",
+      "frontend/src/views/PointsView.vue",
+      "frontend/src/views/RedemptionsView.vue",
+      "frontend/src/views/ResidentsView.vue",
+      "frontend/src/views/RulesView.vue"
+    ],
+    "component_files": [
+      "frontend/src/components/ChartPanel.vue",
+      "frontend/src/components/ConfirmHost.vue",
+      "frontend/src/components/DateField.vue",
+      "frontend/src/components/DrawerPanel.vue",
+      "frontend/src/components/EmptyState.vue",
+      "frontend/src/components/Icon.vue",
+      "frontend/src/components/LevelBadge.vue",
+      "frontend/src/components/LoadingBlock.vue",
+      "frontend/src/components/ModalBox.vue",
+      "frontend/src/components/PageHead.vue",
+      "frontend/src/components/PaginationBar.vue",
+      "frontend/src/components/ResidentPicker.vue",
+      "frontend/src/components/StatusTag.vue",
+      "frontend/src/components/ToastHost.vue"
+    ],
+    "api_files": [
+      "app/services/ai_service.py",
+      "app/services/auth_service.py",
+      "app/services/benefit_service.py",
+      "app/services/match_engine.py",
+      "app/services/points_service.py",
+      "app/services/redemption_service.py",
+      "app/services/resident_service.py",
+      "app/services/rule_service.py",
+      "app/services/stats_service.py",
+      "app/services/__init__.py",
+      "frontend/src/api/http.js"
+    ],
+    "run_command_candidates": [
+      "npm run dev",
+      "npm run preview"
+    ],
+    "package": {
+      "name": "quanfujin-points-admin",
+      "path": "frontend/package.json",
+      "version": "1.0.0",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+      },
+      "dependency_names": [
+        "@vitejs/plugin-vue",
+        "echarts",
+        "vite",
+        "vue",
+        "vue-router"
+      ]
+    }
+  },
+  "external_research_notes": ""
+}

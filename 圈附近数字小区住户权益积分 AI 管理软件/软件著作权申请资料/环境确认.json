@@ -1,0 +1,5 @@
+{
+  "environment_confirmed": true,
+  "confirmation_note": "本机开发与生成环境已确认：Python3.12.10，python-docx1.2.0、fpdf2 2.9.0、Microsoft Word 可用；采用python-docx生成规范Word，代码鉴别材料PDF由fpdf2直出，操作手册PDF由Microsoft Word更新目录后导出。",
+  "confirmed_at": "2026-12-15T04:10:50+00:00"
+}

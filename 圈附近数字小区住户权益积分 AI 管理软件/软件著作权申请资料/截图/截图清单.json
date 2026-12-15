@@ -1,0 +1,214 @@
+{
+  "screenshots": [
+    {
+      "file": "01-登录页.png",
+      "module": "登录、退出与服务关闭",
+      "figure": "图 7-1",
+      "description": "登录页整体：产品品牌区、登录表单、初始账号提示与页脚版本号",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-用户菜单.png",
+      "module": "登录、退出与服务关闭",
+      "figure": "图 7-2",
+      "description": "登录后的顶栏用户菜单：退出登录与关闭服务",
+      "kind": "操作入口",
+      "note": "",
+      "width": 1204,
+      "height": 158
+    },
+    {
+      "file": "03-运营统计整体.png",
+      "module": "运营统计",
+      "figure": "图 7-3",
+      "description": "运营统计页整体：时间筛选、六张指标卡与主要图表",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "04-运营统计区间小结.png",
+      "module": "运营统计",
+      "figure": "图 7-4",
+      "description": "切换至近90天后的趋势图、来源分布与区间运营小结",
+      "kind": "操作结果",
+      "note": "",
+      "width": 1144,
+      "height": 655
+    },
+    {
+      "file": "05-住户档案列表.png",
+      "module": "住户档案",
+      "figure": "图 7-5",
+      "description": "住户档案列表整体：统计卡、查询区与住户表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "06-发放积分弹窗.png",
+      "module": "住户档案",
+      "figure": "图 7-6",
+      "description": "按规则发放积分弹窗：选择每日签到后的本次积分与发放后余额",
+      "kind": "操作过程",
+      "note": "",
+      "width": 560,
+      "height": 538
+    },
+    {
+      "file": "07-住户详情抽屉.png",
+      "module": "住户档案",
+      "figure": "图 7-7",
+      "description": "住户详情抽屉：等级进度、近6个月积分变化与最近流水",
+      "kind": "操作结果",
+      "note": "已为张桂芳发放每日签到1次（+2分），截图后已恢复演示数据",
+      "width": 580,
+      "height": 900
+    },
+    {
+      "file": "08-积分规则列表.png",
+      "module": "积分规则",
+      "figure": "图 7-8",
+      "description": "积分规则列表整体：统计卡、查询区与规则表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "09-新增规则结果.png",
+      "module": "积分规则",
+      "figure": "图 7-9",
+      "description": "新增积分规则保存成功后的规则列表与规则总数变化",
+      "kind": "操作结果",
+      "note": "已新增“手册截图规则”并在截图后删除，最终恢复演示数据",
+      "width": 1144,
+      "height": 529
+    },
+    {
+      "file": "10-等级规则页签.png",
+      "module": "积分规则",
+      "figure": "图 7-10",
+      "description": "等级规则页签的四档等级卡与住户占比",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 759
+    },
+    {
+      "file": "11-智能匹配画像.png",
+      "module": "AI权益智能匹配",
+      "figure": "图 7-11",
+      "description": "智能匹配页整体：住户选择、画像卡与匹配模型",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "12-智能匹配结果.png",
+      "module": "AI权益智能匹配",
+      "figure": "图 7-12",
+      "description": "智能匹配结果：前6项推荐、匹配度与推荐理由",
+      "kind": "操作结果",
+      "note": "本次匹配写入1条匹配记录，截图后已恢复演示数据",
+      "width": 1144,
+      "height": 983
+    },
+    {
+      "file": "13-权益库列表.png",
+      "module": "权益库维护",
+      "figure": "图 7-13",
+      "description": "权益库页签整体：统计卡、筛选区与权益表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "14-补库存弹窗.png",
+      "module": "权益库维护",
+      "figure": "图 7-14",
+      "description": "补充权益库存弹窗：填写1份后的库存预览",
+      "kind": "操作过程",
+      "note": "",
+      "width": 430,
+      "height": 348
+    },
+    {
+      "file": "15-匹配记录列表.png",
+      "module": "匹配记录查询",
+      "figure": "图 7-15",
+      "description": "匹配记录页签整体：查询区与记录表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 744
+    },
+    {
+      "file": "16-匹配记录详情.png",
+      "module": "匹配记录查询",
+      "figure": "图 7-16",
+      "description": "匹配记录详情弹窗：推荐快照与推荐理由",
+      "kind": "操作结果",
+      "note": "",
+      "width": 760,
+      "height": 792
+    },
+    {
+      "file": "17-兑换核销列表.png",
+      "module": "兑换核销",
+      "figure": "图 7-17",
+      "description": "兑换核销列表整体：统计卡、筛选区与兑换表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "18-兑换成功核销码.png",
+      "module": "兑换核销",
+      "figure": "图 7-18",
+      "description": "新建权益兑换成功页与8位核销码",
+      "kind": "操作结果",
+      "note": "本次兑换生成8位核销码，扣减积分与库存，截图后已恢复演示数据",
+      "width": 760,
+      "height": 558
+    },
+    {
+      "file": "19-核销完成状态.png",
+      "module": "兑换核销",
+      "figure": "图 7-19",
+      "description": "核销完成后的兑换状态、核销时间与统计卡变化",
+      "kind": "操作结果",
+      "note": "已核销本次生成的兑换记录，截图后已恢复演示数据",
+      "width": 1144,
+      "height": 806
+    },
+    {
+      "file": "20-积分流水列表.png",
+      "module": "积分流水",
+      "figure": "图 7-20",
+      "description": "积分流水列表整体：指标卡、筛选区、区间走势与流水表格",
+      "kind": "页面整体",
+      "note": "",
+      "width": 1144,
+      "height": 1000
+    },
+    {
+      "file": "21-流水详情弹窗.png",
+      "module": "积分流水",
+      "figure": "图 7-21",
+      "description": "流水详情弹窗：关联积分规则或兑换信息",
+      "kind": "操作结果",
+      "note": "",
+      "width": 560,
+      "height": 760
+    }
+  ]
+}

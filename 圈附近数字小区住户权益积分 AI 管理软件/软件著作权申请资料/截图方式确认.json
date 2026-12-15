@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者自行启动应用，使用Playwright驱动本机Microsoft Edge浏览器，以admin/123456登录真实演示数据，逐模块截取21幅页面、弹窗与抽屉截图并保存至截图目录；涉及发放积分、新增规则、智能匹配、兑换与核销的操作截图完成后已停止服务并将data/app.db恢复为原始30户演示数据（SHA256与原文件一致）。",
+  "confirmed_at": "2026-12-15T03:45:17+00:00"
+}
