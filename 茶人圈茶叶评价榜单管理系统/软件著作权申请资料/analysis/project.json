@@ -1,0 +1,102 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统",
+  "project_name": "茶人圈茶叶评价榜单管理系统",
+  "software_name_candidate": "茶人圈茶叶评价榜单管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Go、SQL",
+  "source": {
+    "file_count": 48,
+    "line_count": 12232,
+    "total_file_count": 48,
+    "total_line_count": 12232,
+    "code_line_count": 11102,
+    "removed_line_count": 1130,
+    "ignored_file_count": 0,
+    "ignored_code_line_count": 0,
+    "ignored_files": [],
+    "extension_counts": {
+      ".css": 2,
+      ".go": 27,
+      ".html": 8,
+      ".js": 9,
+      ".sql": 2
+    },
+    "category_counts": {
+      "model": 7,
+      "source": 38,
+      "state": 1,
+      "style": 2
+    },
+    "categorized_files": {
+      "model": [
+        "internal/dao/admin_dao.go",
+        "internal/dao/dashboard_dao.go",
+        "internal/dao/display_dao.go",
+        "internal/dao/product_dao.go",
+        "internal/dao/rank_dao.go",
+        "internal/dao/review_dao.go",
+        "internal/dao/store.go"
+      ],
+      "state": [
+        "internal/store/db.go"
+      ],
+      "style": [
+        "static/css/base.css",
+        "static/css/display.css"
+      ],
+      "source": [
+        "console_other.go",
+        "console_windows.go",
+        "data.sql",
+        "main.go",
+        "schema.sql",
+        "internal/handler/auth_handler.go",
+        "internal/handler/dashboard_handler.go",
+        "internal/handler/display_handler.go",
+        "internal/handler/handler.go",
+        "internal/handler/product_handler.go",
+        "internal/handler/rank_handler.go",
+        "internal/handler/response.go",
+        "internal/handler/review_handler.go",
+        "internal/model/model.go",
+        "internal/service/auth_service.go",
+        "internal/service/dashboard_service.go",
+        "internal/service/display_service.go",
+        "internal/service/helpers.go",
+        "internal/service/product_service.go",
+        "internal/service/rank_service.go",
+        "internal/service/review_service.go",
+        "static/audit.html",
+        "static/display.html",
+        "static/index.html",
+        "static/login.html",
+        "static/products.html",
+        "static/rank-config.html",
+        "static/rankings.html",
+        "static/reviews.html",
+        "static/js/audit.js",
+        "static/js/common.js",
+        "static/js/dashboard.js",
+        "static/js/display.js",
+        "static/js/login.js",
+        "static/js/products.js",
+        "static/js/rank-config.js",
+        "static/js/rankings.js",
+        "static/js/reviews.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 茶人圈茶叶评价榜单管理系统 V1.0\n面向茶叶电商与茶友社群的评价榜单运营后台。系统管理茶友对各款茶叶的评价，审核通过后自动汇总为销量榜、人气榜，并在前台评价页展示，为消费者选购茶叶提供参考。\n## 技术栈\n- 后端：Go 1.22+（实际使用 Go 1.27.4 构建），标准库 net/http\n- 数据库：SQLite，纯 Go 驱动 `modernc.org/sqlite`，数据文件首次启动自动创建\n- 前端：原生 HTML/CSS/JS，由后端静态资源托管，无 npm 构建\n- 打包：`go build` 产出单文件 exe，静态页面、建表脚本与初始数据均嵌入程序\n## 运行要求\n- Windows 10/11 x64\n- Go 1.22 或更高版本（使用快捷脚本或源码运行时需要；直接运行 exe 不需要安装 Go）\n- 首次构建需要联网下载 Go 模块，之后可离线运行\n## 快速启动\n### 方式一：双击 `start.bat`\n脚本会检查 Go 环境、构建程序、自动寻找可用端口（从 8080 开始顺延），启动后端并打开浏览器。关闭服务时点击页面左下角「关闭服务」。\n### 方式二：命令行\n```bat\ngo build -o tea-rank.exe .\n.\\tea-rank.exe\n```\n程序会从 8080 开始自动选择可用端口，启动后自动打开默认浏览器。加载完成后访问 `http://127.0.0.1:<端口>`。\n指定端口或不自动打开浏览器：\n```bat\n.\\tea-rank.exe -port 9000 -no-browser\n```\n## 初始账号\n- 账号：`admin`\n- 密码：`tea2026`\n登录页也会显示初始账号提示。账号错误或密码错误会给出明确提示；登录状态保存在 HttpOnly Cookie 中，有效期为 8 小时。\n## 功能说明\n| 模块 | 功能 |\n| --- | --- |\n| 工作台 | 商品、评价、待审核、好评率概览；近 7 天评价趋势；评分分布；品类表现；待审评价；双榜前三 |\n| 茶叶商品 | 商品查询、分页、新增、编辑、删除、单个/批量上下架；商品详情含评价统计与最近评价 |\n| 评价管理 | 多条件查询、分页、录入、编辑、删除、批量删除；评分自动判定好/中/差评 |\n| 评价审核 | 按状态筛选审核队列、单条通过/驳回、批量通过；驳回必须填写审核意见 |\n| 榜单参数 | 销量榜条数、最低销量、统计范围；人气榜统计周期、最低评价数、最低好评率、三项权重；参数预览、保存、恢复默认 |\n| 榜单中心 | 按真实商品与已通过评价实时计算销量榜、人气榜；展示前三与完整榜单 |\n| 评价展示 | 面向消费者的公开页面，可按茶品、品类、评价类型、关键词筛选；茶品评价详情弹窗、加载更多 |\n| 服务关闭 | 后台左下角「关闭服务」释放端口与数据库连接 |\n## 业务规则",
+  "run_command_candidates": [],
+  "feature_candidates": []
+}

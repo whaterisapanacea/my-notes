@@ -1,0 +1,195 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "source": "Playwright + Microsoft Edge headless；页面截图隐藏左侧导航与顶部标题栏后截取主内容，弹窗截图只截弹窗本身",
+  "screenshots": [
+    {
+      "module": "登录后台",
+      "type": "整体截图",
+      "route": "/login.html",
+      "url": "http://127.0.0.1:9090/login.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\登录后台-整体.png",
+      "file": "登录后台-整体.png",
+      "caption": "登录后台页面整体，左侧为产品介绍与评价概览，右侧为账号密码登录卡片",
+      "capture": "full-page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "登录后台",
+      "type": "操作截图",
+      "route": "/login.html",
+      "url": "http://127.0.0.1:9090/login.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\登录后台-密码为空提示.png",
+      "file": "登录后台-密码为空提示.png",
+      "caption": "密码为空时点击“进入后台”，登录卡片内显示“请输入登录密码”提示",
+      "capture": "element:.login-card",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "工作台",
+      "type": "整体截图",
+      "route": "/index.html",
+      "url": "http://127.0.0.1:9090/index.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\工作台-整体.png",
+      "file": "工作台-整体.png",
+      "caption": "工作台整体，包含商品、评价、待审、好评率统计卡与趋势、评分分布、待审列表、双榜前三和品类表现",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "茶叶商品",
+      "type": "整体截图",
+      "route": "/products.html",
+      "url": "http://127.0.0.1:9090/products.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\茶叶商品-整体.png",
+      "file": "茶叶商品-整体.png",
+      "caption": "茶叶商品页面整体，包含查询条件、商品汇总、批量操作栏、商品列表与分页",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "茶叶商品",
+      "type": "操作截图",
+      "route": "/products.html",
+      "url": "http://127.0.0.1:9090/products.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\茶叶商品-商品详情.png",
+      "file": "茶叶商品-商品详情.png",
+      "caption": "点击“详情”后弹出的商品详情，展示评价总数、有效评价、待审核、好评率、平均评分、差评数与最近评价",
+      "capture": "element:.modal",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价管理",
+      "type": "整体截图",
+      "route": "/reviews.html",
+      "url": "http://127.0.0.1:9090/reviews.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价管理-整体.png",
+      "file": "评价管理-整体.png",
+      "caption": "评价管理页面整体，包含多条件查询、评价统计、评价列表与分页",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价管理",
+      "type": "操作截图",
+      "route": "/reviews.html",
+      "url": "http://127.0.0.1:9090/reviews.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价管理-录入成功.png",
+      "file": "评价管理-录入成功.png",
+      "caption": "提交一条评价后，页面提示“评价已录入，等待审核”，列表出现待审核记录",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "工作台",
+      "type": "操作截图",
+      "route": "/index.html",
+      "url": "http://127.0.0.1:9090/index.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\工作台-新增待审后统计.png",
+      "file": "工作台-新增待审后统计.png",
+      "caption": "录入一条待审评价后返回工作台，评价总量、待审核数量和今日新增随之变化",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价审核",
+      "type": "整体截图",
+      "route": "/audit.html",
+      "url": "http://127.0.0.1:9090/audit.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价审核-整体.png",
+      "file": "评价审核-整体.png",
+      "caption": "评价审核页面整体，包含审核统计、筛选条件、待审队列与批量通过按钮",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价审核",
+      "type": "操作截图",
+      "route": "/audit.html",
+      "url": "http://127.0.0.1:9090/audit.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价审核-驳回结果.png",
+      "file": "评价审核-驳回结果.png",
+      "caption": "填写驳回原因并确认后，页面提示“评价已驳回”，待审核数量减少",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "榜单参数",
+      "type": "整体截图",
+      "route": "/rank-config.html",
+      "url": "http://127.0.0.1:9090/rank-config.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\榜单参数-整体.png",
+      "file": "榜单参数-整体.png",
+      "caption": "榜单参数页面整体，包含销量榜参数、人气榜参数、权重条与参数说明",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "榜单参数",
+      "type": "操作截图",
+      "route": "/rank-config.html",
+      "url": "http://127.0.0.1:9090/rank-config.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\榜单参数-预览结果.png",
+      "file": "榜单参数-预览结果.png",
+      "caption": "点击“预览参数”后，人气榜卡片下方显示命中商品数量与前5名，并标注仅预览不写入配置",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "榜单中心",
+      "type": "整体截图",
+      "route": "/rankings.html",
+      "url": "http://127.0.0.1:9090/rankings.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\榜单中心-销量榜.png",
+      "file": "榜单中心-销量榜.png",
+      "caption": "榜单中心销量榜整体，包含页签、参数摘要、前三卡片与完整榜单",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "榜单中心",
+      "type": "操作截图",
+      "route": "/rankings.html",
+      "url": "http://127.0.0.1:9090/rankings.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\榜单中心-人气榜.png",
+      "file": "榜单中心-人气榜.png",
+      "caption": "切换到“人气榜”页签后，展示人气指数、周期评价、浏览量、好评率与评分构成",
+      "capture": "element:main.page",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价展示",
+      "type": "整体截图",
+      "route": "/display.html",
+      "url": "http://127.0.0.1:9090/display.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价展示-口碑茶品.png",
+      "file": "评价展示-口碑茶品.png",
+      "caption": "评价展示页面的评价概览与口碑茶品区域，包含累计评价、好评率、平均评分、有评价茶品统计、品类按钮和茶品卡片",
+      "capture": "clip:main.display-wrap 至 #products 底部",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价展示",
+      "type": "操作截图",
+      "route": "/display.html",
+      "url": "http://127.0.0.1:9090/display.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价展示-茶品详情.png",
+      "file": "评价展示-茶品详情.png",
+      "caption": "点击茶品卡片后弹出的评价详情，包含有效评价、好评率、平均评分、评分分布与茶友评价",
+      "capture": "element:.display-modal",
+      "source": "playwright-msedge-headless"
+    },
+    {
+      "module": "评价展示",
+      "type": "操作截图",
+      "route": "/display.html",
+      "url": "http://127.0.0.1:9090/display.html",
+      "path": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统\\软件著作权申请资料\\截图\\评价展示-评价动态.png",
+      "file": "评价展示-评价动态.png",
+      "caption": "评价动态区域，包含关键词、茶品、评价类型筛选和按点赞排序的评价列表",
+      "capture": "element:#reviews",
+      "source": "playwright-msedge-headless"
+    }
+  ],
+  "errors": []
+}

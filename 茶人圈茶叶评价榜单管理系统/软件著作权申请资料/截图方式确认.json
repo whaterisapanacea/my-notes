@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用Playwright驱动Microsoft Edge无头浏览器登录系统并逐页操作，截取主内容元素与弹窗元素，共17幅；页面截图已隐藏左侧导航与顶部标题栏，弹窗截图只截弹窗本身。截图期间创建的一条演示评价已驳回并删除，数据恢复为60条评价、8条待审。",
+  "confirmed_at": "2026-12-14T10:35:59+00:00"
+}

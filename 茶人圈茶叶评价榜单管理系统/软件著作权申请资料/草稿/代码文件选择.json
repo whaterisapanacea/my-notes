@@ -1,0 +1,504 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.14\\茶人圈茶叶评价榜单管理系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 4442,
+  "estimated_selected_pages": 89,
+  "estimated_all_candidate_lines": 11150,
+  "estimated_all_candidate_pages": 223,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "internal/service/rank_service.go",
+      "selected": true,
+      "line_count": 307,
+      "material_line_count": 287,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "榜单参数校验、销量榜与人气榜计算、预览与恢复默认的核心业务逻辑。"
+    },
+    {
+      "path": "internal/service/review_service.go",
+      "selected": true,
+      "line_count": 355,
+      "material_line_count": 336,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "评价查询、录入、编辑、删除、单条审核与批量审核的业务校验。"
+    },
+    {
+      "path": "internal/service/product_service.go",
+      "selected": true,
+      "line_count": 301,
+      "material_line_count": 284,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "商品查询、新增、编辑、删除、上下架、详情统计与参数校验。"
+    },
+    {
+      "path": "internal/handler/rank_handler.go",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 82,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "榜单配置读取、参数预览、保存、恢复默认与双榜查询接口。"
+    },
+    {
+      "path": "internal/handler/review_handler.go",
+      "selected": true,
+      "line_count": 180,
+      "material_line_count": 164,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "评价列表、统计、详情、录入、编辑、删除与审核接口。"
+    },
+    {
+      "path": "internal/handler/product_handler.go",
+      "selected": true,
+      "line_count": 134,
+      "material_line_count": 122,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "商品列表、汇总、详情、新增、编辑、删除与上下架接口。"
+    },
+    {
+      "path": "internal/handler/handler.go",
+      "selected": true,
+      "line_count": 183,
+      "material_line_count": 164,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "路由注册、静态资源托管、登录校验中间件与系统接口。"
+    },
+    {
+      "path": "internal/handler/response.go",
+      "selected": true,
+      "line_count": 88,
+      "material_line_count": 76,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "统一 JSON 响应、成功提示与错误输出。"
+    },
+    {
+      "path": "internal/handler/auth_handler.go",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 61,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录、退出、会话查询与当前管理员接口。"
+    },
+    {
+      "path": "internal/handler/dashboard_handler.go",
+      "selected": true,
+      "line_count": 73,
+      "material_line_count": 66,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "工作台概览、趋势、评分分布、品类、待审与榜单前三接口。"
+    },
+    {
+      "path": "internal/handler/display_handler.go",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "前台评价展示的汇总、品类、茶品、评价与详情接口。"
+    },
+    {
+      "path": "internal/service/auth_service.go",
+      "selected": true,
+      "line_count": 123,
+      "material_line_count": 111,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "管理员密码校验、会话签发、过期检查与清理。"
+    },
+    {
+      "path": "internal/service/dashboard_service.go",
+      "selected": true,
+      "line_count": 108,
+      "material_line_count": 99,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "工作台统计、评分分布、品类表现与趋势数据补齐。"
+    },
+    {
+      "path": "internal/service/display_service.go",
+      "selected": true,
+      "line_count": 117,
+      "material_line_count": 108,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "前台展示汇总、品类统计、茶品排序与评价查询。"
+    },
+    {
+      "path": "internal/service/helpers.go",
+      "selected": true,
+      "line_count": 114,
+      "material_line_count": 102,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "分页、日期、评分等级、好评率与四舍五入等公共计算。"
+    },
+    {
+      "path": "internal/dao/review_dao.go",
+      "selected": true,
+      "line_count": 496,
+      "material_line_count": 462,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "评价列表、详情、审核、批量操作与统计查询。"
+    },
+    {
+      "path": "internal/dao/product_dao.go",
+      "selected": true,
+      "line_count": 381,
+      "material_line_count": 353,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "商品查询、汇总、详情统计、上下架与销量榜候选查询。"
+    },
+    {
+      "path": "internal/dao/display_dao.go",
+      "selected": true,
+      "line_count": 278,
+      "material_line_count": 260,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "前台展示汇总、茶品排序、评价筛选、评分分布与详情查询。"
+    },
+    {
+      "path": "internal/dao/rank_dao.go",
+      "selected": true,
+      "line_count": 165,
+      "material_line_count": 152,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "榜单配置读写、销量候选与人气候选查询及权重计算数据来源。"
+    },
+    {
+      "path": "internal/dao/admin_dao.go",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 43,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "管理员账号与密码摘要查询。"
+    },
+    {
+      "path": "internal/dao/dashboard_dao.go",
+      "selected": true,
+      "line_count": 33,
+      "material_line_count": 31,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "工作台商品、评价、待审计数与评价趋势查询。"
+    },
+    {
+      "path": "internal/dao/store.go",
+      "selected": true,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "数据访问层存储结构与数据库连接封装。"
+    },
+    {
+      "path": "internal/model/model.go",
+      "selected": true,
+      "line_count": 405,
+      "material_line_count": 351,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "商品、评价、审核、榜单配置、分页与接口响应实体定义。"
+    },
+    {
+      "path": "internal/store/db.go",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 93,
+      "priority": 35,
+      "selection_tier": "backend",
+      "evidence": "后端业务文件证据",
+      "model_reason": "SQLite数据库初始化、建表脚本与初始数据嵌入。"
+    },
+    {
+      "path": "main.go",
+      "selected": true,
+      "line_count": 235,
+      "material_line_count": 207,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "程序入口、静态资源嵌入、路由装配与服务启动。"
+    },
+    {
+      "path": "static/js/audit.js",
+      "selected": true,
+      "line_count": 301,
+      "material_line_count": 282,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "评价审核队列、通过驳回、批量通过与分页的前端交互。"
+    },
+    {
+      "path": "static/js/login.js",
+      "selected": true,
+      "line_count": 67,
+      "material_line_count": 60,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录页账号密码校验、会话探测与登录请求交互。"
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 69,
+      "material_line_count": 63,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "static/audit.html",
+      "selected": false,
+      "line_count": 79,
+      "material_line_count": 76,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/display.html",
+      "selected": false,
+      "line_count": 153,
+      "material_line_count": 147,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/index.html",
+      "selected": false,
+      "line_count": 159,
+      "material_line_count": 153,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/common.js",
+      "selected": false,
+      "line_count": 652,
+      "material_line_count": 605,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/dashboard.js",
+      "selected": false,
+      "line_count": 202,
+      "material_line_count": 187,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/display.js",
+      "selected": false,
+      "line_count": 369,
+      "material_line_count": 345,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/products.js",
+      "selected": false,
+      "line_count": 458,
+      "material_line_count": 434,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/rank-config.js",
+      "selected": false,
+      "line_count": 250,
+      "material_line_count": 234,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/rankings.js",
+      "selected": false,
+      "line_count": 181,
+      "material_line_count": 170,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/js/reviews.js",
+      "selected": false,
+      "line_count": 511,
+      "material_line_count": 480,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/login.html",
+      "selected": false,
+      "line_count": 82,
+      "material_line_count": 75,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/products.html",
+      "selected": false,
+      "line_count": 81,
+      "material_line_count": 77,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/rank-config.html",
+      "selected": false,
+      "line_count": 171,
+      "material_line_count": 166,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/rankings.html",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 47,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/reviews.html",
+      "selected": false,
+      "line_count": 115,
+      "material_line_count": 111,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "static/css/base.css",
+      "selected": false,
+      "line_count": 2646,
+      "material_line_count": 2271,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "static/css/display.css",
+      "selected": false,
+      "line_count": 904,
+      "material_line_count": 790,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "console_other.go",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 3,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "console_windows.go",
+      "selected": false,
+      "line_count": 14,
+      "material_line_count": 9,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 221,
+      "material_line_count": 217,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "model_selection_note": "以后端 Go 业务源码为主，覆盖榜单计算、评价审核、商品维护、数据访问与模型定义；前端选取评价审核脚本 audit.js 与登录脚本 login.js 体现界面交互与接口调用，约占交付材料 10%。按用户要求排除全部 SQL 文件。",
+  "sql_exclusion_note": "应用户要求，代码鉴别材料不包含任何 SQL 文件；schema.sql 与 data.sql 均不进入抽取。",
+  "confirmation_note": "用户确认总体抽取方案，并要求代码鉴别材料不包含任何SQL文件；已从选择中移除schema.sql，data.sql原本未选。以Go业务源码为主，补选static/js/login.js，与audit.js共同体现前端交互，约占交付材料10%。共选27个文件，约89页候选材料，抽取时按完整文件边界对齐为前30页+后30页，共60页。",
+  "confirmed_at": "2026-12-14T11:39:23+00:00"
+}
