@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用 Playwright 驱动 Chromium 访问 http://127.0.0.1:8081，以 admin 登录后逐页截图，覆盖 login、index、collect、clean、analysis、report、export 七个页面及采集/清洗/报表弹窗，共 28 张；只执行查询、筛选和打开弹窗等只读操作。",
+  "confirmed_at": "2026-12-14T12:48:05+00:00"
+}

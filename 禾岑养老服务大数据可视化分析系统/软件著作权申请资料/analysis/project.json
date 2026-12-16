@@ -1,0 +1,136 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.14\\禾岑养老服务大数据可视化分析系统",
+  "project_name": "禾岑养老服务大数据可视化分析系统",
+  "software_name_candidate": "禾岑养老服务大数据可视化分析系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 66,
+    "line_count": 15717,
+    "total_file_count": 66,
+    "total_line_count": 15717,
+    "code_line_count": 14391,
+    "removed_line_count": 1326,
+    "ignored_file_count": 1,
+    "ignored_code_line_count": 38,
+    "ignored_files": [
+      "start.sh"
+    ],
+    "extension_counts": {
+      ".css": 2,
+      ".html": 7,
+      ".js": 9,
+      ".py": 46,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 10,
+      "model": 17,
+      "source": 34,
+      "style": 2,
+      "utility": 3
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/analysis_service.py",
+        "app/services/auth_service.py",
+        "app/services/clean_service.py",
+        "app/services/collect_service.py",
+        "app/services/dashboard_service.py",
+        "app/services/export_service.py",
+        "app/services/meta_service.py",
+        "app/services/report_service.py",
+        "app/services/source_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/analysis_dao.py",
+        "app/dao/auth_dao.py",
+        "app/dao/clean_dao.py",
+        "app/dao/collect_dao.py",
+        "app/dao/dashboard_dao.py",
+        "app/dao/export_dao.py",
+        "app/dao/meta_dao.py",
+        "app/dao/report_dao.py",
+        "app/dao/source_dao.py",
+        "app/dao/__init__.py",
+        "app/models/auth.py",
+        "app/models/clean.py",
+        "app/models/collect.py",
+        "app/models/export.py",
+        "app/models/report.py",
+        "app/models/source.py",
+        "app/models/__init__.py"
+      ],
+      "utility": [
+        "app/utils/dates.py",
+        "app/utils/text.py",
+        "app/utils/__init__.py"
+      ],
+      "style": [
+        "app/static/css/base.css",
+        "app/static/css/dashboard.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/config.py",
+        "app/db.py",
+        "app/deps.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/routers/analysis.py",
+        "app/routers/auth.py",
+        "app/routers/clean.py",
+        "app/routers/collect.py",
+        "app/routers/dashboard.py",
+        "app/routers/export.py",
+        "app/routers/meta.py",
+        "app/routers/report.py",
+        "app/routers/source.py",
+        "app/routers/system.py",
+        "app/routers/__init__.py",
+        "app/static/analysis.html",
+        "app/static/clean.html",
+        "app/static/collect.html",
+        "app/static/export.html",
+        "app/static/index.html",
+        "app/static/login.html",
+        "app/static/report.html",
+        "app/static/js/analysis.js",
+        "app/static/js/charts.js",
+        "app/static/js/clean.js",
+        "app/static/js/collect.js",
+        "app/static/js/common.js",
+        "app/static/js/dashboard.js",
+        "app/static/js/export.js",
+        "app/static/js/login.js",
+        "app/static/js/report.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 禾岑养老服务大数据可视化分析系统 V1.0\n面向数字养老运营管理人员的本地数据分析系统。汇聚社区老人、服务商、护工、设备、工单、健康档案与服务消费数据，完成采集、清洗、可视化大屏、多维统计、自定义报表与导出。\n## 技术栈\n- 后端：Python 3.12 + FastAPI + Uvicorn\n- 数据库：SQLite（内嵌，首次启动自动建库）\n- 前端：原生 HTML / CSS / JavaScript，自研 Canvas 图表，无前端构建步骤\n- 导出：CSV（UTF-8 BOM）与 Excel（openpyxl）\n- 桌面程序：PyInstaller 单文件 exe\n## 运行环境\n- Windows 10 / 11，已安装 Python 3.10 及以上版本\n- Python 依赖见 `requirements.txt`：fastapi、uvicorn、openpyxl\n- 不需要安装数据库服务，端口默认 8080（被占用时自动顺延）\n## 启动方式\n双击 `start.bat`，脚本会安装依赖、选择可用端口、启动服务并打开浏览器。\n也可以手动启动：\n```bat\npython -m pip install -r requirements.txt\npython app\\main.py\n```\n启动后访问 `http://127.0.0.1:8080`（端口变化时以窗口提示为准）。\n初始管理员账号：`admin`，初始密码：`admin123`。\n页面右上角「关闭服务」会停止 HTTP 服务并释放端口与数据库连接。\n## 功能模块\n1. 数据大屏\n- KPI：老人总数、服务商、活跃护工、设备在线率、本月工单、本月服务金额、健康档案、覆盖社区\n- 图表：工单量与消费趋势、街道老人规模、服务类型热度、工单状态、护理等级、社区 TOP10、设备在线情况\n- 列表：最新工单、离线设备、服务商服务量\n- 支持街道与近 3/6/12 个月筛选、30 秒自动刷新、全屏显示\n2. 数据采集\n- 数据源管理（社区人口库、工单系统、设备平台）\n- 采集任务管理（增量 / 全量），立即执行\n- 采集日志（扫描、新增、更新、跳过、失败、耗时、失败原因）\n3. 数据清洗\n- 清洗规则管理：去首尾空格、日期标准化、手机号校验、字典映射、空值填充、去重、数值范围过滤、必填校验\n- 原始接入数据质量预览与问题标记\n- 按规则顺序执行清洗，记录修正与删除行数\n4. 多维统计\n- 时间、街道、社区筛选\n- 街道 / 社区 / 服务商 / 服务类型 / 护理等级 / 月份分组\n- 指标：老人数、工单数、完成工单、完成率、服务金额、客单价、设备数、在线率、活跃护工\n- 月度趋势与工单明细下钻\n5. 自定义报表\n- 维度 + 多指标 + 时间 + 街道社区筛选\n- 保存、编辑、删除、生成预览、CSV / Excel 导出\n6. 数据导出\n- 统计汇总、运营报表、工单明细、老人名单、设备清单",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "analysis service",
+    "auth service",
+    "clean service",
+    "collect service",
+    "dashboard service",
+    "export service",
+    "meta service",
+    "report service",
+    "source service",
+    "init"
+  ]
+}

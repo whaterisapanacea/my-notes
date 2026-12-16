@@ -1,0 +1,517 @@
+{
+  "captured_at": "2026-12-14",
+  "base_url": "http://127.0.0.1:8081",
+  "method": "browser-automation",
+  "browser": "Playwright Chromium（headless）",
+  "viewport": "1366x900（工单明细图为 1440x900）",
+  "login": "admin / admin123",
+  "note": "页面类截图取主内容容器（去掉左侧导航与浏览器外框），弹窗类截图只取弹窗本身；截图过程中只执行查询、筛选、打开弹窗和测试接入等只读操作，未执行采集、清洗或导出生成，未修改数据。",
+  "items": [
+    {
+      "figure": "图 7-1",
+      "file": "截图/login-01-form.png",
+      "module": "登录与会话",
+      "kind": "整体截图",
+      "description": "登录页的账号、密码输入框、进入系统按钮与标出的初始账号",
+      "url": "http://127.0.0.1:8081/login.html",
+      "state": "未登录状态，登录表单为空"
+    },
+    {
+      "figure": "图 7-2",
+      "file": "截图/login-02-error.png",
+      "module": "登录与会话",
+      "kind": "操作截图",
+      "description": "输入错误密码后显示“账号或密码不对，请重新输入”",
+      "url": "http://127.0.0.1:8081/login.html",
+      "state": "错误密码提交后的提示状态"
+    },
+    {
+      "figure": "图 7-3",
+      "file": "截图/common-01-shutdown-confirm.png",
+      "module": "登录与会话",
+      "kind": "操作截图",
+      "description": "点击“关闭服务”后出现的二次确认框",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "确认框，未实际关闭服务"
+    },
+    {
+      "figure": "图 7-4",
+      "file": "截图/dashboard-01-overview.png",
+      "module": "数据大屏",
+      "kind": "整体截图",
+      "description": "全部街道、近 6 个月的数据大屏整体",
+      "url": "http://127.0.0.1:8081/index.html",
+      "state": "默认筛选条件，KPI、图表和列表完整"
+    },
+    {
+      "figure": "图 7-5",
+      "file": "截图/dashboard-02-filter.png",
+      "module": "数据大屏",
+      "kind": "操作截图",
+      "description": "选择青松街道和近 12 个月后的指标与图表",
+      "url": "http://127.0.0.1:8081/index.html",
+      "state": "街道=青松街道，时间=近 12 个月"
+    },
+    {
+      "figure": "图 7-6",
+      "file": "截图/collect-01-source.png",
+      "module": "数据源管理",
+      "kind": "整体截图",
+      "description": "数据源页签的统计卡、查询区和数据源列表",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "3 个数据源，含待采集与累计数量"
+    },
+    {
+      "figure": "图 7-7",
+      "file": "截图/collect-02-source-test.png",
+      "module": "数据源管理",
+      "kind": "操作截图",
+      "description": "点击“测试”后显示接入表可访问、待采集 6 条、累计 116 条",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "社区人口基础库的测试提示"
+    },
+    {
+      "figure": "图 7-8",
+      "file": "截图/collect-03-task.png",
+      "module": "采集任务与立即采集",
+      "kind": "整体截图",
+      "description": "采集任务页签的任务列表和操作按钮",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "4 个任务，3 个启用、1 个停用"
+    },
+    {
+      "figure": "图 7-9",
+      "file": "截图/collect-04-task-disabled.png",
+      "module": "采集任务与立即采集",
+      "kind": "操作截图",
+      "description": "对停用任务点击“立即采集”后显示“任务已停用，启用后才能采集”",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "停用任务执行被拒绝，未写入数据"
+    },
+    {
+      "figure": "图 7-10",
+      "file": "截图/collect-06-log-all.png",
+      "module": "采集日志",
+      "kind": "整体截图",
+      "description": "采集日志页签的全部结果列表",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "3 条采集日志"
+    },
+    {
+      "figure": "图 7-11",
+      "file": "截图/collect-05-log.png",
+      "module": "采集日志",
+      "kind": "操作截图",
+      "description": "按“部分成功”筛选后的采集日志和失败说明",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "2 条部分成功记录，说明列带失败原因"
+    },
+    {
+      "figure": "图 7-12",
+      "file": "截图/clean-01-rule.png",
+      "module": "清洗规则",
+      "kind": "整体截图",
+      "description": "清洗规则页签的规则列表和统计卡",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "24 条规则，全部启用"
+    },
+    {
+      "figure": "图 7-13",
+      "file": "截图/clean-05-rule-modal.png",
+      "module": "清洗规则",
+      "kind": "操作截图",
+      "description": "新增清洗规则时的目标表、字段、类型、顺序和参数表单",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "打开新增规则弹窗，未保存"
+    },
+    {
+      "figure": "图 7-14",
+      "file": "截图/clean-02-preview.png",
+      "module": "数据质量预览与执行清洗",
+      "kind": "整体截图",
+      "description": "老人接入数据的质量预览、问题统计和明细表",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "116 行，当前已无问题行"
+    },
+    {
+      "figure": "图 7-15",
+      "file": "截图/clean-03-preview-order.png",
+      "module": "数据质量预览与执行清洗",
+      "kind": "操作截图",
+      "description": "切换到工单接入数据后的质量预览",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "135 行，当前已无问题行"
+    },
+    {
+      "figure": "图 7-16",
+      "file": "截图/clean-06-log-all.png",
+      "module": "清洗日志",
+      "kind": "整体截图",
+      "description": "清洗日志页签的全部目标表列表",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "3 条清洗日志"
+    },
+    {
+      "figure": "图 7-17",
+      "file": "截图/clean-04-log.png",
+      "module": "清洗日志",
+      "kind": "操作截图",
+      "description": "按老人接入数据筛选后的清洗日志",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "扫描 124、修正 95、删除 8、11 条规则"
+    },
+    {
+      "figure": "图 7-18",
+      "file": "截图/analysis-01-overview.png",
+      "module": "多维统计",
+      "kind": "整体截图",
+      "description": "多维统计页面的筛选区、八张指标卡和分组统计首屏",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "默认日期与全部街道、全部社区"
+    },
+    {
+      "figure": "图 7-19",
+      "file": "截图/analysis-02-group.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "按街道分组的分组对比图、月度趋势和合计表",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "按街道分组，勾选老人数、工单数、完成工单、完成率"
+    },
+    {
+      "figure": "图 7-20",
+      "file": "截图/analysis-03-group-service.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "切换为按服务类型分组后的统计结果",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "分组维度=服务类型"
+    },
+    {
+      "figure": "图 7-21",
+      "file": "截图/analysis-04-orders.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "工单明细列表和分页",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "共 1326 条，第 1/89 页"
+    },
+    {
+      "figure": "图 7-22",
+      "file": "截图/report-01-list.png",
+      "module": "自定义报表",
+      "kind": "整体截图",
+      "description": "自定义报表页面的报表列表和预览区整体",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "4 份报表，默认选中第一份"
+    },
+    {
+      "figure": "图 7-23",
+      "file": "截图/report-02-preview.png",
+      "module": "自定义报表",
+      "kind": "操作截图",
+      "description": "报表预览的分组对比图、明细表和合计行",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "青松街道社区服务月报"
+    },
+    {
+      "figure": "图 7-24",
+      "file": "截图/report-03-modal.png",
+      "module": "自定义报表",
+      "kind": "操作截图",
+      "description": "新建报表时的名称、维度、指标、日期和筛选表单",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "打开新建报表弹窗，未保存"
+    },
+    {
+      "figure": "图 7-25",
+      "file": "截图/export-01-overview.png",
+      "module": "数据导出",
+      "kind": "整体截图",
+      "description": "数据导出页面的统计卡、生成条件和导出记录",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "3 个导出文件、4 份可用报表"
+    },
+    {
+      "figure": "图 7-26",
+      "file": "截图/export-02-elder-fields.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "切换为老人名单后出现的状态筛选字段",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "导出内容=老人名单"
+    },
+    {
+      "figure": "图 7-27",
+      "file": "截图/export-03-validate.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "未选择导出内容时点击“生成导出”的提示",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "提示“请选择导出内容”，未生成文件"
+    },
+    {
+      "figure": "图 7-28",
+      "file": "截图/export-04-records.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "按工单明细筛选后的导出记录列表",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "1 条工单明细导出记录"
+    }
+  ],
+  "screenshots": [
+    {
+      "figure": "图 7-1",
+      "file": "截图/login-01-form.png",
+      "module": "登录与会话",
+      "kind": "整体截图",
+      "description": "登录页的账号、密码输入框、进入系统按钮与标出的初始账号",
+      "url": "http://127.0.0.1:8081/login.html",
+      "state": "未登录状态，登录表单为空"
+    },
+    {
+      "figure": "图 7-2",
+      "file": "截图/login-02-error.png",
+      "module": "登录与会话",
+      "kind": "操作截图",
+      "description": "输入错误密码后显示“账号或密码不对，请重新输入”",
+      "url": "http://127.0.0.1:8081/login.html",
+      "state": "错误密码提交后的提示状态"
+    },
+    {
+      "figure": "图 7-3",
+      "file": "截图/common-01-shutdown-confirm.png",
+      "module": "登录与会话",
+      "kind": "操作截图",
+      "description": "点击“关闭服务”后出现的二次确认框",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "确认框，未实际关闭服务"
+    },
+    {
+      "figure": "图 7-4",
+      "file": "截图/dashboard-01-overview.png",
+      "module": "数据大屏",
+      "kind": "整体截图",
+      "description": "全部街道、近 6 个月的数据大屏整体",
+      "url": "http://127.0.0.1:8081/index.html",
+      "state": "默认筛选条件，KPI、图表和列表完整"
+    },
+    {
+      "figure": "图 7-5",
+      "file": "截图/dashboard-02-filter.png",
+      "module": "数据大屏",
+      "kind": "操作截图",
+      "description": "选择青松街道和近 12 个月后的指标与图表",
+      "url": "http://127.0.0.1:8081/index.html",
+      "state": "街道=青松街道，时间=近 12 个月"
+    },
+    {
+      "figure": "图 7-6",
+      "file": "截图/collect-01-source.png",
+      "module": "数据源管理",
+      "kind": "整体截图",
+      "description": "数据源页签的统计卡、查询区和数据源列表",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "3 个数据源，含待采集与累计数量"
+    },
+    {
+      "figure": "图 7-7",
+      "file": "截图/collect-02-source-test.png",
+      "module": "数据源管理",
+      "kind": "操作截图",
+      "description": "点击“测试”后显示接入表可访问、待采集 6 条、累计 116 条",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "社区人口基础库的测试提示"
+    },
+    {
+      "figure": "图 7-8",
+      "file": "截图/collect-03-task.png",
+      "module": "采集任务与立即采集",
+      "kind": "整体截图",
+      "description": "采集任务页签的任务列表和操作按钮",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "4 个任务，3 个启用、1 个停用"
+    },
+    {
+      "figure": "图 7-9",
+      "file": "截图/collect-04-task-disabled.png",
+      "module": "采集任务与立即采集",
+      "kind": "操作截图",
+      "description": "对停用任务点击“立即采集”后显示“任务已停用，启用后才能采集”",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "停用任务执行被拒绝，未写入数据"
+    },
+    {
+      "figure": "图 7-10",
+      "file": "截图/collect-06-log-all.png",
+      "module": "采集日志",
+      "kind": "整体截图",
+      "description": "采集日志页签的全部结果列表",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "3 条采集日志"
+    },
+    {
+      "figure": "图 7-11",
+      "file": "截图/collect-05-log.png",
+      "module": "采集日志",
+      "kind": "操作截图",
+      "description": "按“部分成功”筛选后的采集日志和失败说明",
+      "url": "http://127.0.0.1:8081/collect.html",
+      "state": "2 条部分成功记录，说明列带失败原因"
+    },
+    {
+      "figure": "图 7-12",
+      "file": "截图/clean-01-rule.png",
+      "module": "清洗规则",
+      "kind": "整体截图",
+      "description": "清洗规则页签的规则列表和统计卡",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "24 条规则，全部启用"
+    },
+    {
+      "figure": "图 7-13",
+      "file": "截图/clean-05-rule-modal.png",
+      "module": "清洗规则",
+      "kind": "操作截图",
+      "description": "新增清洗规则时的目标表、字段、类型、顺序和参数表单",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "打开新增规则弹窗，未保存"
+    },
+    {
+      "figure": "图 7-14",
+      "file": "截图/clean-02-preview.png",
+      "module": "数据质量预览与执行清洗",
+      "kind": "整体截图",
+      "description": "老人接入数据的质量预览、问题统计和明细表",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "116 行，当前已无问题行"
+    },
+    {
+      "figure": "图 7-15",
+      "file": "截图/clean-03-preview-order.png",
+      "module": "数据质量预览与执行清洗",
+      "kind": "操作截图",
+      "description": "切换到工单接入数据后的质量预览",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "135 行，当前已无问题行"
+    },
+    {
+      "figure": "图 7-16",
+      "file": "截图/clean-06-log-all.png",
+      "module": "清洗日志",
+      "kind": "整体截图",
+      "description": "清洗日志页签的全部目标表列表",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "3 条清洗日志"
+    },
+    {
+      "figure": "图 7-17",
+      "file": "截图/clean-04-log.png",
+      "module": "清洗日志",
+      "kind": "操作截图",
+      "description": "按老人接入数据筛选后的清洗日志",
+      "url": "http://127.0.0.1:8081/clean.html",
+      "state": "扫描 124、修正 95、删除 8、11 条规则"
+    },
+    {
+      "figure": "图 7-18",
+      "file": "截图/analysis-01-overview.png",
+      "module": "多维统计",
+      "kind": "整体截图",
+      "description": "多维统计页面的筛选区、八张指标卡和分组统计首屏",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "默认日期与全部街道、全部社区"
+    },
+    {
+      "figure": "图 7-19",
+      "file": "截图/analysis-02-group.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "按街道分组的分组对比图、月度趋势和合计表",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "按街道分组，勾选老人数、工单数、完成工单、完成率"
+    },
+    {
+      "figure": "图 7-20",
+      "file": "截图/analysis-03-group-service.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "切换为按服务类型分组后的统计结果",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "分组维度=服务类型"
+    },
+    {
+      "figure": "图 7-21",
+      "file": "截图/analysis-04-orders.png",
+      "module": "多维统计",
+      "kind": "操作截图",
+      "description": "工单明细列表和分页",
+      "url": "http://127.0.0.1:8081/analysis.html",
+      "state": "共 1326 条，第 1/89 页"
+    },
+    {
+      "figure": "图 7-22",
+      "file": "截图/report-01-list.png",
+      "module": "自定义报表",
+      "kind": "整体截图",
+      "description": "自定义报表页面的报表列表和预览区整体",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "4 份报表，默认选中第一份"
+    },
+    {
+      "figure": "图 7-23",
+      "file": "截图/report-02-preview.png",
+      "module": "自定义报表",
+      "kind": "操作截图",
+      "description": "报表预览的分组对比图、明细表和合计行",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "青松街道社区服务月报"
+    },
+    {
+      "figure": "图 7-24",
+      "file": "截图/report-03-modal.png",
+      "module": "自定义报表",
+      "kind": "操作截图",
+      "description": "新建报表时的名称、维度、指标、日期和筛选表单",
+      "url": "http://127.0.0.1:8081/report.html",
+      "state": "打开新建报表弹窗，未保存"
+    },
+    {
+      "figure": "图 7-25",
+      "file": "截图/export-01-overview.png",
+      "module": "数据导出",
+      "kind": "整体截图",
+      "description": "数据导出页面的统计卡、生成条件和导出记录",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "3 个导出文件、4 份可用报表"
+    },
+    {
+      "figure": "图 7-26",
+      "file": "截图/export-02-elder-fields.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "切换为老人名单后出现的状态筛选字段",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "导出内容=老人名单"
+    },
+    {
+      "figure": "图 7-27",
+      "file": "截图/export-03-validate.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "未选择导出内容时点击“生成导出”的提示",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "提示“请选择导出内容”，未生成文件"
+    },
+    {
+      "figure": "图 7-28",
+      "file": "截图/export-04-records.png",
+      "module": "数据导出",
+      "kind": "操作截图",
+      "description": "按工单明细筛选后的导出记录列表",
+      "url": "http://127.0.0.1:8081/export.html",
+      "state": "1 条工单明细导出记录"
+    }
+  ]
+}
