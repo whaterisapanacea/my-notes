@@ -1,0 +1,1002 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.16\\捷径商协党建学习数字化管理软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 3478,
+  "estimated_selected_pages": 70,
+  "estimated_all_candidate_lines": 13597,
+  "estimated_all_candidate_pages": 272,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/services/task_service.py",
+      "selected": true,
+      "line_count": 307,
+      "material_line_count": 269,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "学习任务下发、专题快照、状态判定与完成统计的核心业务规则。"
+    },
+    {
+      "path": "app/services/article_service.py",
+      "selected": true,
+      "line_count": 247,
+      "material_line_count": 212,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "党建资讯创建、发布、下架、置顶与会员阅读记录的核心规则。"
+    },
+    {
+      "path": "app/services/material_service.py",
+      "selected": true,
+      "line_count": 194,
+      "material_line_count": 168,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "学习资料上传、格式与大小校验、下载与文件清理规则。"
+    },
+    {
+      "path": "app/services/report_service.py",
+      "selected": true,
+      "line_count": 194,
+      "material_line_count": 176,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "学习台账明细、任务汇总与Excel导出的统计和格式实现。"
+    },
+    {
+      "path": "app/services/notice_service.py",
+      "selected": true,
+      "line_count": 124,
+      "material_line_count": 104,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "站内通知发送对象解析、送达记录与撤回规则。"
+    },
+    {
+      "path": "app/services/member_service.py",
+      "selected": true,
+      "line_count": 139,
+      "material_line_count": 121,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "会员账号新增、编辑、停用、重置密码与管理员保护规则。"
+    },
+    {
+      "path": "app/services/auth_service.py",
+      "selected": true,
+      "line_count": 102,
+      "material_line_count": 86,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "登录校验、PBKDF2密码哈希、会话创建与过期处理。"
+    },
+    {
+      "path": "app/services/record_service.py",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 53,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "学习记录写入与查询，体现同人同内容同日去重的口径。"
+    },
+    {
+      "path": "app/services/dashboard_service.py",
+      "selected": true,
+      "line_count": 63,
+      "material_line_count": 54,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "看板指标汇总以及趋势、排行数据的组织。"
+    },
+    {
+      "path": "app/services/role_service.py",
+      "selected": true,
+      "line_count": 90,
+      "material_line_count": 76,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "角色权限校验、内置角色保护与角色删除限制。"
+    },
+    {
+      "path": "app/services/topic_service.py",
+      "selected": true,
+      "line_count": 72,
+      "material_line_count": 60,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "学习专题维护与关联数量校验。"
+    },
+    {
+      "path": "app/services/category_service.py",
+      "selected": true,
+      "line_count": 68,
+      "material_line_count": 56,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "资讯栏目维护与关联资讯校验。"
+    },
+    {
+      "path": "app/services/search_service.py",
+      "selected": true,
+      "line_count": 27,
+      "material_line_count": 25,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "资讯、资料、学习记录三类检索的分派与分页。"
+    },
+    {
+      "path": "app/services/wode_service.py",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 83,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "会员学习中心聚合数据，包括任务、资讯、资料、消息与记录。"
+    },
+    {
+      "path": "app/routers/auth_router.py",
+      "selected": true,
+      "line_count": 35,
+      "material_line_count": 25,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录、退出与当前用户接口，串起会话管理入口。"
+    },
+    {
+      "path": "app/routers/common.py",
+      "selected": true,
+      "line_count": 46,
+      "material_line_count": 32,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "栏目、专题、会员、角色与任务下拉选项接口。"
+    },
+    {
+      "path": "app/routers/system.py",
+      "selected": true,
+      "line_count": 21,
+      "material_line_count": 15,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "系统状态检查与关闭服务接口。"
+    },
+    {
+      "path": "app/routers/zixun.py",
+      "selected": true,
+      "line_count": 101,
+      "material_line_count": 71,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "党建资讯接口，含列表、详情、新增、修改、删除、发布、下架、置顶与封面上传。"
+    },
+    {
+      "path": "app/routers/lanmu.py",
+      "selected": true,
+      "line_count": 49,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "资讯栏目接口，含列表、新增、修改与删除。"
+    },
+    {
+      "path": "app/routers/zhuanti.py",
+      "selected": true,
+      "line_count": 53,
+      "material_line_count": 37,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习专题接口，含列表、新增、修改与删除。"
+    },
+    {
+      "path": "app/routers/ziliao.py",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 61,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习资料接口，含列表、上传、修改、删除与下载。"
+    },
+    {
+      "path": "app/routers/huiyuan.py",
+      "selected": true,
+      "line_count": 93,
+      "material_line_count": 69,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "会员账号接口，含列表、新增、修改、删除、重置密码与状态切换。"
+    },
+    {
+      "path": "app/routers/juese.py",
+      "selected": true,
+      "line_count": 56,
+      "material_line_count": 38,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "角色与权限接口，含角色列表、权限选项、新增、修改与删除。"
+    },
+    {
+      "path": "app/routers/renwu.py",
+      "selected": true,
+      "line_count": 96,
+      "material_line_count": 72,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习任务接口，含列表、详情、下发、修改、删除、下线与完成统计。"
+    },
+    {
+      "path": "app/routers/jilu.py",
+      "selected": true,
+      "line_count": 22,
+      "material_line_count": 18,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习记录查询接口。"
+    },
+    {
+      "path": "app/routers/kanban.py",
+      "selected": true,
+      "line_count": 25,
+      "material_line_count": 17,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习数据看板的总览、趋势与排行接口。"
+    },
+    {
+      "path": "app/routers/jiansuo.py",
+      "selected": true,
+      "line_count": 19,
+      "material_line_count": 15,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "资讯、资料与学习记录的检索接口。"
+    },
+    {
+      "path": "app/routers/baobiao.py",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 38,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "学习台账预览与Excel导出接口。"
+    },
+    {
+      "path": "app/routers/tongzhi.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 38,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "消息通知发送、列表、撤回、未读数与接收明细接口。"
+    },
+    {
+      "path": "app/routers/wode.py",
+      "selected": true,
+      "line_count": 119,
+      "material_line_count": 89,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "会员学习中心的概览、任务、资讯、资料、记录与消息接口。"
+    },
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 138,
+      "material_line_count": 115,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "FastAPI应用入口、异常处理、路由注册、静态资源托管与启动逻辑。"
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 35,
+      "material_line_count": 25,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "登录态读取与功能权限校验依赖。"
+    },
+    {
+      "path": "app/permissions.py",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 40,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "十二个功能权限的常量、角色权限清洗与名称映射。"
+    },
+    {
+      "path": "app/utils.py",
+      "selected": true,
+      "line_count": 99,
+      "material_line_count": 73,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "分页、日期、手机号校验等通用工具。"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 77,
+      "material_line_count": 63,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "SQLite连接管理与首次启动建库初始化。"
+    },
+    {
+      "path": "app/dao/task_dao.py",
+      "selected": true,
+      "line_count": 451,
+      "material_line_count": 409,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "任务、任务成员、任务快照与完成判定的SQL查询。"
+    },
+    {
+      "path": "app/dao/record_dao.py",
+      "selected": true,
+      "line_count": 219,
+      "material_line_count": 195,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "学习记录去重写入、按维度统计与趋势查询。"
+    },
+    {
+      "path": "app/dao/report_dao.py",
+      "selected": true,
+      "line_count": 49,
+      "material_line_count": 47,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "学习台账按任务与会员展开的SQL查询与任务时间窗过滤。"
+    },
+    {
+      "path": "frontend/src/router.js",
+      "selected": true,
+      "line_count": 158,
+      "material_line_count": 153,
+      "priority": 10,
+      "selection_tier": "frontend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "前端路由表与登录、权限守卫，体现管理端与会员端页面入口。"
+    },
+    {
+      "path": "frontend/src/views/LoginView.vue",
+      "selected": true,
+      "line_count": 128,
+      "material_line_count": 120,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": "登录页表单、错误提示与登录后跳转。"
+    },
+    {
+      "path": "frontend/src/session.js",
+      "selected": true,
+      "line_count": 33,
+      "material_line_count": 27,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录令牌与用户信息的本地保存、读取与清除。"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "selected": false,
+      "line_count": 149,
+      "material_line_count": 139,
+      "priority": 0,
+      "selection_tier": "frontend",
+      "evidence": "入口文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/main.js",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 5,
+      "priority": 0,
+      "selection_tier": "frontend",
+      "evidence": "入口文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "run.py",
+      "selected": false,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/article_dao.py",
+      "selected": false,
+      "line_count": 298,
+      "material_line_count": 262,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/category_dao.py",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 75,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/material_dao.py",
+      "selected": false,
+      "line_count": 174,
+      "material_line_count": 154,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/notice_dao.py",
+      "selected": false,
+      "line_count": 192,
+      "material_line_count": 170,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/role_dao.py",
+      "selected": false,
+      "line_count": 72,
+      "material_line_count": 56,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/search_dao.py",
+      "selected": false,
+      "line_count": 116,
+      "material_line_count": 110,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/session_dao.py",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 33,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/topic_dao.py",
+      "selected": false,
+      "line_count": 127,
+      "material_line_count": 107,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/user_dao.py",
+      "selected": false,
+      "line_count": 195,
+      "material_line_count": 167,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/ArticleEditView.vue",
+      "selected": false,
+      "line_count": 290,
+      "material_line_count": 271,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/ArticleListView.vue",
+      "selected": false,
+      "line_count": 289,
+      "material_line_count": 274,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/DashboardView.vue",
+      "selected": false,
+      "line_count": 431,
+      "material_line_count": 411,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/LedgerView.vue",
+      "selected": false,
+      "line_count": 247,
+      "material_line_count": 232,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/MaterialListView.vue",
+      "selected": false,
+      "line_count": 377,
+      "material_line_count": 357,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/MemberListView.vue",
+      "selected": false,
+      "line_count": 398,
+      "material_line_count": 378,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/NotFoundView.vue",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 17,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/NoticeListView.vue",
+      "selected": false,
+      "line_count": 429,
+      "material_line_count": 408,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/RecordListView.vue",
+      "selected": false,
+      "line_count": 175,
+      "material_line_count": 165,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/RoleListView.vue",
+      "selected": false,
+      "line_count": 301,
+      "material_line_count": 287,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/SearchView.vue",
+      "selected": false,
+      "line_count": 276,
+      "material_line_count": 254,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/ArticleReadView.vue",
+      "selected": false,
+      "line_count": 140,
+      "material_line_count": 130,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/MaterialLibraryView.vue",
+      "selected": false,
+      "line_count": 166,
+      "material_line_count": 155,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/MessageCenterView.vue",
+      "selected": false,
+      "line_count": 170,
+      "material_line_count": 158,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/MyRecordsView.vue",
+      "selected": false,
+      "line_count": 138,
+      "material_line_count": 129,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/MyTaskDetailView.vue",
+      "selected": false,
+      "line_count": 142,
+      "material_line_count": 135,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/MyTasksView.vue",
+      "selected": false,
+      "line_count": 160,
+      "material_line_count": 150,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/StudyArticlesView.vue",
+      "selected": false,
+      "line_count": 152,
+      "material_line_count": 142,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/study/StudyHomeView.vue",
+      "selected": false,
+      "line_count": 291,
+      "material_line_count": 275,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/TaskDetailView.vue",
+      "selected": false,
+      "line_count": 239,
+      "material_line_count": 228,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/TaskListView.vue",
+      "selected": false,
+      "line_count": 481,
+      "material_line_count": 461,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/views/TopicListView.vue",
+      "selected": false,
+      "line_count": 368,
+      "material_line_count": 348,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/AppIcon.vue",
+      "selected": false,
+      "line_count": 91,
+      "material_line_count": 89,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/AppModal.vue",
+      "selected": false,
+      "line_count": 44,
+      "material_line_count": 39,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/ConfirmDialog.vue",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 32,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/DateField.vue",
+      "selected": false,
+      "line_count": 33,
+      "material_line_count": 28,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/EmptyState.vue",
+      "selected": false,
+      "line_count": 22,
+      "material_line_count": 20,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/PageHead.vue",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 17,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/PaginationBar.vue",
+      "selected": false,
+      "line_count": 46,
+      "material_line_count": 40,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/ProgressRing.vue",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 25,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/SideNav.vue",
+      "selected": false,
+      "line_count": 63,
+      "material_line_count": 58,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/StatusTag.vue",
+      "selected": false,
+      "line_count": 11,
+      "material_line_count": 9,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/components/ToastHost.vue",
+      "selected": false,
+      "line_count": 16,
+      "material_line_count": 15,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/index.html",
+      "selected": false,
+      "line_count": 12,
+      "material_line_count": 12,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/api.js",
+      "selected": false,
+      "line_count": 118,
+      "material_line_count": 109,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/auth.js",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 56,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/confirm.js",
+      "selected": false,
+      "line_count": 28,
+      "material_line_count": 25,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/format.js",
+      "selected": false,
+      "line_count": 64,
+      "material_line_count": 59,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/menu.js",
+      "selected": false,
+      "line_count": 48,
+      "material_line_count": 47,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/toast.js",
+      "selected": false,
+      "line_count": 13,
+      "material_line_count": 11,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "selected": false,
+      "line_count": 2438,
+      "material_line_count": 2086,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/runtime.py",
+      "selected": false,
+      "line_count": 101,
+      "material_line_count": 73,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/seed_files.py",
+      "selected": false,
+      "line_count": 136,
+      "material_line_count": 129,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 292,
+      "material_line_count": 245,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 161,
+      "material_line_count": 146,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认代码抽取范围：按草稿/代码文件候选清单.md 与 草稿/代码文件选择.json 中模型初选的 41 个文件抽取，后端 3140 行、前端 297 行，合计约 70 页；交付时每页 50 行，取前 30 页加后 30 页，中段文件不进入代码文档但保留在代码提取清单中。",
+  "confirmed_at": "2026-12-16T14:26:25+00:00"
+}

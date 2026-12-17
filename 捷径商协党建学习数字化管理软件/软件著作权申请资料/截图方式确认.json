@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "使用本机 Playwright 驱动 Microsoft Edge，在 1440x900 桌面视口（学习资料管理与学习任务列表为1680x1000）登录真实页面逐模块截图，共40张；页面类只截主内容区，弹窗类只截弹窗本身，已写入 截图/ 与 截图清单.json。截图期间以会员 lihm 阅读1篇资讯、下载2份资料、打开1条通知，产生对应学习记录与已读状态，未新增或删除业务数据。",
+  "confirmed_at": "2026-12-16T15:07:00+00:00"
+}

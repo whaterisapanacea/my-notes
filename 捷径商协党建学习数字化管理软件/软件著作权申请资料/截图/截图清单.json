@@ -1,0 +1,332 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "viewport": "1440x900（学习资料管理与学习任务列表为1680x1000）",
+  "screenshots": [
+    {
+      "figure": "图 7-1",
+      "module": "登录与会话",
+      "caption": "登录页整体，默认填入管理员账号，提示区列出两组演示账号。",
+      "path": "软件著作权申请资料/截图/登录与会话-登录页.png",
+      "url": "http://127.0.0.1:8080/#/login",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-2",
+      "module": "登录与会话",
+      "caption": "登录后用户菜单，可选择退出登录或关闭服务。",
+      "path": "软件著作权申请资料/截图/登录与会话-用户菜单.png",
+      "url": "http://127.0.0.1:8080/#/dashboard",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-3",
+      "module": "学习数据看板",
+      "caption": "数据看板总览，包含四张指标卡、学习活跃趋势和任务完成情况。",
+      "path": "软件著作权申请资料/截图/学习数据看板-总览.png",
+      "url": "http://127.0.0.1:8080/#/dashboard",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-4",
+      "module": "学习数据看板",
+      "caption": "切换近30天后，学习活跃趋势按30天范围重新绘制。",
+      "path": "软件著作权申请资料/截图/学习数据看板-近30天趋势.png",
+      "url": "http://127.0.0.1:8080/#/dashboard",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-5",
+      "module": "党建资讯管理与上下架",
+      "caption": "党建资讯列表，筛选区、资讯表格与操作列完整显示。",
+      "path": "软件著作权申请资料/截图/党建资讯管理-列表.png",
+      "url": "http://127.0.0.1:8080/#/articles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-6",
+      "module": "党建资讯管理与上下架",
+      "caption": "对已发布资讯点击下架后，弹出确认提示。",
+      "path": "软件著作权申请资料/截图/党建资讯管理-下架确认.png",
+      "url": "http://127.0.0.1:8080/#/articles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-7",
+      "module": "资讯编辑与发布",
+      "caption": "新增党建资讯表单，标题、栏目、封面、摘要与正文均可编辑。",
+      "path": "软件著作权申请资料/截图/资讯编辑与发布-编辑表单.png",
+      "url": "http://127.0.0.1:8080/#/articles/new",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-8",
+      "module": "资讯编辑与发布",
+      "caption": "标题和栏目未填写时点击保存，字段下方出现校验提示。",
+      "path": "软件著作权申请资料/截图/资讯编辑与发布-校验提示.png",
+      "url": "http://127.0.0.1:8080/#/articles/new",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-9",
+      "module": "学习资料管理",
+      "caption": "学习资料列表，包含筛选条件、资料表格与上传入口。",
+      "path": "软件著作权申请资料/截图/学习资料管理-列表.png",
+      "url": "http://127.0.0.1:8080/#/materials",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-10",
+      "module": "学习资料管理",
+      "caption": "上传学习资料弹窗，可选择文件并填写资料信息。",
+      "path": "软件著作权申请资料/截图/学习资料管理-上传弹窗.png",
+      "url": "http://127.0.0.1:8080/#/materials",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-11",
+      "module": "专题栏目维护",
+      "caption": "学习专题页签，显示专题名称、关联数量、排序与状态。",
+      "path": "软件著作权申请资料/截图/专题栏目维护-学习专题.png",
+      "url": "http://127.0.0.1:8080/#/topics",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-12",
+      "module": "专题栏目维护",
+      "caption": "资讯栏目页签，显示栏目名称、资讯数量与状态。",
+      "path": "软件著作权申请资料/截图/专题栏目维护-资讯栏目.png",
+      "url": "http://127.0.0.1:8080/#/topics",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-13",
+      "module": "学习任务下发",
+      "caption": "学习任务列表，显示任务进度、起止时间与操作按钮。",
+      "path": "软件著作权申请资料/截图/学习任务下发-列表.png",
+      "url": "http://127.0.0.1:8080/#/tasks",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-14",
+      "module": "学习任务下发",
+      "caption": "下发学习任务弹窗，可设置专题、范围与起止日期。",
+      "path": "软件著作权申请资料/截图/学习任务下发-下发弹窗.png",
+      "url": "http://127.0.0.1:8080/#/tasks",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-15",
+      "module": "任务完成情况统计",
+      "caption": "任务完成情况页面，显示完成率、应学人数与四类统计。",
+      "path": "软件著作权申请资料/截图/任务完成情况-汇总.png",
+      "url": "http://127.0.0.1:8080/#/tasks/1",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-16",
+      "module": "任务完成情况统计",
+      "caption": "会员完成情况表与学习内容阅读情况。",
+      "path": "软件著作权申请资料/截图/任务完成情况-会员明细.png",
+      "url": "http://127.0.0.1:8080/#/tasks/1",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-17",
+      "module": "学习记录采集与查询",
+      "caption": "学习记录列表，按学习时间倒序显示阅读与下载记录。",
+      "path": "软件著作权申请资料/截图/学习记录采集与查询-列表.png",
+      "url": "http://127.0.0.1:8080/#/records",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-18",
+      "module": "学习记录采集与查询",
+      "caption": "按内容类型选择资料后，记录列表只显示资料下载记录。",
+      "path": "软件著作权申请资料/截图/学习记录采集与查询-筛选结果.png",
+      "url": "http://127.0.0.1:8080/#/records",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-19",
+      "module": "学习台账与报表导出",
+      "caption": "学习台账页面，包含汇总条、学习明细与导出按钮。",
+      "path": "软件著作权申请资料/截图/学习台账与报表导出-列表.png",
+      "url": "http://127.0.0.1:8080/#/ledger",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-20",
+      "module": "学习台账与报表导出",
+      "caption": "按任务筛选后，任务汇总表显示应学人数、完成人数与完成率。",
+      "path": "软件著作权申请资料/截图/学习台账与报表导出-任务汇总.png",
+      "url": "http://127.0.0.1:8080/#/ledger",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-21",
+      "module": "消息通知管理",
+      "caption": "消息通知列表，显示发送对象、送达与已读人数。",
+      "path": "软件著作权申请资料/截图/消息通知管理-列表.png",
+      "url": "http://127.0.0.1:8080/#/notices",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-22",
+      "module": "消息通知管理",
+      "caption": "通知接收明细弹窗，显示每位会员的接收状态与阅读时间。",
+      "path": "软件著作权申请资料/截图/消息通知管理-接收明细.png",
+      "url": "http://127.0.0.1:8080/#/notices",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-23",
+      "module": "会员管理",
+      "caption": "会员管理列表，显示账号、角色、状态与操作按钮。",
+      "path": "软件著作权申请资料/截图/会员管理-列表.png",
+      "url": "http://127.0.0.1:8080/#/members",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-24",
+      "module": "会员管理",
+      "caption": "新增账号弹窗，可填写账号、姓名、单位、手机号与角色。",
+      "path": "软件著作权申请资料/截图/会员管理-新增账号.png",
+      "url": "http://127.0.0.1:8080/#/members",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-25",
+      "module": "角色权限",
+      "caption": "角色权限页面，以卡片展示内置角色与自定义角色。",
+      "path": "软件著作权申请资料/截图/角色权限-角色卡片.png",
+      "url": "http://127.0.0.1:8080/#/roles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-26",
+      "module": "角色权限",
+      "caption": "编辑角色弹窗，可勾选十二个功能模块的权限。",
+      "path": "软件著作权申请资料/截图/角色权限-编辑角色.png",
+      "url": "http://127.0.0.1:8080/#/roles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-27",
+      "module": "检索查询",
+      "caption": "检索查询的初始结果，党建资讯按发布时间倒序排列。",
+      "path": "软件著作权申请资料/截图/检索查询-初始结果.png",
+      "url": "http://127.0.0.1:8080/#/search",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-28",
+      "module": "检索查询",
+      "caption": "输入关键词“二十大”后，检索结果与总数提示。",
+      "path": "软件著作权申请资料/截图/检索查询-关键词结果.png",
+      "url": "http://127.0.0.1:8080/#/search",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-29",
+      "module": "学习中心",
+      "caption": "学习中心首页，包含个人统计、当前任务与推荐学习。",
+      "path": "软件著作权申请资料/截图/学习中心-首页.png",
+      "url": "http://127.0.0.1:8080/#/study",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-30",
+      "module": "学习中心",
+      "caption": "下载学习资料后，资料行显示已学习标记。",
+      "path": "软件著作权申请资料/截图/学习中心-下载后资料.png",
+      "url": "http://127.0.0.1:8080/#/study",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-31",
+      "module": "我的任务与任务学习",
+      "caption": "我的任务列表，显示未开始与已完成等不同状态。",
+      "path": "软件著作权申请资料/截图/我的任务与任务学习-任务列表.png",
+      "url": "http://127.0.0.1:8080/#/study/tasks",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-32",
+      "module": "我的任务与任务学习",
+      "caption": "已完成任务的详情页，显示100%进度与完成时间。",
+      "path": "软件著作权申请资料/截图/我的任务与任务学习-任务详情.png",
+      "url": "http://127.0.0.1:8080/#/study/tasks/1",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-33",
+      "module": "会员资讯阅读",
+      "caption": "会员党建资讯列表，已读内容带已学习标签。",
+      "path": "软件著作权申请资料/截图/会员资讯阅读-资讯列表.png",
+      "url": "http://127.0.0.1:8080/#/study/articles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-34",
+      "module": "会员资讯阅读",
+      "caption": "打开资讯详情后，页面顶部显示本次学习已记录。",
+      "path": "软件著作权申请资料/截图/会员资讯阅读-阅读记录提示.png",
+      "url": "http://127.0.0.1:8080/#/study/articles",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-35",
+      "module": "学习资料库",
+      "caption": "会员学习资料表格，显示文件大小、下载次数与下载按钮。",
+      "path": "软件著作权申请资料/截图/学习资料库-资料列表.png",
+      "url": "http://127.0.0.1:8080/#/study/materials",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-36",
+      "module": "学习资料库",
+      "caption": "下载资料后，对应资料行出现已学习标记。",
+      "path": "软件著作权申请资料/截图/学习资料库-下载后标记.png",
+      "url": "http://127.0.0.1:8080/#/study/materials",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-37",
+      "module": "我的学习记录",
+      "caption": "我的记录列表，显示学习内容、类型、时间与来源。",
+      "path": "软件著作权申请资料/截图/我的学习记录-记录列表.png",
+      "url": "http://127.0.0.1:8080/#/study/records",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-38",
+      "module": "我的学习记录",
+      "caption": "按资料类型筛选后，个人记录只显示资料下载记录。",
+      "path": "软件著作权申请资料/截图/我的学习记录-筛选结果.png",
+      "url": "http://127.0.0.1:8080/#/study/records",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-39",
+      "module": "消息中心",
+      "caption": "消息中心列表，未读通知带红色未读标记。",
+      "path": "软件著作权申请资料/截图/消息中心-通知列表.png",
+      "url": "http://127.0.0.1:8080/#/study/messages",
+      "capture": "browser-automation"
+    },
+    {
+      "figure": "图 7-40",
+      "module": "消息中心",
+      "caption": "通知详情弹窗，显示通知正文与知道了按钮。",
+      "path": "软件著作权申请资料/截图/消息中心-通知详情.png",
+      "url": "http://127.0.0.1:8080/#/study/messages",
+      "capture": "browser-automation"
+    }
+  ],
+  "notes": [
+    "截图在本地运行的真实页面上采集，页面类截图截取主内容区，弹窗类截图只截弹窗本身。",
+    "登录页改版后重新采集了图7-1；其余39张沿用改版前采集的页面，页面内容未变化。",
+    "截图过程中以会员 lihm 阅读了1篇资讯、下载了2份资料并打开了1条通知，产生对应学习记录与已读状态；未新增、修改或删除业务数据。"
+  ]
+}
