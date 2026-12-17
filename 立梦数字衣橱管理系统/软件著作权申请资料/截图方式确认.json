@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "使用Playwright驱动Microsoft Edge无头模式，登录后按11个功能模块实际浏览、打开弹窗、预览、旋转和生成组套，共截图22张并保存至截图目录；截图清单记录method=browser-automation。",
+  "confirmed_at": "2026-12-15T17:25:35+00:00"
+}
