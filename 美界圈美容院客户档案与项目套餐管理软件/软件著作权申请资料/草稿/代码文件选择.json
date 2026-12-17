@@ -1,0 +1,882 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.15\\美界圈美容院客户档案与项目套餐管理软件",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 3997,
+  "estimated_selected_pages": 80,
+  "estimated_all_candidate_lines": 9872,
+  "estimated_all_candidate_pages": 198,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": true,
+      "line_count": 193,
+      "material_line_count": 163,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": "应用装配与启动流程，体现静态资源托管、登录会话接入和服务生命周期。"
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/biaoqian.py",
+      "selected": false,
+      "line_count": 42,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/cika.py",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 31,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/fuwu.py",
+      "selected": false,
+      "line_count": 36,
+      "material_line_count": 26,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/fuzhi.py",
+      "selected": false,
+      "line_count": 35,
+      "material_line_count": 25,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/genjin.py",
+      "selected": true,
+      "line_count": 53,
+      "material_line_count": 39,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "跟进记录查询、新增、编辑、删除、完成标记和今日待办的接口入口。"
+    },
+    {
+      "path": "app/routers/hexiao.py",
+      "selected": true,
+      "line_count": 40,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "卡项核销、核销记录、可用卡预检和撤销核销的接口入口。"
+    },
+    {
+      "path": "app/routers/ka.py",
+      "selected": true,
+      "line_count": 76,
+      "material_line_count": 56,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "客户开卡、补次、退卡、卡项详情、可选卡和到期提醒的接口入口。"
+    },
+    {
+      "path": "app/routers/kehu.py",
+      "selected": true,
+      "line_count": 73,
+      "material_line_count": 53,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "客户档案查询、新增、编辑、删除、详情和标签关联的接口入口。"
+    },
+    {
+      "path": "app/routers/liaocheng.py",
+      "selected": false,
+      "line_count": 43,
+      "material_line_count": 31,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/login.py",
+      "selected": true,
+      "line_count": 46,
+      "material_line_count": 36,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录、登出、当前会话和修改密码的接口入口。"
+    },
+    {
+      "path": "app/routers/taocan.py",
+      "selected": false,
+      "line_count": 50,
+      "material_line_count": 36,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/xiangmu.py",
+      "selected": false,
+      "line_count": 50,
+      "material_line_count": 36,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/services/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/services/biao_qian_service.py",
+      "selected": true,
+      "line_count": 69,
+      "material_line_count": 58,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "维护客户标签的名称、颜色、重名校验和使用中删除限制。"
+    },
+    {
+      "path": "app/services/ci_ka_service.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 89,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "维护次卡产品、对应项目、次数、价格、有效期及上下架和删除规则。"
+    },
+    {
+      "path": "app/services/deng_lu_service.py",
+      "selected": true,
+      "line_count": 74,
+      "material_line_count": 69,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现账号密码登录、错误次数处理、修改密码和会话创建。"
+    },
+    {
+      "path": "app/services/fu_wu_service.py",
+      "selected": true,
+      "line_count": 79,
+      "material_line_count": 73,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现单次项目补录、服务历史查询、删除限制和最近服务。"
+    },
+    {
+      "path": "app/services/fu_zhi_service.py",
+      "selected": true,
+      "line_count": 58,
+      "material_line_count": 51,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现客户肤质体质记录的增删改查、日期和类型校验。"
+    },
+    {
+      "path": "app/services/gen_jin_service.py",
+      "selected": true,
+      "line_count": 91,
+      "material_line_count": 82,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现跟进记录维护、状态联动、下次日期校验和今日待跟进查询。"
+    },
+    {
+      "path": "app/services/he_xiao_service.py",
+      "selected": true,
+      "line_count": 248,
+      "material_line_count": 237,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现按卡项和项目核销扣次、有效期与余额校验、服务历史联动及撤销回补。"
+    },
+    {
+      "path": "app/services/ka_service.py",
+      "selected": true,
+      "line_count": 347,
+      "material_line_count": 321,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现套餐、次卡、疗程统一开卡、项目明细展开、补次、退卡、删除和到期状态。"
+    },
+    {
+      "path": "app/services/ke_hu_service.py",
+      "selected": true,
+      "line_count": 189,
+      "material_line_count": 174,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现客户档案查询、资料校验、手机号去重、关联删除限制和生日提醒。"
+    },
+    {
+      "path": "app/services/liao_cheng_service.py",
+      "selected": true,
+      "line_count": 97,
+      "material_line_count": 89,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现疗程方案、项目绑定、次数、建议周期、价格及上下架和删除规则。"
+    },
+    {
+      "path": "app/services/tao_can_service.py",
+      "selected": true,
+      "line_count": 138,
+      "material_line_count": 129,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现套餐主档与项目次数明细的联合保存、价格校验和已开卡删除限制。"
+    },
+    {
+      "path": "app/services/xiang_mu_service.py",
+      "selected": true,
+      "line_count": 110,
+      "material_line_count": 101,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现服务项目资料校验、上下架和被套餐、次卡、疗程及服务历史引用时的删除限制。"
+    },
+    {
+      "path": "app/dao/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/biao_qian_dao.py",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 95,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "标签分页、重名、使用客户数及客户标签关联的数据访问。"
+    },
+    {
+      "path": "app/dao/ci_ka_dao.py",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 110,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "次卡产品查询、保存、上下架及开卡引用统计的数据访问。"
+    },
+    {
+      "path": "app/dao/fu_wu_dao.py",
+      "selected": true,
+      "line_count": 126,
+      "material_line_count": 108,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "服务历史补录、核销关联、日期筛选、最近服务及删除的数据访问。"
+    },
+    {
+      "path": "app/dao/fu_zhi_dao.py",
+      "selected": true,
+      "line_count": 73,
+      "material_line_count": 63,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "肤质体质记录分页、保存、编辑和删除的数据访问。"
+    },
+    {
+      "path": "app/dao/gen_jin_dao.py",
+      "selected": true,
+      "line_count": 113,
+      "material_line_count": 97,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "跟进记录分页、状态更新、今日待办和下次日期的数据访问。"
+    },
+    {
+      "path": "app/dao/he_xiao_dao.py",
+      "selected": true,
+      "line_count": 111,
+      "material_line_count": 99,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "核销记录查询、保存、按卡查询和撤销删除的数据访问。"
+    },
+    {
+      "path": "app/dao/ka_dao.py",
+      "selected": true,
+      "line_count": 364,
+      "material_line_count": 317,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "客户卡项、卡内项目次数、补次、退卡、核销重复校验和到期统计的数据访问。"
+    },
+    {
+      "path": "app/dao/ke_hu_dao.py",
+      "selected": true,
+      "line_count": 225,
+      "material_line_count": 194,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "客户分页、手机号去重、关联记录检查、汇总和生日查询的数据访问。"
+    },
+    {
+      "path": "app/dao/liao_cheng_dao.py",
+      "selected": true,
+      "line_count": 129,
+      "material_line_count": 113,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "疗程方案查询、保存、上下架及开卡引用统计的数据访问。"
+    },
+    {
+      "path": "app/dao/tao_can_dao.py",
+      "selected": true,
+      "line_count": 180,
+      "material_line_count": 159,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "套餐主档与项目明细的查询、保存、替换、上下架和开卡统计。"
+    },
+    {
+      "path": "app/dao/xiang_mu_dao.py",
+      "selected": true,
+      "line_count": 149,
+      "material_line_count": 128,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "服务项目查询、保存、上下架、引用统计和上架项目选项的数据访问。"
+    },
+    {
+      "path": "app/dao/yong_hu_dao.py",
+      "selected": true,
+      "line_count": 62,
+      "material_line_count": 52,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "账号查询、密码哈希更新、错误次数和账号锁定时间的数据访问。"
+    },
+    {
+      "path": "app/models/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/biaoqian.py",
+      "selected": false,
+      "line_count": 6,
+      "material_line_count": 4,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/cika.py",
+      "selected": false,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/fuwu.py",
+      "selected": false,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/fuzhi.py",
+      "selected": false,
+      "line_count": 12,
+      "material_line_count": 10,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/genjin.py",
+      "selected": false,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/hexiao.py",
+      "selected": false,
+      "line_count": 11,
+      "material_line_count": 9,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/ka.py",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 14,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/kehu.py",
+      "selected": false,
+      "line_count": 18,
+      "material_line_count": 14,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/liaocheng.py",
+      "selected": false,
+      "line_count": 10,
+      "material_line_count": 8,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/login.py",
+      "selected": false,
+      "line_count": 11,
+      "material_line_count": 7,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/taocan.py",
+      "selected": false,
+      "line_count": 17,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/xiangmu.py",
+      "selected": false,
+      "line_count": 9,
+      "material_line_count": 7,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/biaoqian.html",
+      "selected": false,
+      "line_count": 78,
+      "material_line_count": 76,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/cika.html",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 104,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/hexiao.html",
+      "selected": false,
+      "line_count": 140,
+      "material_line_count": 137,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/index.html",
+      "selected": false,
+      "line_count": 139,
+      "material_line_count": 136,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/biaoqian.js",
+      "selected": false,
+      "line_count": 134,
+      "material_line_count": 126,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/cika.js",
+      "selected": false,
+      "line_count": 187,
+      "material_line_count": 177,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": true,
+      "line_count": 340,
+      "material_line_count": 313,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端共用导航、请求处理、登录跳转、表单取值、提示与分页逻辑，作为界面交互代表。"
+    },
+    {
+      "path": "app/static/js/hexiao.js",
+      "selected": false,
+      "line_count": 312,
+      "material_line_count": 300,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/index.js",
+      "selected": false,
+      "line_count": 150,
+      "material_line_count": 145,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/ka.js",
+      "selected": false,
+      "line_count": 372,
+      "material_line_count": 357,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/kehu.js",
+      "selected": false,
+      "line_count": 185,
+      "material_line_count": 175,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/kehu_detail.js",
+      "selected": false,
+      "line_count": 680,
+      "material_line_count": 650,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/liaocheng.js",
+      "selected": false,
+      "line_count": 191,
+      "material_line_count": 181,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/login.js",
+      "selected": true,
+      "line_count": 57,
+      "material_line_count": 52,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "登录页表单校验、提交、错误展示和已登录跳转逻辑，作为前端入口代表。"
+    },
+    {
+      "path": "app/static/js/password.js",
+      "selected": false,
+      "line_count": 37,
+      "material_line_count": 36,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/taocan.js",
+      "selected": false,
+      "line_count": 274,
+      "material_line_count": 259,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/xiangmu.js",
+      "selected": false,
+      "line_count": 173,
+      "material_line_count": 164,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/ka.html",
+      "selected": false,
+      "line_count": 172,
+      "material_line_count": 168,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/kehu.html",
+      "selected": false,
+      "line_count": 149,
+      "material_line_count": 147,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/kehu_detail.html",
+      "selected": false,
+      "line_count": 430,
+      "material_line_count": 420,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/liaocheng.html",
+      "selected": false,
+      "line_count": 106,
+      "material_line_count": 104,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/login.html",
+      "selected": false,
+      "line_count": 49,
+      "material_line_count": 49,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/password.html",
+      "selected": false,
+      "line_count": 46,
+      "material_line_count": 46,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/taocan.html",
+      "selected": false,
+      "line_count": 121,
+      "material_line_count": 118,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/xiangmu.html",
+      "selected": false,
+      "line_count": 122,
+      "material_line_count": 120,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/css/style.css",
+      "selected": false,
+      "line_count": 1095,
+      "material_line_count": 927,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 92,
+      "material_line_count": 67,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "登录会话、失败计数、锁定判断和当前用户校验的基础实现。"
+    },
+    {
+      "path": "app/config.py",
+      "selected": true,
+      "line_count": 66,
+      "material_line_count": 46,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "业务可选值、错误锁定参数、分页上限和运行目录配置。"
+    },
+    {
+      "path": "app/db.py",
+      "selected": true,
+      "line_count": 85,
+      "material_line_count": 61,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "数据库连接、建表初始化、初始数据和分页参数处理的基础实现。"
+    },
+    {
+      "path": "app/utils.py",
+      "selected": true,
+      "line_count": 102,
+      "material_line_count": 73,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "密码摘要、手机号与日期校验、年龄计算和月份递增等公共算法。"
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 191,
+      "material_line_count": 163,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 204,
+      "material_line_count": 175,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认代码抽取范围：去掉 schema.sql，保留其余36个文件；后端有效代码3632行、前端365行，预计80页。",
+  "confirmed_at": "2026-12-15T09:22:31+00:00"
+}

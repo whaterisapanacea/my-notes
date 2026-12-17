@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用Python Playwright驱动Chromium无头浏览器，按12个功能模块截取24幅真实页面与操作状态截图；页面只截主内容区，弹窗只截弹窗。",
+  "confirmed_at": "2026-12-15T09:44:58+00:00"
+}

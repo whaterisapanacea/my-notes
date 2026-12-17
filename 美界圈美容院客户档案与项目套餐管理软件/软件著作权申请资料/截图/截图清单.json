@@ -1,0 +1,260 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "base_url": "http://127.0.0.1:8090",
+  "captured_at": "2026-12-15T17:39:45+08:00",
+  "updated_at": "2026-12-17T14:25:00+08:00",
+  "update_note": "登录按钮文字由“登 录”改为“登录”后，重新截取图 7-1 与图 7-2；其余截图未改动。",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "screenshots": [
+    {
+      "module": "登录与会话",
+      "figure": "图 7-1",
+      "name": "登录与会话-登录页.png",
+      "route": "/login.html",
+      "url": "http://127.0.0.1:8090/login.html",
+      "path": "软件著作权申请资料\\截图\\登录与会话-登录页.png",
+      "capture": "element:.login-card",
+      "caption": "登录页的账号、密码输入框与“登录”按钮。"
+    },
+    {
+      "module": "登录与会话",
+      "figure": "图 7-2",
+      "name": "登录与会话-错误提示.png",
+      "route": "/login.html",
+      "url": "http://127.0.0.1:8090/login.html",
+      "path": "软件著作权申请资料\\截图\\登录与会话-错误提示.png",
+      "capture": "element:.login-card",
+      "caption": "输入错误密码后，登录按钮下方显示失败原因与剩余尝试次数。"
+    },
+    {
+      "module": "工作台",
+      "figure": "图 7-3",
+      "name": "工作台-页面.png",
+      "route": "/index.html",
+      "url": "http://127.0.0.1:8090/index.html",
+      "path": "软件著作权申请资料\\截图\\工作台-页面.png",
+      "capture": "element:.page",
+      "caption": "工作台中的今日待跟进、到期卡、生日、最近服务和常用入口。"
+    },
+    {
+      "module": "工作台",
+      "figure": "图 7-4",
+      "name": "工作台-今日待跟进.png",
+      "route": "/index.html",
+      "url": "http://127.0.0.1:8090/index.html",
+      "path": "软件著作权申请资料\\截图\\工作台-今日待跟进.png",
+      "capture": "element:.page > .card:first",
+      "caption": "“今日待跟进”表格显示客户、手机号、上次跟进内容、应跟进日期和“去跟进”。"
+    },
+    {
+      "module": "客户档案",
+      "figure": "图 7-5",
+      "name": "客户档案-列表.png",
+      "route": "/kehu.html",
+      "url": "http://127.0.0.1:8090/kehu.html",
+      "path": "软件著作权申请资料\\截图\\客户档案-列表.png",
+      "capture": "element:.page",
+      "caption": "客户档案的查询条件、客户列表、标签、状态和分页区域。"
+    },
+    {
+      "module": "客户档案",
+      "figure": "图 7-6",
+      "name": "客户档案-查询结果.png",
+      "route": "/kehu.html",
+      "url": "http://127.0.0.1:8090/kehu.html",
+      "path": "软件著作权申请资料\\截图\\客户档案-查询结果.png",
+      "capture": "element:.page",
+      "caption": "按姓名查询后，列表只保留匹配客户并更新总数。"
+    },
+    {
+      "module": "客户详情",
+      "figure": "图 7-7",
+      "name": "客户详情-总览.png",
+      "route": "/kehu_detail.html?id=1",
+      "url": "http://127.0.0.1:8090/kehu_detail.html?id=1",
+      "path": "软件著作权申请资料\\截图\\客户详情-总览.png",
+      "capture": "element:.page",
+      "caption": "客户详情顶部的资料汇总、档案提醒、标签与业务页签。"
+    },
+    {
+      "module": "客户详情",
+      "figure": "图 7-8",
+      "name": "客户详情-跟进记录.png",
+      "route": "/kehu_detail.html?id=1",
+      "url": "http://127.0.0.1:8090/kehu_detail.html?id=1",
+      "path": "软件著作权申请资料\\截图\\客户详情-跟进记录.png",
+      "capture": "element:.page > .card:nth(2)",
+      "caption": "“跟进记录”页签中的记录列表、状态以及编辑、删除、标记已跟进操作。"
+    },
+    {
+      "module": "标签管理",
+      "figure": "图 7-9",
+      "name": "标签管理-列表.png",
+      "route": "/biaoqian.html",
+      "url": "http://127.0.0.1:8090/biaoqian.html",
+      "path": "软件著作权申请资料\\截图\\标签管理-列表.png",
+      "capture": "element:.page .card",
+      "caption": "标签管理的查询区、标签颜色、使用客户数和操作列。"
+    },
+    {
+      "module": "标签管理",
+      "figure": "图 7-10",
+      "name": "标签管理-编辑弹窗.png",
+      "route": "/biaoqian.html",
+      "url": "http://127.0.0.1:8090/biaoqian.html",
+      "path": "软件著作权申请资料\\截图\\标签管理-编辑弹窗.png",
+      "capture": "element:#biaoqian-modal .modal",
+      "caption": "编辑标签时显示的标签名称输入框与标签颜色选择器。"
+    },
+    {
+      "module": "服务项目",
+      "figure": "图 7-11",
+      "name": "服务项目-列表.png",
+      "route": "/xiangmu.html",
+      "url": "http://127.0.0.1:8090/xiangmu.html",
+      "path": "软件著作权申请资料\\截图\\服务项目-列表.png",
+      "capture": "element:.page .card",
+      "caption": "服务项目的名称、分类、价格、时长、状态和上下架操作。"
+    },
+    {
+      "module": "服务项目",
+      "figure": "图 7-12",
+      "name": "服务项目-新增弹窗.png",
+      "route": "/xiangmu.html",
+      "url": "http://127.0.0.1:8090/xiangmu.html",
+      "path": "软件著作权申请资料\\截图\\服务项目-新增弹窗.png",
+      "capture": "element:#xiangmu-modal .modal",
+      "caption": "新增项目弹窗中的名称、分类、价格、时长和简介输入项。"
+    },
+    {
+      "module": "套餐管理",
+      "figure": "图 7-13",
+      "name": "套餐管理-列表.png",
+      "route": "/taocan.html",
+      "url": "http://127.0.0.1:8090/taocan.html",
+      "path": "软件著作权申请资料\\截图\\套餐管理-列表.png",
+      "capture": "element:.page .card",
+      "caption": "套餐管理的门市价、优惠价、有效期、包含项目数、已开卡和状态。"
+    },
+    {
+      "module": "套餐管理",
+      "figure": "图 7-14",
+      "name": "套餐管理-详情弹窗.png",
+      "route": "/taocan.html",
+      "url": "http://127.0.0.1:8090/taocan.html",
+      "path": "软件著作权申请资料\\截图\\套餐管理-详情弹窗.png",
+      "capture": "element:#taocan-detail-modal .modal",
+      "caption": "套餐详情弹窗中显示的价格、有效期和包含项目次数。"
+    },
+    {
+      "module": "次卡管理",
+      "figure": "图 7-15",
+      "name": "次卡管理-列表.png",
+      "route": "/cika.html",
+      "url": "http://127.0.0.1:8090/cika.html",
+      "path": "软件著作权申请资料\\截图\\次卡管理-列表.png",
+      "capture": "element:.page .card",
+      "caption": "次卡管理的对应项目、总次数、价格、有效期和已开卡列表。"
+    },
+    {
+      "module": "次卡管理",
+      "figure": "图 7-16",
+      "name": "次卡管理-编辑弹窗.png",
+      "route": "/cika.html",
+      "url": "http://127.0.0.1:8090/cika.html",
+      "path": "软件著作权申请资料\\截图\\次卡管理-编辑弹窗.png",
+      "capture": "element:#cika-modal .modal",
+      "caption": "编辑次卡时显示的对应项目、总次数、价格与有效期。"
+    },
+    {
+      "module": "疗程方案",
+      "figure": "图 7-17",
+      "name": "疗程方案-列表.png",
+      "route": "/liaocheng.html",
+      "url": "http://127.0.0.1:8090/liaocheng.html",
+      "path": "软件著作权申请资料\\截图\\疗程方案-列表.png",
+      "capture": "element:.page .card",
+      "caption": "疗程方案的对应项目、疗程次数、建议周期、价格和已开卡列表。"
+    },
+    {
+      "module": "疗程方案",
+      "figure": "图 7-18",
+      "name": "疗程方案-编辑弹窗.png",
+      "route": "/liaocheng.html",
+      "url": "http://127.0.0.1:8090/liaocheng.html",
+      "path": "软件著作权申请资料\\截图\\疗程方案-编辑弹窗.png",
+      "capture": "element:#liaocheng-modal .modal",
+      "caption": "编辑疗程方案时显示的项目、次数、建议周期和价格。"
+    },
+    {
+      "module": "客户卡项",
+      "figure": "图 7-19",
+      "name": "客户卡项-列表.png",
+      "route": "/ka.html",
+      "url": "http://127.0.0.1:8090/ka.html",
+      "path": "软件著作权申请资料\\截图\\客户卡项-列表.png",
+      "capture": "element:.page .card",
+      "caption": "客户卡项页面的客户、卡名称、剩余次数、有效期、实收和状态。"
+    },
+    {
+      "module": "客户卡项",
+      "figure": "图 7-20",
+      "name": "客户卡项-详情弹窗.png",
+      "route": "/ka.html",
+      "url": "http://127.0.0.1:8090/ka.html",
+      "path": "软件著作权申请资料\\截图\\客户卡项-详情弹窗.png",
+      "capture": "element:#ka-detail-modal .modal",
+      "caption": "卡项详情中的项目剩余、有效期、状态和核销历史。"
+    },
+    {
+      "module": "卡项核销",
+      "figure": "图 7-21",
+      "name": "卡项核销-页面.png",
+      "route": "/hexiao.html",
+      "url": "http://127.0.0.1:8090/hexiao.html",
+      "path": "软件著作权申请资料\\截图\\卡项核销-页面.png",
+      "capture": "element:.page",
+      "caption": "卡项核销页面的客户选择、可用卡卡片和核销记录区域。"
+    },
+    {
+      "module": "卡项核销",
+      "figure": "图 7-22",
+      "name": "卡项核销-核销弹窗.png",
+      "route": "/hexiao.html",
+      "url": "http://127.0.0.1:8090/hexiao.html",
+      "path": "软件著作权申请资料\\截图\\卡项核销-核销弹窗.png",
+      "capture": "element:#hexiao-modal .modal",
+      "caption": "核销弹窗中的卡项信息、项目选择、次数、日期、美容师和确认核销按钮。"
+    },
+    {
+      "module": "修改密码与退出",
+      "figure": "图 7-23",
+      "name": "修改密码-页面.png",
+      "route": "/password.html",
+      "url": "http://127.0.0.1:8090/password.html",
+      "path": "软件著作权申请资料\\截图\\修改密码-页面.png",
+      "capture": "element:.page .card",
+      "caption": "“修改登录密码”页面的原密码、新密码、确认新密码和保存按钮。"
+    },
+    {
+      "module": "修改密码与退出",
+      "figure": "图 7-24",
+      "name": "修改密码-错误提示.png",
+      "route": "/password.html",
+      "url": "http://127.0.0.1:8090/password.html",
+      "path": "软件著作权申请资料\\截图\\修改密码-错误提示.png",
+      "capture": "element:.main with topbar hidden for capture",
+      "caption": "输入错误原密码后，页面顶部提示原密码不对，修改密码表单保持可见。"
+    }
+  ],
+  "data_effects": [
+    "登录页展示一次错误密码，产生失败计数；随后正确登录成功会清空失败计数。",
+    "修改密码页仅提交一次错误原密码，用于展示提示；密码未发生变更。",
+    "其余页面只执行查询、切换页签和打开弹窗，未保存、删除或核销任何业务数据。"
+  ],
+  "errors": []
+}
