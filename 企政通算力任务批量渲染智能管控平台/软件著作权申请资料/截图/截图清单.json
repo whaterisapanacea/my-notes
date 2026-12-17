@@ -1,0 +1,186 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "screenshots": [
+    {
+      "route": "/login.html",
+      "url": "http://127.0.0.1:8600/login.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-01-登录页.png",
+      "description": "登录页整体布局",
+      "capture": "element:.login-shell",
+      "figure": "图 7-1",
+      "caption": "图 7-1 登录页整体布局，包含账号、密码输入框和“进入平台”按钮"
+    },
+    {
+      "route": "/index.html",
+      "url": "http://127.0.0.1:8600/index.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-02-登录成功.png",
+      "description": "登录成功进入平台总览，侧边栏显示当前登录人",
+      "capture": "viewport",
+      "figure": "图 7-2",
+      "caption": "图 7-2 登录成功后进入平台总览，侧边栏显示当前登录人"
+    },
+    {
+      "route": "/index.html",
+      "url": "http://127.0.0.1:8600/index.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-03-平台总览.png",
+      "description": "平台总览整体页面",
+      "capture": "content-clip",
+      "figure": "图 7-3",
+      "caption": "图 7-3 平台总览整体页面，包含统计卡片、算力水位和各数据面板"
+    },
+    {
+      "route": "/index.html",
+      "url": "http://127.0.0.1:8600/index.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-04-水位一小时.png",
+      "description": "切换到 1 小时区间的算力水位曲线",
+      "capture": "content-clip",
+      "figure": "图 7-4",
+      "caption": "图 7-4 切换到“1 小时”区间后的算力水位曲线与顶部提示条"
+    },
+    {
+      "route": "/batch.html",
+      "url": "http://127.0.0.1:8600/batch.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-05-提交批次弹窗.png",
+      "description": "提交渲染批次弹窗",
+      "capture": "element:#batch-modal .modal",
+      "figure": "图 7-5",
+      "caption": "图 7-5 “提交渲染批次”弹窗，包含批次备注、任务明细表和“提交批次”按钮"
+    },
+    {
+      "route": "/batch.html",
+      "url": "http://127.0.0.1:8600/batch.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-06-提交成功.png",
+      "description": "批次提交成功后的记录列表与提示",
+      "capture": "content+topbar-clip",
+      "figure": "图 7-6",
+      "caption": "图 7-6 提交成功后的批次记录列表与成功提示"
+    },
+    {
+      "route": "/queue.html",
+      "url": "http://127.0.0.1:8600/queue.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-07-渲染队列.png",
+      "description": "渲染队列页面整体",
+      "capture": "content-clip",
+      "figure": "图 7-7",
+      "caption": "图 7-7 渲染队列页面整体，包含状态条、筛选区和排队任务列表"
+    },
+    {
+      "route": "/queue.html",
+      "url": "http://127.0.0.1:8600/queue.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-08-队列暂停.png",
+      "description": "暂停队列后的说明横幅与恢复队列按钮",
+      "capture": "content-clip",
+      "figure": "图 7-8",
+      "caption": "图 7-8 暂停队列后的说明横幅与“恢复队列”按钮"
+    },
+    {
+      "route": "/task.html",
+      "url": "http://127.0.0.1:8600/task.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-09-任务监控.png",
+      "description": "任务监控列表与运行中的任务",
+      "capture": "content-clip",
+      "figure": "图 7-9",
+      "caption": "图 7-9 任务监控列表，包含筛选条件、任务状态和进度条"
+    },
+    {
+      "route": "/task.html",
+      "url": "http://127.0.0.1:8600/task.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-10-任务详情抽屉.png",
+      "description": "任务详情抽屉中的进度日志、回传文件与操作按钮",
+      "capture": "drawer-clip",
+      "figure": "图 7-10",
+      "caption": "图 7-10 任务详情抽屉中的进度日志、回传文件和操作按钮"
+    },
+    {
+      "route": "/node.html",
+      "url": "http://127.0.0.1:8600/node.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-11-算力节点.png",
+      "description": "算力节点列表",
+      "capture": "content-clip",
+      "figure": "图 7-11",
+      "caption": "图 7-11 算力节点列表，包含槽位占用、健康状态和操作按钮"
+    },
+    {
+      "route": "/node.html",
+      "url": "http://127.0.0.1:8600/node.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-12-抢占策略.png",
+      "description": "抢占策略页签",
+      "capture": "content-clip",
+      "figure": "图 7-12",
+      "caption": "图 7-12 “抢占策略”页签中的开关、阈值和保护媒体类型"
+    },
+    {
+      "route": "/node.html",
+      "url": "http://127.0.0.1:8600/node.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-13-节点维护.png",
+      "description": "节点进入维护后的中断提示和状态变化",
+      "capture": "content+topbar-clip",
+      "figure": "图 7-13",
+      "caption": "图 7-13 节点进入维护后的中断提示和状态变化"
+    },
+    {
+      "route": "/file.html",
+      "url": "http://127.0.0.1:8600/file.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-14-回传文件.png",
+      "description": "回传文件列表",
+      "capture": "content-clip",
+      "figure": "图 7-14",
+      "caption": "图 7-14 回传文件列表，包含校验值、文件大小和操作按钮"
+    },
+    {
+      "route": "/file.html",
+      "url": "http://127.0.0.1:8600/file.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-15-全部校验.png",
+      "description": "全部校验完成后的结果提示",
+      "capture": "content+topbar-clip",
+      "figure": "图 7-15",
+      "caption": "图 7-15 全部校验完成后的结果提示"
+    },
+    {
+      "route": "/file.html",
+      "url": "http://127.0.0.1:8600/file.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-16-清理残留确认.png",
+      "description": "清理残留文件的确认提示",
+      "capture": "element:.confirm-mask .modal",
+      "figure": "图 7-16",
+      "caption": "图 7-16 清理残留文件的确认提示"
+    },
+    {
+      "route": "/retry.html",
+      "url": "http://127.0.0.1:8600/retry.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-17-失败重试.png",
+      "description": "失败重试策略与重试记录",
+      "capture": "content-clip",
+      "figure": "图 7-17",
+      "caption": "图 7-17 失败重试策略面板和重试记录列表"
+    },
+    {
+      "route": "/retry.html",
+      "url": "http://127.0.0.1:8600/retry.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-18-重试策略保存.png",
+      "description": "保存重试策略后的提示与上次保存时间",
+      "capture": "content+topbar-clip",
+      "figure": "图 7-18",
+      "caption": "图 7-18 保存策略后的成功提示和“上次保存”时间"
+    },
+    {
+      "route": "/log.html",
+      "url": "http://127.0.0.1:8600/log.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-19-操作日志.png",
+      "description": "操作日志列表",
+      "capture": "content-clip",
+      "figure": "图 7-19",
+      "caption": "图 7-19 操作日志列表，包含动作筛选、操作人和日期条件"
+    },
+    {
+      "route": "/log.html",
+      "url": "http://127.0.0.1:8600/log.html",
+      "path": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台\\软件著作权申请资料\\截图\\图7-20-清理旧日志.png",
+      "description": "清理旧日志后的提示和记录条数",
+      "capture": "content+topbar-clip",
+      "figure": "图 7-20",
+      "caption": "图 7-20 清理旧日志后的提示和记录条数变化"
+    }
+  ]
+}

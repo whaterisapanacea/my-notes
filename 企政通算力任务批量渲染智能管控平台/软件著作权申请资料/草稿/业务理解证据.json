@@ -1,0 +1,72 @@
+{
+  "software_name": "企政通算力任务批量渲染智能管控平台",
+  "project_root": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 33,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "企政通算力任务批量渲染智能管控平台",
+    "software_name_candidate": "企政通算力任务批量渲染智能管控平台",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "audit service",
+      "auth service",
+      "batch service",
+      "file check service",
+      "file service",
+      "metric service",
+      "node alloc",
+      "node service",
+      "preempt service",
+      "progress service",
+      "queue service",
+      "result service",
+      "retry service",
+      "stats service",
+      "task service",
+      "validators",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [],
+    "component_files": [],
+    "api_files": [
+      "app/services/audit_service.py",
+      "app/services/auth_service.py",
+      "app/services/batch_service.py",
+      "app/services/file_check_service.py",
+      "app/services/file_service.py",
+      "app/services/metric_service.py",
+      "app/services/node_alloc.py",
+      "app/services/node_service.py",
+      "app/services/preempt_service.py",
+      "app/services/progress_service.py",
+      "app/services/queue_service.py",
+      "app/services/result_service.py",
+      "app/services/retry_service.py",
+      "app/services/stats_service.py",
+      "app/services/task_service.py",
+      "app/services/validators.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

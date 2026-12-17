@@ -1,0 +1,5 @@
+{
+  "markdown_confirmed": true,
+  "confirmation_note": "用户确认 Markdown 草稿可进入正式 Word/PDF 生成。硬性要求：代码鉴别材料 Word 与 PDF 只包含 .py/.js 源码，不得出现 schema.sql、data.sql、*.db、*.sqlite、*.sqlite3 或 data 目录下的文件；如混入须剔除并重新抽取，仍保持前30页+后30页共60页。申请表正式 Word 只保留申请表字段与必要说明，不含字段填写口径、项目分析摘要、待确认字段、STOP_FOR_USER，不得出现项目绝对路径、数据库文件路径或连接串。著作权人张三（自然人，中国）；证件类型、证件号、省市、商标注册证待用户补充；商标名称保持企政通。",
+  "confirmed_at": "2026-12-16T14:11:25+00:00"
+}

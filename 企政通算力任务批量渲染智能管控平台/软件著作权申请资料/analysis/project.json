@@ -1,0 +1,152 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.16\\企政通算力任务批量渲染智能管控平台",
+  "project_name": "企政通算力任务批量渲染智能管控平台",
+  "software_name_candidate": "企政通算力任务批量渲染智能管控平台",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 75,
+    "line_count": 11535,
+    "total_file_count": 75,
+    "total_line_count": 11535,
+    "code_line_count": 10055,
+    "removed_line_count": 1480,
+    "ignored_file_count": 1,
+    "ignored_code_line_count": 5,
+    "ignored_files": [
+      "run.py"
+    ],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 9,
+      ".js": 10,
+      ".py": 53,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 17,
+      "model": 15,
+      "route": 11,
+      "source": 31,
+      "style": 1
+    },
+    "categorized_files": {
+      "route": [
+        "app/routers/audit_router.py",
+        "app/routers/auth_router.py",
+        "app/routers/batch_router.py",
+        "app/routers/file_router.py",
+        "app/routers/node_router.py",
+        "app/routers/preempt_router.py",
+        "app/routers/queue_router.py",
+        "app/routers/retry_router.py",
+        "app/routers/stats_router.py",
+        "app/routers/system_router.py",
+        "app/routers/task_router.py"
+      ],
+      "api": [
+        "app/services/audit_service.py",
+        "app/services/auth_service.py",
+        "app/services/batch_service.py",
+        "app/services/file_check_service.py",
+        "app/services/file_service.py",
+        "app/services/metric_service.py",
+        "app/services/node_alloc.py",
+        "app/services/node_service.py",
+        "app/services/preempt_service.py",
+        "app/services/progress_service.py",
+        "app/services/queue_service.py",
+        "app/services/result_service.py",
+        "app/services/retry_service.py",
+        "app/services/stats_service.py",
+        "app/services/task_service.py",
+        "app/services/validators.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/audit_dao.py",
+        "app/dao/batch_dao.py",
+        "app/dao/common.py",
+        "app/dao/config_dao.py",
+        "app/dao/file_dao.py",
+        "app/dao/log_dao.py",
+        "app/dao/metric_dao.py",
+        "app/dao/node_dao.py",
+        "app/dao/preempt_dao.py",
+        "app/dao/retry_dao.py",
+        "app/dao/task_dao.py",
+        "app/dao/user_dao.py",
+        "app/dao/__init__.py",
+        "app/models/inputs.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/app.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/auth.py",
+        "app/config.py",
+        "app/constants.py",
+        "app/db.py",
+        "app/engine.py",
+        "app/fs_util.py",
+        "app/main.py",
+        "app/runtime.py",
+        "app/__init__.py",
+        "app/routers/__init__.py",
+        "app/static/batch.html",
+        "app/static/file.html",
+        "app/static/index.html",
+        "app/static/log.html",
+        "app/static/login.html",
+        "app/static/node.html",
+        "app/static/queue.html",
+        "app/static/retry.html",
+        "app/static/task.html",
+        "app/static/js/batch.js",
+        "app/static/js/common.js",
+        "app/static/js/file.js",
+        "app/static/js/index.js",
+        "app/static/js/log.js",
+        "app/static/js/login.js",
+        "app/static/js/node.js",
+        "app/static/js/queue.js",
+        "app/static/js/retry.js",
+        "app/static/js/task.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 企政通算力任务批量渲染智能管控平台\n面向动画与短视频制作团队的单机版渲染管控平台。批量提交渲染任务后，平台按优先级把任务\n派发到 GPU / CPU 算力节点，实时推进进度，结果包自动回传并校验，失败任务按策略自动重试。\n## 运行环境\n- Windows 10 / 11\n- Python 3.10 及以上（开发与测试使用 3.12）\n- 无需安装数据库，数据保存在项目根 `data/app.db`（SQLite，首次启动自动建库）\n## 启动方式\n双击 `start.bat`。脚本会检查 Python、安装依赖、启动服务，并自动打开浏览器；\n端口默认从 8080 开始，被占用时自动顺延，不会结束占用端口的进程。\n也可以手动启动：\n```bat\npython -m pip install -r requirements.txt\npython -m uvicorn app.main:app --host 127.0.0.1 --port 8080\n```\n`python run.py` 与双击 exe 的效果一致：自行挑选空闲端口、启动服务、打开浏览器。\n## 初始账号\n| 账号 | 密码 |\n| --- | --- |\n| admin | admin123 |\n## 功能一栏\n| 页面 | 能做什么 |\n| --- | --- |\n| 平台总览 | 任务总数、渲染中、排队、今日完成、失败数、节点在线情况，算力水位曲线与阻塞提示，以及最近操作 |\n| 任务提交 | 一次最多 50 条明细，逐行校验媒体类型、分辨率、帧数、时长、输出格式与优先级 |\n| 渲染队列 | 按优先级排序，人工上移下移，暂停 / 恢复队列，手动触发一轮调度 |\n| 任务监控 | 按状态、媒体类型、优先级、批次、日期筛选，抽屉里看进度日志与结果包 |\n| 算力节点 | 维护 GPU / CPU 节点、并行槽位与算力评分，切维护会自动中断节点上的任务 |\n| 回传文件 | 下载结果包、重算 SHA256 校验、扫描并清理结果目录里的残留文件 |\n| 失败重试 | 配置自动重试次数与间隔，查看每次重试的落点 |\n| 操作日志 | 记录提交、取消、重试、节点、队列、策略、文件等人工操作，可按动作与日期筛选 |\n## 目录结构\n```\napp/\n├── main.py              # FastAPI 入口、页面白名单、端口顺延、桌面启动\n├── engine.py            # 调度线程：派发、推进进度、抢占、失败重试、结果回传\n├── config.py            # 路径、端口、状态与策略默认值\n├── constants.py         # 状态文字、媒体类型、字段上下限\n├── db.py                # SQLite 连接与初始化\n├── auth.py              # 会话与登录校验\n├── fs_util.py           # 结果目录下的文件读写\n├── models/              # 请求体模型\n├── dao/                 # SQL 访问\n├── services/            # 业务校验与流程编排\n├── routers/             # 接口路由\n└── static/              # 原生页面、样式与脚本",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "audit service",
+    "auth service",
+    "batch service",
+    "file check service",
+    "file service",
+    "metric service",
+    "node alloc",
+    "node service",
+    "preempt service",
+    "progress service",
+    "queue service",
+    "result service",
+    "retry service",
+    "stats service",
+    "task service",
+    "validators",
+    "init"
+  ]
+}

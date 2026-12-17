@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用 Playwright 驱动 Chromium 启动本地服务并逐页截图：登录后依次截取登录页、平台总览、任务提交弹窗与提交成功、渲染队列与暂停横幅、任务监控与详情抽屉、算力节点列表、抢占策略、节点维护提示、回传文件列表、全部校验、清理残留确认、失败重试、重试策略保存、操作日志与清理旧日志，共 20 张，按图 7-1 至图 7-20 编号。",
+  "confirmed_at": "2026-12-16T13:06:24+00:00"
+}
