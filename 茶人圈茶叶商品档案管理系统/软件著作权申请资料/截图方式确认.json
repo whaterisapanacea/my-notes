@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "使用Playwright+Microsoft Edge在本机真实运行系统上截图，共18张；独立数据库初始20条演示档案，未发现UI测试或导入测试残留。",
+  "confirmed_at": "2026-12-15T12:22:14+00:00"
+}

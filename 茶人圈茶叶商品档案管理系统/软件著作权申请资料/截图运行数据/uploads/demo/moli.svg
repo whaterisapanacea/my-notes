@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <rect width="160" height="120" fill="#9bb289"/>
+  <g transform="translate(45 68)">
+    <ellipse cx="12" cy="6" rx="9" ry="15" fill="#dfe8c4" transform="rotate(35 12 6)"/>
+    <ellipse cx="2" cy="0" rx="7" ry="13" fill="#cfe0ac" transform="rotate(-28 2 0)"/>
+    <ellipse cx="-14" cy="4" rx="6" ry="11" fill="#dfe8c4" transform="rotate(-62 -14 4)"/>
+    <path d="M-4 -34 L1 12 L-8 14 Z" fill="#48693f"/>
+  </g>
+  <path d="M52 88 Q80 74 108 88 L103 97 Q80 86 57 97 Z" fill="#f3ece0" stroke="#8a7a5f"/>
+  <ellipse cx="80" cy="88" rx="30" ry="7" fill="#e5d9c2" stroke="#8a7a5f"/>
+  <text x="80" y="42" text-anchor="middle" font-size="15" font-family="KaiTi, SimKai, serif"
+        fill="#ffffff">茉莉花茶</text>
+</svg>

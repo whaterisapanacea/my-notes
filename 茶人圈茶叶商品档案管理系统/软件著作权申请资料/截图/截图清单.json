@@ -1,0 +1,254 @@
+{
+  "status": "ok",
+  "method": "browser-automation",
+  "software_name": "茶人圈茶叶商品档案管理系统",
+  "version": "V1.0",
+  "base_url": "http://127.0.0.1:8080",
+  "browser": "Microsoft Edge (Playwright chromium channel=msedge, headless=True)",
+  "viewport": {
+    "width": 1440,
+    "height": 1300
+  },
+  "runtime_data": {
+    "data_dir": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图运行数据\\data",
+    "upload_dir": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\uploads",
+    "isolated_database": true,
+    "reason": "截图涉及新增、批量归档和备份操作，使用独立数据库避免污染项目默认数据。"
+  },
+  "initial_data": {
+    "total": 20,
+    "on_sale": 19,
+    "archived": 1,
+    "checked_before_capture": true,
+    "forbidden_terms_absent": [
+      "UI测试",
+      "导入测试"
+    ]
+  },
+  "side_effects": [
+    "新增临时档案“狮峰龙井”，仅用于新增成功截图。",
+    "批量归档2条临时运行数据，仅用于归档结果截图。",
+    "执行CSV导入检查，未正式导入，不改变档案数据。",
+    "下载当前条件导出CSV至截图运行数据目录。",
+    "在关于系统执行一次立即备份，生成manual-时间戳.db。"
+  ],
+  "screenshots": [
+    {
+      "module": "登录与会话管理",
+      "figure": "图 7-1",
+      "title": "登录页整体",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\01-登录页整体.png",
+      "relative_path": "截图/01-登录页整体.png",
+      "purpose": "展示登录页品牌区、账号密码、7 天内免登录和登录按钮。",
+      "capture": "element:.login-wrap",
+      "width": 400,
+      "height": 540,
+      "sha256": "1a4c0ef269160399019d486d17ef86ea59d035c78b64fd8efe65844302568849"
+    },
+    {
+      "module": "登录与会话管理",
+      "figure": "图 7-2",
+      "title": "用户菜单",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\02-用户菜单.png",
+      "relative_path": "截图/02-用户菜单.png",
+      "purpose": "展示当前用户、修改密码、关于系统、关闭服务和退出登录菜单。",
+      "capture": "viewport-clip:user-box+user-menu;deviceScaleFactor=3",
+      "width": 426,
+      "height": 603,
+      "sha256": "9f81fc6320a79cc08099267b5bcd986a54da3a2f6a021793697b92bd2dbbd7af"
+    },
+    {
+      "module": "档案检索与列表",
+      "figure": "图 7-3",
+      "title": "档案列表整体",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\03-档案列表整体.png",
+      "relative_path": "截图/03-档案列表整体.png",
+      "purpose": "展示检索区、状态页签、档案表格和分页工具栏。",
+      "capture": "element:.container+topbar-hidden",
+      "width": 1320,
+      "height": 1155,
+      "sha256": "10cf667dd46236a767dd25bec4614bee62223a751d1415e47ca000479e283906"
+    },
+    {
+      "module": "档案检索与列表",
+      "figure": "图 7-4",
+      "title": "关键词检索结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\04-关键词检索结果.png",
+      "relative_path": "截图/04-关键词检索结果.png",
+      "purpose": "展示关键词“龙井”对应的当前筛选说明和命中档案。",
+      "capture": "element:.container+topbar-hidden",
+      "width": 1320,
+      "height": 760,
+      "sha256": "8b6372faa1e948fe99586f1a86bb81bb4f5db5b80c6dd3eaa867c10a951f168f"
+    },
+    {
+      "module": "新增与编辑档案",
+      "figure": "图 7-5",
+      "title": "新增档案弹窗",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\05-新增档案弹窗.png",
+      "relative_path": "截图/05-新增档案弹窗.png",
+      "purpose": "展示档案字段、品类香型字典、图片选择和保存按钮。",
+      "capture": "element:.modal",
+      "width": 600,
+      "height": 685,
+      "sha256": "3f1ee95ab0022743d82f0bc34a4cef565921d9caf97191bccc2be2fdb6740d7b"
+    },
+    {
+      "module": "新增与编辑档案",
+      "figure": "图 7-6",
+      "title": "新增成功结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\06-新增成功结果.png",
+      "relative_path": "截图/06-新增成功结果.png",
+      "purpose": "展示档案保存成功提示和新增记录进入列表。",
+      "capture": "viewport-clip:container+toast",
+      "width": 1372,
+      "height": 1162,
+      "sha256": "f94ba8a9ab3ac845201727fc041c3a470eac55e5f9ca21b69d8a94ab8935cc5e"
+    },
+    {
+      "module": "档案详情",
+      "figure": "图 7-7",
+      "title": "档案详情",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\07-档案详情.png",
+      "relative_path": "截图/07-档案详情.png",
+      "purpose": "展示产品图片、完整字段、同品类档案和关闭按钮。",
+      "capture": "element:.modal",
+      "width": 780,
+      "height": 792,
+      "sha256": "00a13d5fcea9b062b367a6c4c8cd98c99736d33f0c4dddf56cd24cf477e24500"
+    },
+    {
+      "module": "档案详情",
+      "figure": "图 7-8",
+      "title": "同品类切换结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\08-详情切换结果.png",
+      "relative_path": "截图/08-详情切换结果.png",
+      "purpose": "展示从同品类档案切换到另一条完整档案。",
+      "capture": "element:.modal",
+      "width": 780,
+      "height": 648,
+      "sha256": "94c173b8a6854807fec8f60c023340da77f85b81c31647bcd5285b787114f3bf"
+    },
+    {
+      "module": "归档、恢复与删除",
+      "figure": "图 7-9",
+      "title": "批量选择状态",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\09-批量选择状态.png",
+      "relative_path": "截图/09-批量选择状态.png",
+      "purpose": "展示勾选两条档案后的已选提示和批量操作按钮。",
+      "capture": "element:.container+topbar-hidden",
+      "width": 1320,
+      "height": 1155,
+      "sha256": "9fdcfd646eb0e8ebac48b644a53fe0da7be23aa8a23b857d1a29dd3ad9264df7"
+    },
+    {
+      "module": "归档、恢复与删除",
+      "figure": "图 7-10",
+      "title": "批量归档结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\10-批量归档结果.png",
+      "relative_path": "截图/10-批量归档结果.png",
+      "purpose": "展示批量归档成功提示和已归档页签中的记录。",
+      "capture": "viewport-clip:container+toast",
+      "width": 1372,
+      "height": 767,
+      "sha256": "603a1fc45a102944ac280a9c8f05179b0ff15d527e32fbf463d7b6a2cddeef6d"
+    },
+    {
+      "module": "CSV批量导入",
+      "figure": "图 7-11",
+      "title": "导入弹窗",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\11-导入弹窗.png",
+      "relative_path": "截图/11-导入弹窗.png",
+      "purpose": "展示CSV文件选择、重复处理方式、检查数据与开始导入按钮。",
+      "capture": "element:.modal",
+      "width": 600,
+      "height": 395,
+      "sha256": "a4f39f6e47ae0b4430d3ad3a693989ae5506ffde90e9151abada460f6fc8db71"
+    },
+    {
+      "module": "CSV批量导入",
+      "figure": "图 7-12",
+      "title": "导入检查结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\12-导入检查结果.png",
+      "relative_path": "截图/12-导入检查结果.png",
+      "purpose": "展示编码、总行数、可导入数量和两条问题行说明。",
+      "capture": "element:.modal",
+      "width": 600,
+      "height": 525,
+      "sha256": "1a0958ad2980a8f9fb3eac258e127e68732c20d6df870b4c43ee00ab08e06751"
+    },
+    {
+      "module": "按条件导出CSV",
+      "figure": "图 7-13",
+      "title": "导出弹窗",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\13-导出弹窗.png",
+      "relative_path": "截图/13-导出弹窗.png",
+      "purpose": "展示当前条件导出条数、字段选择、编码和开始导出按钮。",
+      "capture": "element:.modal",
+      "width": 480,
+      "height": 439,
+      "sha256": "e89d18837c6ffd38cb570d21b89a18658091f23894137645998ca562f2e0438e"
+    },
+    {
+      "module": "按条件导出CSV",
+      "figure": "图 7-14",
+      "title": "导出开始提示",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\14-导出开始提示.png",
+      "relative_path": "截图/14-导出开始提示.png",
+      "purpose": "展示点击开始导出后的文件下载提示。",
+      "capture": "viewport-clip:container+toast",
+      "width": 1372,
+      "height": 1162,
+      "sha256": "596916a09d4b0955c4a996bc6655dbb0bea3396a1c6e862e9be4fbe0f804f26b"
+    },
+    {
+      "module": "数据概况与数据体检",
+      "figure": "图 7-15",
+      "title": "数据概况上半部",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\15-数据概况上半部.png",
+      "relative_path": "截图/15-数据概况上半部.png",
+      "purpose": "展示范围页签、数量价格卡片、价格极值和录入趋势。",
+      "capture": "element:.modal+crop-top",
+      "width": 780,
+      "height": 720,
+      "sha256": "7e17adee8ac43f8dfceac282c5f6e3f686fcce809f37b49f5ca1a28e244ac988"
+    },
+    {
+      "module": "数据概况与数据体检",
+      "figure": "图 7-16",
+      "title": "数据体检区域",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\16-数据体检区域.png",
+      "relative_path": "截图/16-数据体检区域.png",
+      "purpose": "展示硬性错误、可完善项、数量、说明和缺图筛选入口。",
+      "capture": "viewport-clip:overview-section",
+      "width": 756,
+      "height": 143,
+      "sha256": "9eb9b8ef848829108d96832933c73c1b02e5dbfbf81e6b6a7689ed2df0acf1bb"
+    },
+    {
+      "module": "系统维护",
+      "figure": "图 7-17",
+      "title": "关于系统弹窗",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\17-关于系统弹窗.png",
+      "relative_path": "截图/17-关于系统弹窗.png",
+      "purpose": "展示版本、端口、数据库、备份、日志信息和维护按钮。",
+      "capture": "element:.modal",
+      "width": 460,
+      "height": 717,
+      "sha256": "c353c2ee90253bbeb57f813841e958d56d8c9aeaacf847c9d336b32acd0374d6"
+    },
+    {
+      "module": "系统维护",
+      "figure": "图 7-18",
+      "title": "备份完成结果",
+      "path": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统\\软件著作权申请资料\\截图\\18-备份完成结果.png",
+      "relative_path": "截图/18-备份完成结果.png",
+      "purpose": "展示立即备份后的备份文件名和大小。",
+      "capture": "element:.modal",
+      "width": 460,
+      "height": 760,
+      "sha256": "bdd6e39cc45f7026f9d7f130f78d63495209d3d0f0633324c7c0301811b6c820"
+    }
+  ],
+  "errors": []
+}

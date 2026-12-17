@@ -1,0 +1,130 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.15\\茶人圈茶叶商品档案管理系统",
+  "project_name": "茶人圈茶叶商品档案管理系统",
+  "software_name_candidate": "茶人圈茶叶商品档案管理系统",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 54,
+    "line_count": 8329,
+    "total_file_count": 54,
+    "total_line_count": 8329,
+    "code_line_count": 7005,
+    "removed_line_count": 1324,
+    "ignored_file_count": 2,
+    "ignored_code_line_count": 263,
+    "ignored_files": [
+      ".tmp_shot2.py",
+      ".tmp_test_ui.py"
+    ],
+    "extension_counts": {
+      ".css": 3,
+      ".html": 2,
+      ".js": 3,
+      ".py": 44,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 10,
+      "entry": 1,
+      "model": 11,
+      "source": 19,
+      "style": 3,
+      "utility": 10
+    },
+    "categorized_files": {
+      "entry": [
+        "static/js/main.js"
+      ],
+      "api": [
+        "app/services/auth_service.py",
+        "app/services/chaye_service.py",
+        "app/services/dict_service.py",
+        "app/services/import_export.py",
+        "app/services/maintenance_service.py",
+        "app/services/overview_service.py",
+        "app/services/query_parser.py",
+        "app/services/upload_service.py",
+        "app/services/zhanshi_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/base.py",
+        "app/dao/chaye_dao.py",
+        "app/dao/pinlei_dao.py",
+        "app/dao/user_dao.py",
+        "app/dao/xiangxing_dao.py",
+        "app/dao/__init__.py",
+        "app/models/pojo.py",
+        "app/models/__init__.py",
+        "app/schemas/dto.py",
+        "app/schemas/serialize.py",
+        "app/schemas/__init__.py"
+      ],
+      "utility": [
+        "app/utils/demo_images.py",
+        "app/utils/image_probe.py",
+        "app/utils/logging_setup.py",
+        "app/utils/money.py",
+        "app/utils/response.py",
+        "app/utils/runtime.py",
+        "app/utils/security.py",
+        "app/utils/sessions.py",
+        "app/utils/validators.py",
+        "app/utils/__init__.py"
+      ],
+      "style": [
+        "static/css/common.css",
+        "static/css/login.css",
+        "static/css/main.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/config.py",
+        "app/database.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/routers/chaye.py",
+        "app/routers/denglu.py",
+        "app/routers/deps.py",
+        "app/routers/dict_api.py",
+        "app/routers/gaikuang.py",
+        "app/routers/pages.py",
+        "app/routers/xitong.py",
+        "app/routers/zhanshi.py",
+        "app/routers/__init__.py",
+        "static/index.html",
+        "static/login.html",
+        "static/js/common.js",
+        "static/js/login.js"
+      ]
+    }
+  },
+  "routes": [
+    "/",
+    "/chaye/import_template"
+  ],
+  "readme_excerpt": "# 茶人圈茶叶商品档案管理系统\n版本 V1.0。用于维护茶叶产品档案，录入茶叶名称、品类、香型、价格、产地、\n年份、传承人、产品图片等信息，支持新增、修改、检索、归档，并为前端商品展示\n提供在售档案数据接口。\n## 技术栈\n- 后端：Python 3.10+、FastAPI、Uvicorn\n- 数据库：SQLite（内嵌，无需安装数据库服务）\n- 前端：原生 HTML / CSS / JavaScript，由后端静态托管\n- 打包：PyInstaller 单文件 exe\n## 运行要求\n- Python 3.10 及以上\n- 安装依赖：`pip install -r requirements.txt`\n- 打包工具（可选）：`pip install pyinstaller`\n## 启动\n方式一：双击 `start.bat`，脚本会自动挑选空闲端口并打开浏览器。\n方式二：命令行启动：\n```\npython app/main.py\n```\n可选参数：\n```\npython app/main.py --port 8080       指定端口\npython app/main.py --no-browser      启动后不打开浏览器\n```\n首次启动会在项目目录下自动创建 `data/app.db`，建表并写入演示数据，\n同时生成 `uploads/demo/` 下的示例产品图。\n默认账号：`admin`，默认密码：`123456`。\n## 功能\n- 登录：账号密码校验、会话保持、7 天免登录、连续输错 5 次锁定 10 分钟、\n修改密码（其他设备上的旧会话自动失效）\n- 档案管理：新增、编辑、详情、物理删除、图片上传与替换\n- 检索：名称/品类/香型/产地/传承人/备注多字段关键词（全部包含或任一包含）、\n品类、香型、产地、年份、价格区间、图片有无、状态筛选、排序、分页\n- 归档：单条与批量归档、恢复在售\n- 字典：品类与香型列表、快速新增（名称唯一）\n- 导入导出：CSV 导入（UTF-8/GBK、表头别名、逐行校验、重复跳过或更新）、\n导入前检查、失败行下载、按条件导出（可选字段、UTF-8/GBK 编码）\n- 数据概况：数量、均价、中位数、月份趋势、品类/年份/香型/产地/价格带分布、\n最近更新、数据体检、概况导出\n- 展示支撑接口：在售商品列表、详情、分类计数、筛选选项（无需登录）\n- 系统维护：手动备份、每日自动备份、无用图片清理、运行日志查看、\n页面内关闭服务\n## 目录结构",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "chaye/import template",
+    "auth service",
+    "chaye service",
+    "dict service",
+    "import export",
+    "maintenance service",
+    "overview service",
+    "query parser",
+    "upload service",
+    "zhanshi service",
+    "init"
+  ]
+}
