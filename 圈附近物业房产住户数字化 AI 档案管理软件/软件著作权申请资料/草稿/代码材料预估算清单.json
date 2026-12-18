@@ -1,0 +1,13 @@
+{
+  "rendered_pages": 60,
+  "total_pages": 91,
+  "front_pages": 30,
+  "back_pages": 30,
+  "mode": "front30_back30（按当前代码选择估算，最终以代码抽取结果为准）",
+  "source_line_count": 10622,
+  "selected_source_line_count": 4512,
+  "line_stats": {
+    "selected_files": 56
+  },
+  "note": "本文件为生成申请表草稿使用的预估算清单；正式页数以 extract_code_material.py 生成的代码提取清单为准。"
+}

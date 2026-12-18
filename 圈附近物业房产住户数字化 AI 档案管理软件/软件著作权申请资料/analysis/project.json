@@ -1,0 +1,204 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.17\\圈附近物业房产住户数字化 AI 档案管理软件",
+  "project_name": "圈附近物业房产住户数字化 AI 档案管理软件",
+  "software_name_candidate": "qfj property archive frontend",
+  "package": {
+    "name": "qfj-property-archive-frontend",
+    "path": "frontend/package.json",
+    "version": "1.0.0",
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build"
+    },
+    "dependency_names": [
+      "@vitejs/plugin-vue",
+      "vite",
+      "vue",
+      "vue-router"
+    ]
+  },
+  "frameworks": [
+    "Vite",
+    "Vue"
+  ],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 78,
+    "line_count": 11963,
+    "total_file_count": 78,
+    "total_line_count": 11963,
+    "code_line_count": 10622,
+    "removed_line_count": 1341,
+    "ignored_file_count": 5,
+    "ignored_code_line_count": 1519,
+    "ignored_files": [
+      "app/static/assets/index-BYEwP8cf.js",
+      "app/static/assets/index-D2Z5hV4r.css",
+      "app/static/index.html",
+      "frontend/package-lock.json",
+      "launcher.py"
+    ],
+    "extension_counts": {
+      ".css": 1,
+      ".html": 1,
+      ".js": 4,
+      ".py": 52,
+      ".sql": 2,
+      ".vue": 18
+    },
+    "category_counts": {
+      "api": 12,
+      "component": 7,
+      "entry": 2,
+      "model": 20,
+      "page": 9,
+      "route": 1,
+      "source": 26,
+      "style": 1
+    },
+    "categorized_files": {
+      "entry": [
+        "frontend/src/App.vue",
+        "frontend/src/main.js"
+      ],
+      "route": [
+        "frontend/src/router.js"
+      ],
+      "page": [
+        "frontend/src/views/AccountView.vue",
+        "frontend/src/views/ArchiveView.vue",
+        "frontend/src/views/BuildingView.vue",
+        "frontend/src/views/HouseView.vue",
+        "frontend/src/views/LeaseView.vue",
+        "frontend/src/views/LoginView.vue",
+        "frontend/src/views/OwnerView.vue",
+        "frontend/src/views/ProjectView.vue",
+        "frontend/src/views/TagView.vue"
+      ],
+      "component": [
+        "frontend/src/components/AppModal.vue",
+        "frontend/src/components/ConfirmHost.vue",
+        "frontend/src/components/DateField.vue",
+        "frontend/src/components/EmptyState.vue",
+        "frontend/src/components/Icon.vue",
+        "frontend/src/components/Pager.vue",
+        "frontend/src/components/ToastHost.vue"
+      ],
+      "api": [
+        "app/services/account.py",
+        "app/services/archive.py",
+        "app/services/auth.py",
+        "app/services/building.py",
+        "app/services/house.py",
+        "app/services/lease.py",
+        "app/services/maintenance.py",
+        "app/services/owner.py",
+        "app/services/project.py",
+        "app/services/system.py",
+        "app/services/tag.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/account.py",
+        "app/dao/archive.py",
+        "app/dao/base.py",
+        "app/dao/building.py",
+        "app/dao/house.py",
+        "app/dao/lease.py",
+        "app/dao/owner.py",
+        "app/dao/project.py",
+        "app/dao/tag.py",
+        "app/dao/__init__.py",
+        "app/models/account.py",
+        "app/models/auth.py",
+        "app/models/building.py",
+        "app/models/common.py",
+        "app/models/house.py",
+        "app/models/lease.py",
+        "app/models/owner.py",
+        "app/models/project.py",
+        "app/models/tag.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "frontend/src/styles.css"
+      ],
+      "source": [
+        "data.sql",
+        "schema.sql",
+        "app/db.py",
+        "app/main.py",
+        "app/__init__.py",
+        "app/common/deps.py",
+        "app/common/errors.py",
+        "app/common/resp.py",
+        "app/common/security.py",
+        "app/common/validators.py",
+        "app/common/__init__.py",
+        "app/routers/account.py",
+        "app/routers/archive.py",
+        "app/routers/auth.py",
+        "app/routers/building.py",
+        "app/routers/house.py",
+        "app/routers/lease.py",
+        "app/routers/owner.py",
+        "app/routers/project.py",
+        "app/routers/system.py",
+        "app/routers/tag.py",
+        "app/routers/__init__.py",
+        "frontend/index.html",
+        "frontend/src/api.js",
+        "frontend/src/store.js",
+        "frontend/src/layout/MainLayout.vue"
+      ]
+    }
+  },
+  "routes": [
+    "/",
+    "/accounts",
+    "/archive",
+    "/buildings",
+    "/houses",
+    "/leases",
+    "/login",
+    "/owners",
+    "/projects",
+    "/tags"
+  ],
+  "readme_excerpt": "# 圈附近物业房产住户数字化 AI 档案管理软件\n本地单机运行的物业房产住户档案管理系统，覆盖楼盘楼栋、房屋台账、业主家庭、租户租赁、\nAI 住户标签、档案密级权限与档案查询导出。\n## 技术栈\n- 后端：Python 3.10+、FastAPI、uvicorn\n- 数据库：SQLite（Python 标准库 sqlite3，数据文件首次启动自动创建）\n- 前端：Vue 3 + Vite（构建产物由 FastAPI 托管）\n- 打包：PyInstaller 单文件 exe\n## 目录说明\n```text\napp/                后端源码（routers / services / dao / models / static）\nfrontend/           Vue 3 前端工程\nschema.sql          建表脚本\ndata.sql            初始演示数据\ndata/               运行时数据目录，首次启动生成 app.db，不随源码分发\nlauncher.py         exe 与源码启动入口（端口顺延、打开浏览器、页面关闭服务）\nstart.bat           Windows 快捷启动脚本\n```\n## 运行环境\n- Windows 10/11\n- 源码运行：Python 3.10+、Node.js 18+（首次需要联网安装依赖）\n- 打包后的 exe 不依赖本机 Python 和 Node.js\n## 启动方式\n### 方式一：双击 start.bat\n脚本会依次完成：\n1. 检查 Python、Node.js 与目录写权限；\n2. 首次运行安装前端依赖并构建 Vue 页面；\n3. 安装后端依赖；\n4. 从 8080 开始检查端口，被占用则自动顺延，不结束其他进程；\n5. 启动服务并自动打开浏览器。\n关闭服务：页面右上角「关闭服务」按钮，或在启动窗口按 Ctrl+C。\n### 方式二：手动启动\n```powershell\ncd frontend\nnpm install\nnpm run build\ncd ..\npython -m pip install -r requirements.txt\npython launcher.py\n```\n指定端口：`python launcher.py 8080`；不自动打开浏览器：追加 `--no-browser`。\n### 方式三：打包好的 exe\n双击 `圈附近物业房产住户数字化 AI 档案管理软件.exe`。程序会自动完成端口检测、",
+  "run_command_candidates": [
+    "npm run dev"
+  ],
+  "feature_candidates": [
+    "accounts",
+    "archive",
+    "buildings",
+    "houses",
+    "leases",
+    "login",
+    "owners",
+    "projects",
+    "tags",
+    "AccountView",
+    "ArchiveView",
+    "BuildingView",
+    "HouseView",
+    "LeaseView",
+    "LoginView",
+    "OwnerView",
+    "ProjectView",
+    "TagView",
+    "account",
+    "auth",
+    "building",
+    "house",
+    "lease",
+    "maintenance",
+    "owner",
+    "project",
+    "system",
+    "tag",
+    "init",
+    "AppModal"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "software_name": "圈附近物业房产住户数字化 AI 档案管理软件",
+  "project_root": "D:\\Desktop\\软著\\12.17\\圈附近物业房产住户数字化 AI 档案管理软件",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 33,
+      "headings": [],
+      "opening": "fastapi==0.115.6 uvicorn==0.34.0"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "圈附近物业房产住户数字化 AI 档案管理软件",
+    "software_name_candidate": "qfj property archive frontend",
+    "frameworks": [
+      "Vite",
+      "Vue"
+    ],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/",
+      "/accounts",
+      "/archive",
+      "/buildings",
+      "/houses",
+      "/leases",
+      "/login",
+      "/owners",
+      "/projects",
+      "/tags"
+    ],
+    "feature_name_candidates": [
+      "accounts",
+      "archive",
+      "buildings",
+      "houses",
+      "leases",
+      "login",
+      "owners",
+      "projects",
+      "tags",
+      "AccountView",
+      "ArchiveView",
+      "BuildingView",
+      "HouseView",
+      "LeaseView",
+      "LoginView",
+      "OwnerView",
+      "ProjectView",
+      "TagView",
+      "account",
+      "auth",
+      "building",
+      "house",
+      "lease",
+      "maintenance",
+      "owner",
+      "project",
+      "system",
+      "tag",
+      "init",
+      "AppModal"
+    ],
+    "entry_files": [
+      "frontend/src/App.vue",
+      "frontend/src/main.js"
+    ],
+    "page_files": [
+      "frontend/src/views/AccountView.vue",
+      "frontend/src/views/ArchiveView.vue",
+      "frontend/src/views/BuildingView.vue",
+      "frontend/src/views/HouseView.vue",
+      "frontend/src/views/LeaseView.vue",
+      "frontend/src/views/LoginView.vue",
+      "frontend/src/views/OwnerView.vue",
+      "frontend/src/views/ProjectView.vue",
+      "frontend/src/views/TagView.vue"
+    ],
+    "component_files": [
+      "frontend/src/components/AppModal.vue",
+      "frontend/src/components/ConfirmHost.vue",
+      "frontend/src/components/DateField.vue",
+      "frontend/src/components/EmptyState.vue",
+      "frontend/src/components/Icon.vue",
+      "frontend/src/components/Pager.vue",
+      "frontend/src/components/ToastHost.vue"
+    ],
+    "api_files": [
+      "app/services/account.py",
+      "app/services/archive.py",
+      "app/services/auth.py",
+      "app/services/building.py",
+      "app/services/house.py",
+      "app/services/lease.py",
+      "app/services/maintenance.py",
+      "app/services/owner.py",
+      "app/services/project.py",
+      "app/services/system.py",
+      "app/services/tag.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [
+      "npm run dev"
+    ],
+    "package": {
+      "name": "qfj-property-archive-frontend",
+      "path": "frontend/package.json",
+      "version": "1.0.0",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+      },
+      "dependency_names": [
+        "@vitejs/plugin-vue",
+        "vite",
+        "vue",
+        "vue-router"
+      ]
+    }
+  },
+  "external_research_notes": ""
+}

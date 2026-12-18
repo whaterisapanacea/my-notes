@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者自行启动项目（实际端口8091），使用Playwright+Microsoft Edge完成20张截图；页面类截图隐藏左侧导航与顶部标题栏，弹窗类只截弹窗本身；已逐张独立核对截图内容与模块对应关系；截图完成后通过页面关闭服务并释放端口。",
+  "confirmed_at": "2026-12-17T15:06:22+00:00"
+}
