@@ -1,0 +1,81 @@
+{
+  "software_name": "禾岑养老消费费用数字化管控软件系统",
+  "project_root": "D:\\Desktop\\软著\\12.17\\禾岑养老消费费用数字化管控软件系统",
+  "instruction": "本文件仅收集证据，不决定行业、功能或手册结构。须由模型阅读上述证据及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "requirements.txt",
+      "size": 13,
+      "headings": [],
+      "opening": "Flask==3.1.3"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "禾岑养老消费费用数字化管控软件系统",
+    "software_name_candidate": "禾岑养老消费费用数字化管控软件系统",
+    "frameworks": [],
+    "language": "JavaScript、Python、SQL",
+    "routes": [
+      "/",
+      "/static/css/app.css"
+    ],
+    "feature_name_candidates": [
+      "static/css/app.css",
+      "static bills",
+      "static customers",
+      "static flows",
+      "static login",
+      "static orders",
+      "static",
+      "static refunds",
+      "static reports",
+      "static rules",
+      "static services",
+      "bill service",
+      "customer service",
+      "flow service",
+      "order service",
+      "provider service",
+      "refund service",
+      "report service",
+      "rule service",
+      "service service",
+      "init"
+    ],
+    "entry_files": [],
+    "page_files": [
+      "app/static/pages/bills.html",
+      "app/static/pages/customers.html",
+      "app/static/pages/flows.html",
+      "app/static/pages/login.html",
+      "app/static/pages/orders.html",
+      "app/static/pages/providers.html",
+      "app/static/pages/refunds.html",
+      "app/static/pages/reports.html",
+      "app/static/pages/rules.html",
+      "app/static/pages/services.html"
+    ],
+    "component_files": [],
+    "api_files": [
+      "app/services/bill_service.py",
+      "app/services/customer_service.py",
+      "app/services/flow_service.py",
+      "app/services/order_service.py",
+      "app/services/provider_service.py",
+      "app/services/refund_service.py",
+      "app/services/report_service.py",
+      "app/services/rule_service.py",
+      "app/services/service_service.py",
+      "app/services/__init__.py"
+    ],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}

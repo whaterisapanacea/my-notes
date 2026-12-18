@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用Microsoft Edge 159浏览器自动化实际登录并操作真实页面，按模块截取主内容区或弹窗；使用输出目录内临时数据目录运行，未修改项目自带演示数据库；登录页截图隐藏演示凭据说明。",
+  "confirmed_at": "2026-12-17T15:14:10+00:00"
+}

@@ -1,0 +1,732 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.17\\禾岑养老消费费用数字化管控软件系统",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 4505,
+  "estimated_selected_pages": 91,
+  "estimated_all_candidate_lines": 11734,
+  "estimated_all_candidate_pages": 235,
+  "supplement_rule": "以后端业务源码为主，后端有效行数约占 90%，前端约占 10%；后端不足 60 页时可提高前端占比补足，前后端合计仍不足时方生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "须先由模型填写 草稿/代码文件选择.json 中的抽取选择与选择理由，再交由用户确认。确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed.",
+  "files": [
+    {
+      "path": "app/main.py",
+      "selected": false,
+      "line_count": 147,
+      "material_line_count": 119,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "run.py",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 78,
+      "priority": 0,
+      "selection_tier": "backend",
+      "evidence": "入口文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/routers/auth_routes.py",
+      "selected": true,
+      "line_count": 41,
+      "material_line_count": 31,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "登录、退出和当前用户接口的路由，体现会话入口与身份识别。"
+    },
+    {
+      "path": "app/routers/bill_routes.py",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 25,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "账单列表、详情、预览、生成和撤销接口的路由定义。"
+    },
+    {
+      "path": "app/routers/customer_routes.py",
+      "selected": true,
+      "line_count": 45,
+      "material_line_count": 30,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "老人档案查询、维护、删除和下拉选项接口的路由定义。"
+    },
+    {
+      "path": "app/routers/flow_routes.py",
+      "selected": true,
+      "line_count": 23,
+      "material_line_count": 14,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "费用流水列表、汇总和详情接口的路由定义。"
+    },
+    {
+      "path": "app/routers/order_routes.py",
+      "selected": true,
+      "line_count": 52,
+      "material_line_count": 35,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "消费订单登记、编辑、删除、完成服务和选项接口的路由定义。"
+    },
+    {
+      "path": "app/routers/provider_routes.py",
+      "selected": true,
+      "line_count": 48,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "服务商档案查询、维护、删除和下拉选项接口的路由定义。"
+    },
+    {
+      "path": "app/routers/refund_routes.py",
+      "selected": true,
+      "line_count": 59,
+      "material_line_count": 42,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "退费申请、可退订单、编辑、撤回和审批接口的路由定义。"
+    },
+    {
+      "path": "app/routers/report_routes.py",
+      "selected": true,
+      "line_count": 29,
+      "material_line_count": 21,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "财务统计查询和CSV导出接口的路由定义。"
+    },
+    {
+      "path": "app/routers/rule_routes.py",
+      "selected": true,
+      "line_count": 48,
+      "material_line_count": 31,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "计费规则查询、维护、启停、删除和规则匹配接口的路由定义。"
+    },
+    {
+      "path": "app/routers/service_routes.py",
+      "selected": true,
+      "line_count": 48,
+      "material_line_count": 33,
+      "priority": 5,
+      "selection_tier": "backend",
+      "evidence": "控制器文件证据",
+      "model_reason": "养老服务项目查询、维护、删除和下拉选项接口的路由定义。"
+    },
+    {
+      "path": "app/services/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/services/bill_service.py",
+      "selected": true,
+      "line_count": 219,
+      "material_line_count": 205,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现账单预览、按老人和账期生成、消费流水写入及无退费账单撤销。"
+    },
+    {
+      "path": "app/services/customer_service.py",
+      "selected": true,
+      "line_count": 151,
+      "material_line_count": 125,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现老人档案字段校验、唯一性检查、查询维护和删除边界。"
+    },
+    {
+      "path": "app/services/flow_service.py",
+      "selected": true,
+      "line_count": 133,
+      "material_line_count": 125,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现费用流水条件查询、金额区间校验和汇总指标计算。"
+    },
+    {
+      "path": "app/services/order_service.py",
+      "selected": true,
+      "line_count": 229,
+      "material_line_count": 207,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现订单规则匹配、金额计算、待服务状态维护和完成服务流转。"
+    },
+    {
+      "path": "app/services/provider_service.py",
+      "selected": true,
+      "line_count": 141,
+      "material_line_count": 118,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现服务商档案维护、名称唯一性和规则订单引用删除限制。"
+    },
+    {
+      "path": "app/services/refund_service.py",
+      "selected": true,
+      "line_count": 331,
+      "material_line_count": 310,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现退费额度控制、申请编辑撤回、初审复审状态流转和退费流水写入。"
+    },
+    {
+      "path": "app/services/report_service.py",
+      "selected": true,
+      "line_count": 203,
+      "material_line_count": 192,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现按日期、客户和服务商汇总财务流水，以及CSV导出。"
+    },
+    {
+      "path": "app/services/rule_service.py",
+      "selected": true,
+      "line_count": 232,
+      "material_line_count": 208,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现计费规则有效期校验、重叠判断、启停和按服务日期匹配。"
+    },
+    {
+      "path": "app/services/service_service.py",
+      "selected": true,
+      "line_count": 146,
+      "material_line_count": 122,
+      "priority": 10,
+      "selection_tier": "backend",
+      "evidence": "路由或服务文件证据",
+      "model_reason": "实现养老服务项目编码名称唯一性、字段校验和引用删除限制。"
+    },
+    {
+      "path": "app/dao/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/dao/bill_dao.py",
+      "selected": true,
+      "line_count": 157,
+      "material_line_count": 135,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "账单及退费后金额状态的SQLite数据访问，支撑账单业务。"
+    },
+    {
+      "path": "app/dao/customer_dao.py",
+      "selected": true,
+      "line_count": 142,
+      "material_line_count": 116,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "老人档案列表、详情、选项和引用检查的数据访问。"
+    },
+    {
+      "path": "app/dao/flow_dao.py",
+      "selected": true,
+      "line_count": 223,
+      "material_line_count": 204,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "费用流水查询、汇总、写入和账单关联撤销的数据访问。"
+    },
+    {
+      "path": "app/dao/order_dao.py",
+      "selected": true,
+      "line_count": 322,
+      "material_line_count": 286,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "消费订单查询、账单归集、状态更新和退费状态同步的数据访问。"
+    },
+    {
+      "path": "app/dao/provider_dao.py",
+      "selected": true,
+      "line_count": 157,
+      "material_line_count": 127,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "服务商档案列表、详情、选项和规则订单引用检查的数据访问。"
+    },
+    {
+      "path": "app/dao/refund_dao.py",
+      "selected": true,
+      "line_count": 297,
+      "material_line_count": 261,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "退费申请、可退额度、审批记录和状态更新的数据访问。"
+    },
+    {
+      "path": "app/dao/report_dao.py",
+      "selected": true,
+      "line_count": 127,
+      "material_line_count": 115,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "按日期、客户和服务商聚合费用流水的数据访问。"
+    },
+    {
+      "path": "app/dao/rule_dao.py",
+      "selected": true,
+      "line_count": 236,
+      "material_line_count": 208,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "计费规则查询、有效期重叠检查、匹配和引用判断的数据访问。"
+    },
+    {
+      "path": "app/dao/service_dao.py",
+      "selected": true,
+      "line_count": 159,
+      "material_line_count": 129,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "养老服务项目列表、详情、选项和规则订单引用检查的数据访问。"
+    },
+    {
+      "path": "app/models/__init__.py",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 0,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/models/bill.py",
+      "selected": true,
+      "line_count": 27,
+      "material_line_count": 23,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义账单状态和业务常量，支撑账单状态流转。"
+    },
+    {
+      "path": "app/models/billing_rule.py",
+      "selected": true,
+      "line_count": 26,
+      "material_line_count": 22,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义计费规则状态和业务常量，支撑规则启停与匹配。"
+    },
+    {
+      "path": "app/models/customer.py",
+      "selected": true,
+      "line_count": 44,
+      "material_line_count": 36,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义老人档案字段约束和状态常量。"
+    },
+    {
+      "path": "app/models/fee_flow.py",
+      "selected": true,
+      "line_count": 30,
+      "material_line_count": 26,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义费用流水类型和入账状态常量。"
+    },
+    {
+      "path": "app/models/order.py",
+      "selected": true,
+      "line_count": 46,
+      "material_line_count": 40,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义订单状态集合和可退费状态，支撑订单与退费流转。"
+    },
+    {
+      "path": "app/models/provider.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 26,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义服务商档案字段约束和状态常量。"
+    },
+    {
+      "path": "app/models/refund.py",
+      "selected": true,
+      "line_count": 47,
+      "material_line_count": 41,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义退费状态、审批节点和原因类型常量。"
+    },
+    {
+      "path": "app/models/report.py",
+      "selected": true,
+      "line_count": 16,
+      "material_line_count": 12,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义财务统计维度常量，支撑三类汇总方式。"
+    },
+    {
+      "path": "app/models/service_item.py",
+      "selected": true,
+      "line_count": 32,
+      "material_line_count": 26,
+      "priority": 15,
+      "selection_tier": "backend",
+      "evidence": "数据访问文件证据",
+      "model_reason": "定义养老服务项目字段约束、计费单位和状态常量。"
+    },
+    {
+      "path": "app/static/pages/bills.html",
+      "selected": false,
+      "line_count": 136,
+      "material_line_count": 134,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/customers.html",
+      "selected": false,
+      "line_count": 67,
+      "material_line_count": 66,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/flows.html",
+      "selected": false,
+      "line_count": 133,
+      "material_line_count": 131,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/login.html",
+      "selected": false,
+      "line_count": 115,
+      "material_line_count": 114,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/orders.html",
+      "selected": false,
+      "line_count": 113,
+      "material_line_count": 112,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/providers.html",
+      "selected": false,
+      "line_count": 71,
+      "material_line_count": 70,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/refunds.html",
+      "selected": false,
+      "line_count": 104,
+      "material_line_count": 103,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/reports.html",
+      "selected": false,
+      "line_count": 115,
+      "material_line_count": 112,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/rules.html",
+      "selected": false,
+      "line_count": 99,
+      "material_line_count": 98,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/pages/services.html",
+      "selected": false,
+      "line_count": 79,
+      "material_line_count": 78,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面或模型文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/bills.js",
+      "selected": false,
+      "line_count": 372,
+      "material_line_count": 357,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/common.js",
+      "selected": false,
+      "line_count": 785,
+      "material_line_count": 738,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/customers.js",
+      "selected": false,
+      "line_count": 268,
+      "material_line_count": 257,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/flows.js",
+      "selected": false,
+      "line_count": 238,
+      "material_line_count": 226,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/login.js",
+      "selected": false,
+      "line_count": 74,
+      "material_line_count": 67,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/orders.js",
+      "selected": true,
+      "line_count": 479,
+      "material_line_count": 464,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "前端订单台账查询、规则匹配、登记编辑、完成服务和状态展示，约占抽取源码10%。"
+    },
+    {
+      "path": "app/static/js/providers.js",
+      "selected": false,
+      "line_count": 244,
+      "material_line_count": 234,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/refunds.js",
+      "selected": false,
+      "line_count": 523,
+      "material_line_count": 504,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/reports.js",
+      "selected": false,
+      "line_count": 230,
+      "material_line_count": 217,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/rules.js",
+      "selected": false,
+      "line_count": 380,
+      "material_line_count": 365,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/js/services.js",
+      "selected": false,
+      "line_count": 255,
+      "material_line_count": 244,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "app/static/css/app.css",
+      "selected": false,
+      "line_count": 2445,
+      "material_line_count": 2082,
+      "priority": 90,
+      "selection_tier": "frontend",
+      "evidence": "样式文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/auth.py",
+      "selected": true,
+      "line_count": 137,
+      "material_line_count": 109,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "实现密码摘要校验、会话保持、登录保护和当前用户读取。"
+    },
+    {
+      "path": "app/common.py",
+      "selected": true,
+      "line_count": 251,
+      "material_line_count": 192,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": "实现金额、数量、日期、分页和统一响应校验，是业务规则公共基础。"
+    },
+    {
+      "path": "app/db.py",
+      "selected": false,
+      "line_count": 116,
+      "material_line_count": 90,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "app/paths.py",
+      "selected": false,
+      "line_count": 52,
+      "material_line_count": 35,
+      "priority": 100,
+      "selection_tier": "backend",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "data.sql",
+      "selected": false,
+      "line_count": 349,
+      "material_line_count": 337,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "schema.sql",
+      "selected": false,
+      "line_count": 206,
+      "material_line_count": 186,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认当前40个完整源码文件的选择与理由，按现状抽取，不增选、不排除文件。",
+  "confirmed_at": "2026-12-17T14:47:45+00:00"
+}
