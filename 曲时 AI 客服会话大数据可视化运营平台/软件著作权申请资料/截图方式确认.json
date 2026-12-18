@@ -1,0 +1,6 @@
+{
+  "screenshot_method": "browser-automation",
+  "screenshot_method_confirmed": true,
+  "confirmation_note": "执行者使用 Playwright(Python) 驱动 Microsoft Edge 登录本地服务 127.0.0.1:8090，按模块截取主内容容器与弹窗元素，共26幅，保存于截图目录并生成截图清单.json。截图期间新增并删除测试会话 HX202612170044，执行一次清洗新增批次2，执行一次日聚合重建，新增并删除测试报表，会话数已恢复3366条。",
+  "confirmed_at": "2026-12-17T14:39:33+00:00"
+}

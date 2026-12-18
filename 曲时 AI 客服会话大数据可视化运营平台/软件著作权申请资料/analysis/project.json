@@ -1,0 +1,127 @@
+{
+  "project_root": "D:\\Desktop\\软著\\12.17\\曲时 AI 客服会话大数据可视化运营平台",
+  "project_name": "曲时 AI 客服会话大数据可视化运营平台",
+  "software_name_candidate": "曲时 AI 客服会话大数据可视化运营平台",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "JavaScript、Python、SQL",
+  "source": {
+    "file_count": 57,
+    "line_count": 13312,
+    "total_file_count": 57,
+    "total_line_count": 13312,
+    "code_line_count": 11909,
+    "removed_line_count": 1403,
+    "ignored_file_count": 2,
+    "ignored_code_line_count": 51,
+    "ignored_files": [
+      "app/static/js/echarts-5.5.1.js",
+      "start.sh"
+    ],
+    "extension_counts": {
+      ".css": 4,
+      ".html": 3,
+      ".js": 7,
+      ".py": 41,
+      ".sql": 2
+    },
+    "category_counts": {
+      "api": 12,
+      "model": 10,
+      "source": 31,
+      "style": 4
+    },
+    "categorized_files": {
+      "api": [
+        "app/services/aggregate_service.py",
+        "app/services/auth_service.py",
+        "app/services/clean_service.py",
+        "app/services/dashboard_service.py",
+        "app/services/export_service.py",
+        "app/services/meta_service.py",
+        "app/services/metric_service.py",
+        "app/services/report_service.py",
+        "app/services/seed_service.py",
+        "app/services/session_service.py",
+        "app/services/system_service.py",
+        "app/services/__init__.py"
+      ],
+      "model": [
+        "app/dao/clean_dao.py",
+        "app/dao/knowledge_dao.py",
+        "app/dao/meta_dao.py",
+        "app/dao/metric_dao.py",
+        "app/dao/report_dao.py",
+        "app/dao/session_dao.py",
+        "app/dao/user_dao.py",
+        "app/dao/__init__.py",
+        "app/models/requests.py",
+        "app/models/__init__.py"
+      ],
+      "style": [
+        "app/static/css/base.css",
+        "app/static/css/console.css",
+        "app/static/css/login.css",
+        "app/static/css/screen.css"
+      ],
+      "source": [
+        "data.sql",
+        "run.py",
+        "schema.sql",
+        "app/config.py",
+        "app/constants.py",
+        "app/db.py",
+        "app/errors.py",
+        "app/main.py",
+        "app/security.py",
+        "app/utils.py",
+        "app/__init__.py",
+        "app/routers/auth.py",
+        "app/routers/clean.py",
+        "app/routers/dashboard.py",
+        "app/routers/export.py",
+        "app/routers/meta.py",
+        "app/routers/metric.py",
+        "app/routers/reports.py",
+        "app/routers/sessions.py",
+        "app/routers/system.py",
+        "app/routers/__init__.py",
+        "app/static/console.html",
+        "app/static/login.html",
+        "app/static/screen.html",
+        "app/static/js/common.js",
+        "app/static/js/console.js",
+        "app/static/js/governance.js",
+        "app/static/js/login.js",
+        "app/static/js/reports.js",
+        "app/static/js/screen.js",
+        "app/static/js/sessions.js"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# 曲时 AI 客服会话大数据可视化运营平台\nAI 客服会话数据的汇聚、清洗、聚合、可视化与运营报表系统。版本 V1.0。\n## 技术栈\n- 后端：Python 3.10+、FastAPI、Uvicorn\n- 数据库：SQLite（内嵌，无需安装数据库服务）\n- 前端：原生 HTML / CSS / JavaScript，图表使用本地 ECharts 5.5.1\n- 打包：PyInstaller 单文件 exe\n## 运行环境\n- Python 3.10 及以上（已在 Python 3.12.10 上测试）\n- 首次安装依赖需要联网\n- 打包 exe 需要 PyInstaller（`pip install pyinstaller`）\n## 启动方式\n### 快捷启动（源码）\n双击项目根目录 `start.bat`。脚本会检查 Python、安装依赖、检测端口占用并自动顺延，\n然后启动服务并打开浏览器。页面右下角提供「关闭服务」按钮，用于释放端口和数据库连接。\n### 命令行启动\n```bat\npython -m pip install -r requirements.txt\npython run.py --port 8080\n```\n启动后访问 `http://127.0.0.1:8080`。如果端口被占用，程序会自动顺延到下一个可用端口，\n实际地址以控制台输出的地址为准。使用 `--no-browser` 参数可以不自动打开浏览器。\n首次启动会自动创建 `data/app.db`，执行 `schema.sql` 与 `data.sql` 建表、写入管理员、\n渠道版本、知识库文档和两个示例报表，并生成最近 75 天约 3300 条演示会话数据\n（其中包含少量待清洗异常数据，用于演示数据治理功能）。\n演示账号：`admin` / `admin123`。\n## 目录结构\n```text\napp/\n├── main.py              # FastAPI 应用、启动器、静态资源托管\n├── config.py            # 路径与运行目录\n├── constants.py         # 渠道、版本、指标、清洗规则等常量\n├── db.py                # SQLite 连接与初始化\n├── errors.py            # 业务异常\n├── security.py          # 登录态校验\n├── utils.py             # 日期、筛选、校验、CSV 工具\n├── dao/                 # 数据访问层\n├── services/            # 业务逻辑层\n├── routers/             # 接口路由\n├── models/              # 请求模型\n└── static/              # 登录页、运营大屏、管理控制台与静态资源\nschema.sql               # SQLite 建表脚本\ndata.sql                 # 基础数据\nrun.py                   # 启动入口\nstart.bat / start.sh     # 快捷启动脚本",
+  "run_command_candidates": [],
+  "feature_candidates": [
+    "aggregate service",
+    "auth service",
+    "clean service",
+    "dashboard service",
+    "export service",
+    "meta service",
+    "metric service",
+    "report service",
+    "seed service",
+    "session service",
+    "system service",
+    "init"
+  ]
+}
